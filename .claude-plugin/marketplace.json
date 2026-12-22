@@ -1,0 +1,22 @@
+{
+  "name": "fund-or-not",
+  "owner": {
+    "name": "Damjan Gataric",
+    "url": "https://github.com/damjangataric"
+  },
+  "description": "fund-or-not: where people and money should go across your products.",
+  "plugins": [
+    {
+      "name": "fund-or-not",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Decide where people or money should go across your products, and what to stop: fund, hold, fix or stop, with rated evidence, a total that balances and a shareable page.",
+      "category": "productivity",
+      "keywords": [
+        "product-management",
+        "product-portfolio",
+        "resource-allocation"
+      ]
+    }
+  ]
+}

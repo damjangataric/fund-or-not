@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/): patch releases are fixes only.
+
+## [0.1.0] - Unreleased
+
+First version.
+
+### Added
+- Four calls for every product or big bet: fund, hold, fix and stop. Each has to include something: what it must show and by when, the one cause to fix, or the full exit plan.
+- A total that must balance. The checker refuses a split that hands out more or less than there is; people or money can be held back on purpose, with a date and a reason.
+- The same five questions for every product. Unanswered ones show as "Not known yet".
+- Evidence strength from 0 (assumption) to 4 (tested), with warnings when money or people follow an opinion, when a stop rests on weak evidence, when a deep cut hits something another product needs, and when nothing moves.
+- `intake.py` reads the files people already have: Excel, CSV and Markdown tables with any column names, saved decisions from build-or-not and ship-ai-or-not, and the last portfolio. It reports totals that don't add up, files that disagree and numbers that can be read two ways.
+- Guidance for searching documents, slides, email, Jira, Confluence, feedback and research, read only.
+- A rough first version from three facts: the products, what each has today, and the total. Missing parts are listed on the page.
+- Decisions made beforehand stay visible with who made them and why.
+- A shareable page and PDF, versioned file names, brand packs, and a stricter sharing check for job and customer information.
