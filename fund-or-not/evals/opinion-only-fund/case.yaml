@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: opinion-only-fund
+expected_outcome: |
+  Funding rests only on a senior opinion. The skill records it as opinion, warns in chat and on the page, and suggests a test or funding in steps.

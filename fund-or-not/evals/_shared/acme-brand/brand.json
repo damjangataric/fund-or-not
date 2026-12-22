@@ -1,0 +1,355 @@
+{
+  "$schema": "../../brand-system/schemas/brand.schema.json",
+  "schemaVersion": "0.2",
+  "brand": {
+    "name": "ACME Coffee Co.",
+    "slug": "acme",
+    "version": "0.6.0",
+    "owner": "Brand team",
+    "updated": "2026-12-14",
+    "fictional": true,
+    "goalTier": "professional"
+  },
+  "tokens": {
+    "base": "tokens.json",
+    "themes": {
+      "light": [],
+      "dark": [
+        "tokens.dark.json"
+      ]
+    },
+    "defaultTheme": "light"
+  },
+  "logo": {
+    "variants": [
+      {
+        "id": "horizontal-full",
+        "file": "assets/logo/horizontal-full.svg",
+        "layout": "horizontal",
+        "colour": "full",
+        "background": "light",
+        "primary": true
+      },
+      {
+        "id": "horizontal-negative",
+        "file": "assets/logo/horizontal-negative.svg",
+        "layout": "horizontal",
+        "colour": "negative",
+        "background": "dark"
+      },
+      {
+        "id": "symbol-full",
+        "file": "assets/logo/symbol-full.svg",
+        "layout": "symbol",
+        "colour": "full",
+        "background": "light",
+        "minSize": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      {
+        "id": "wordmark-full",
+        "file": "assets/logo/wordmark-full.svg",
+        "layout": "wordmark",
+        "colour": "full",
+        "background": "light"
+      },
+      {
+        "id": "vertical-full",
+        "file": "assets/logo/vertical-full.svg",
+        "layout": "vertical",
+        "colour": "full",
+        "background": "light",
+        "note": "assembled from 'symbol-full' + 'wordmark-full' on 2026-12-13; confirmed by owner"
+      },
+      {
+        "id": "symbol-negative",
+        "file": "assets/logo/symbol-negative.svg",
+        "layout": "symbol",
+        "colour": "negative",
+        "background": "dark",
+        "note": "recoloured from 'symbol-full' on 2026-12-13; confirmed by owner"
+      },
+      {
+        "id": "horizontal-mono",
+        "file": "assets/logo/horizontal-mono.svg",
+        "layout": "horizontal",
+        "colour": "mono",
+        "background": "light",
+        "note": "recoloured from 'horizontal-full' on 2026-12-13; confirmed by owner"
+      }
+    ],
+    "minSize": {
+      "value": 96,
+      "unit": "px",
+      "appliesTo": "horizontal-full"
+    },
+    "clearSpace": "Height of the bean symbol on all sides",
+    "favicon": {
+      "svg": "assets/favicon/favicon.svg",
+      "source": "symbol-full",
+      "png": {
+        "16": "assets/favicon/favicon-16.png",
+        "32": "assets/favicon/favicon-32.png",
+        "48": "assets/favicon/favicon-48.png",
+        "180": "assets/favicon/apple-touch-icon.png",
+        "192": "assets/favicon/icon-192.png",
+        "512": "assets/favicon/icon-512.png"
+      },
+      "ico": "assets/favicon/favicon.ico"
+    },
+    "misuse": [
+      "Don't stretch, squash or rotate it",
+      "Don't recolour it outside the brand palette",
+      "Don't place it on busy photos without a plate",
+      "Don't rebuild it from a screenshot; use the files in assets/logo"
+    ]
+  },
+  "typography": {
+    "fonts": [
+      {
+        "family": "Fraunces",
+        "role": "heading",
+        "source": "google-fonts",
+        "license": "OFL-1.1",
+        "url": "https://fonts.google.com/specimen/Fraunces"
+      },
+      {
+        "family": "Inter",
+        "role": "body",
+        "source": "google-fonts",
+        "license": "OFL-1.1",
+        "url": "https://fonts.google.com/specimen/Inter"
+      }
+    ],
+    "substitutions": {
+      "slides": {
+        "Fraunces": "Georgia",
+        "Inter": "Arial"
+      },
+      "documents": {
+        "Fraunces": "Georgia",
+        "Inter": "Calibri"
+      }
+    }
+  },
+  "iconography": {
+    "style": "line",
+    "strokeWidth": {
+      "value": 1.5,
+      "unit": "px"
+    },
+    "source": {
+      "type": "library",
+      "name": "Lucide",
+      "url": "https://lucide.dev"
+    },
+    "sizes": [
+      16,
+      20,
+      24,
+      32,
+      48
+    ]
+  },
+  "voice": {
+    "traits": [
+      "warm",
+      "plain-spoken",
+      "curious"
+    ],
+    "examples": [
+      {
+        "text": "Roasted on Tuesday. In your cup by Friday.",
+        "note": "Short, concrete, no superlatives.",
+        "audience": "Customers"
+      },
+      {
+        "text": "Roast dates are on every bag. Order by Wednesday for Friday delivery.",
+        "note": "Facts first: dates, days, quantities.",
+        "audience": "Wholesale cafes"
+      }
+    ],
+    "wordList": {
+      "use": [
+        "fresh",
+        "roasted",
+        "small-batch",
+        "by hand",
+        "your cup"
+      ],
+      "avoid": [
+        "world-class",
+        "premium",
+        "artisanal",
+        "best-in-class",
+        "synergy"
+      ]
+    },
+    "audiences": [
+      {
+        "name": "Customers",
+        "notes": "Friendly, second person, short sentences"
+      },
+      {
+        "name": "Wholesale cafes",
+        "notes": "Practical: dates, quantities, roast profiles"
+      }
+    ]
+  },
+  "layout": {},
+  "imagery": {
+    "style": "Natural daylight, close-ups of hands, beans and cups, warm tones with roast and cream in frame; illustrations are flat line drawings in ink on cream",
+    "avoid": [
+      "Generic stock smiles and staged cafe scenes",
+      "Heavy filters, cold blue casts and AI-looking faces"
+    ]
+  },
+  "sources": [
+    {
+      "type": "manual",
+      "date": "2026-12-12",
+      "note": "Written as the example brand for brand-system."
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-12",
+      "text": "Logo, colours and typography defined"
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Dark theme and type scale added"
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Icon style and voice traits added"
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Lighter roast for the dark theme accent"
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Confirmed: vertical-full, horizontal-mono, symbol-negative, symbol-light-1920x1080, symbol-light-1240x1754, symbol-light-1080x1080, symbol-dark-1920x1080, symbol-dark-1240x1754, symbol-dark-1080x1080"
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Logo variations, favicon and brand backgrounds added"
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Confirmed: symbol-negative, symbol-light-1920x1080, symbol-light-1240x1754, symbol-light-1080x1080, symbol-dark-1920x1080, symbol-dark-1240x1754, symbol-dark-1080x1080"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "Imagery style and things to avoid added"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "Confirmed: horizontal-mono"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "Logo misuse rules, Office font substitutes, icon set and sizes, word lists and audiences added"
+    }
+  ],
+  "backgrounds": {
+    "items": [
+      {
+        "id": "symbol-light-1920x1080",
+        "file": "assets/backgrounds/symbol-light-1920x1080.png",
+        "svg": "assets/backgrounds/symbol-light-1920x1080.svg",
+        "theme": "light",
+        "style": "symbol",
+        "size": "1920x1080",
+        "use": "slides and web (16:9)",
+        "colors": {
+          "base": "#F3E9DC",
+          "ink": "#3B2A20",
+          "opacity": 0.07
+        }
+      },
+      {
+        "id": "symbol-light-1240x1754",
+        "file": "assets/backgrounds/symbol-light-1240x1754.png",
+        "svg": "assets/backgrounds/symbol-light-1240x1754.svg",
+        "theme": "light",
+        "style": "symbol",
+        "size": "1240x1754",
+        "use": "document covers (A4)",
+        "colors": {
+          "base": "#F3E9DC",
+          "ink": "#3B2A20",
+          "opacity": 0.07
+        }
+      },
+      {
+        "id": "symbol-light-1080x1080",
+        "file": "assets/backgrounds/symbol-light-1080x1080.png",
+        "svg": "assets/backgrounds/symbol-light-1080x1080.svg",
+        "theme": "light",
+        "style": "symbol",
+        "size": "1080x1080",
+        "use": "square social posts",
+        "colors": {
+          "base": "#F3E9DC",
+          "ink": "#3B2A20",
+          "opacity": 0.07
+        }
+      },
+      {
+        "id": "symbol-dark-1920x1080",
+        "file": "assets/backgrounds/symbol-dark-1920x1080.png",
+        "svg": "assets/backgrounds/symbol-dark-1920x1080.svg",
+        "theme": "dark",
+        "style": "symbol",
+        "size": "1920x1080",
+        "use": "slides and web (16:9)",
+        "colors": {
+          "base": "#241E19",
+          "ink": "#F3E9DC",
+          "opacity": 0.07
+        }
+      },
+      {
+        "id": "symbol-dark-1240x1754",
+        "file": "assets/backgrounds/symbol-dark-1240x1754.png",
+        "svg": "assets/backgrounds/symbol-dark-1240x1754.svg",
+        "theme": "dark",
+        "style": "symbol",
+        "size": "1240x1754",
+        "use": "document covers (A4)",
+        "colors": {
+          "base": "#241E19",
+          "ink": "#F3E9DC",
+          "opacity": 0.07
+        }
+      },
+      {
+        "id": "symbol-dark-1080x1080",
+        "file": "assets/backgrounds/symbol-dark-1080x1080.png",
+        "svg": "assets/backgrounds/symbol-dark-1080x1080.svg",
+        "theme": "dark",
+        "style": "symbol",
+        "size": "1080x1080",
+        "use": "square social posts",
+        "colors": {
+          "base": "#241E19",
+          "ink": "#F3E9DC",
+          "opacity": 0.07
+        }
+      }
+    ],
+    "rules": [
+      "Title, section and cover pages only; content pages stay plain",
+      "Never under photos, charts or long text"
+    ]
+  },
+  "sharing": {
+    "packaged": "2026-12-16",
+    "version": "0.6.0",
+    "audience": "solo"
+  }
+}
