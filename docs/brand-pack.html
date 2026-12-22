@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fund-or-not">
+<meta name="description" content="Move 14 people, out of 60, by 1 Apr 2027: Double the Payments team, give Payroll six months to fix why customers leave, and close Time tracking. Keep 6 people unassigned until the Payroll and AI assistant results are in.">
+<title>Larkfield 2027: product portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap">
+<style>
+:root{--bg:#FBF8F4;--surface:#F3E9DC;--border:#E6DDD1;--text:#241E19;--muted:#6E5F50;--primary:#3B2A20;--accent:#B5462F;--accent-ink:#B5462F;--font-body:"Inter", system-ui, -apple-system, "Segoe UI", "Arial", sans-serif;--font-heading:"Fraunces", "Georgia", "Times New Roman", serif;--radius:12px;--on-accent:#FBFBF9;}
+/* page look shared with build-or-not (portfolio parts are in portfolio.css). Polished with the Hallmark floor rules (genre editorial, posture restrained).
+   It is a document, not a landing page: the verdict leads, evidence is one click away, one boxed level, colour only where it means something.
+   Theme variables (--bg, --surface, --border, --text, --muted, --primary, --accent, --accent-ink, --on-accent, --font-body, --font-heading, --radius) come from theme.py.
+   --accent is the brand colour as a fill (badges, rules, marks); --accent-ink is the version that is safe as text; --on-accent is text on an accent fill.
+   The tokens below are fixed meanings and are not themed: green go, blue test, amber wait, red stop, and the evidence scale. */
+:root {
+  --go: #146C43; --go-bg: #E8F4EE;
+  --test: #1E5FA8; --test-bg: #E9F1FB;
+  --wait: #8A5300; --wait-bg: #FDF3E1; --wait-ink: #3D2A00;
+  --stop: #A61B1B; --stop-bg: #FBEAEA;
+  --s0: #5F6673; --s1: #9A5512; --s2: #7A6510; --s3: #2D7353; --s4: #13633D;
+  --on-strong: #FBFBF9;
+  --track: color-mix(in srgb, var(--text) 12%, transparent);
+  --shadow: 0 1px 2px color-mix(in srgb, var(--text) 5%, transparent), 0 8px 24px color-mix(in srgb, var(--text) 6%, transparent);
+  --focus: var(--accent-ink);
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: 12px; --text-sm: 13px; --text-base: 16px; --text-lead: 18px; --text-h2: 22px; --text-verdict: 28px;
+}
+
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--surface); color: var(--text);
+  font: 400 var(--text-base)/1.6 var(--font-body);
+  font-synthesis: none; -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 920px; margin: 0 auto; padding: var(--space-xl) var(--space-xl) var(--space-2xl); background: var(--bg); min-height: 100vh; }
+@media (min-width: 960px) { .page { margin: var(--space-xl) auto; border-radius: var(--radius); box-shadow: var(--shadow); min-height: 0; } }
+
+h1, h2, h3 { font-family: var(--font-heading); color: var(--primary); margin: 0; font-weight: 600; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+/* The question uses the full width: no ch cap (wide brand fonts made it narrow) and no balancing (which evens lines out by shortening them). */
+h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.12; letter-spacing: -0.02em; max-width: none; text-wrap: pretty; }
+h2 { font-size: var(--text-h2); line-height: 1.25; letter-spacing: -0.01em; max-width: 36ch; }
+h3 { font-family: var(--font-body); font-size: var(--text-base); color: var(--text); margin-bottom: var(--space-xs); }
+h2.label { font-family: var(--font-body); font-size: var(--text-base); color: var(--text); letter-spacing: 0; margin-bottom: var(--space-sm); }
+p { margin: 0 0 var(--space-sm); text-wrap: pretty; }
+a { color: var(--accent-ink); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:active { opacity: .8; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+/* document line: what this is, in columns parted by hairlines */
+.top { margin-bottom: var(--space-lg); }
+.brandline { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-lg); }
+.pdf-btn { margin-left: auto; font: 600 var(--text-sm)/1 var(--font-body); color: var(--primary); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: var(--space-xs) var(--space-md); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.pdf-btn:hover { background: var(--surface); border-color: var(--primary); }
+.pdf-btn:active { opacity: .8; }
+.pdf-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+.logo { display: block; height: 28px; width: auto; max-width: 180px; }
+.docline { display: flex; flex-wrap: wrap; row-gap: var(--space-xs); margin: 0 0 var(--space-lg); padding: var(--space-sm) 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
+.docline > div { padding: 0 var(--space-md); border-left: 1px solid var(--border); }
+.docline > div:first-child { padding-left: 0; border-left: 0; }
+.docline dt { color: var(--muted); }
+.docline dd { margin: 0; font-weight: 600; color: var(--text); }
+
+/* verdict */
+.verdict { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--vc); background: var(--vbg); margin-bottom: var(--space-md); }
+.v-build { --vc: var(--go); --vbg: var(--go-bg); }
+.v-build-smaller { --vc: var(--test); --vbg: var(--test-bg); }
+.v-not-yet { --vc: var(--wait); --vbg: var(--wait-bg); }
+.v-dont-build { --vc: var(--stop); --vbg: var(--stop-bg); }
+.v-badge { background: var(--vc); color: var(--on-strong); padding: var(--space-lg); display: flex; flex-direction: column; justify-content: center; gap: var(--space-2xs); }
+.v-label { font-family: var(--font-heading); font-size: var(--text-verdict); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+.v-sub { font-size: var(--text-sm); }
+.v-body { padding: var(--space-lg); }
+.v-summary { font-size: var(--text-lead); line-height: 1.5; color: var(--text); margin-bottom: var(--space-md); }
+.v-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-xl); }
+.conf { display: inline-flex; align-items: center; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--text); }
+.conf i { width: 20px; height: 8px; border-radius: 2px; background: var(--track); }
+.conf i.on { background: var(--vc); }
+.conf b { font-weight: 600; margin-left: var(--space-xs); }
+.people { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin: 0; font-size: var(--text-sm); color: var(--text); }
+.people dt { color: var(--muted); }
+.people dd { margin: 0; font-weight: 600; }
+
+.warn { border: 1px solid var(--wait); background: var(--wait-bg); padding: var(--space-sm) var(--space-md); border-radius: var(--radius); margin-bottom: var(--space-md); color: var(--wait-ink); }
+.warn b { display: block; color: var(--wait); margin-bottom: var(--space-2xs); }
+.warn p { margin: 0; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.card { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-lg); background: var(--bg); }
+.card.flip { background: var(--surface); border-color: transparent; }
+.card p:last-child { margin-bottom: 0; }
+.reasons { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+.reasons li { counter-increment: r; position: relative; padding-left: var(--space-xl); margin-bottom: var(--space-sm); }
+.reasons li:last-child { margin-bottom: 0; }
+.reasons li::before { content: counter(r); position: absolute; left: 0; top: 0; font-family: var(--font-heading); font-weight: 600; font-size: var(--text-lead); line-height: 1.4; color: var(--primary); font-variant-numeric: lining-nums; }
+.reasons .chips { margin-left: var(--space-2xs); }
+.flip ul { margin: 0; padding: 0; list-style: none; }
+.flip li { margin-bottom: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--border); }
+.flip li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.flip strong { font-weight: 600; display: block; }
+.flip-to, .how { display: block; font-size: var(--text-sm); color: var(--muted); }
+
+section { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--border); }
+section > h2 { margin-bottom: var(--space-xs); }
+.kicker { color: var(--muted); font-size: var(--text-sm); margin-bottom: var(--space-md); max-width: 70ch; }
+section > h2 + :not(.kicker) { margin-top: var(--space-md); }
+.lead { font-size: var(--text-lead); line-height: 1.5; max-width: 66ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm) var(--space-lg); margin: var(--space-md) 0; }
+.facts dt { font-size: var(--text-sm); color: var(--muted); }
+.facts dd { margin: var(--space-2xs) 0 0; }
+.cite { font-size: var(--text-sm); color: var(--muted); display: flex; align-items: center; gap: var(--space-xs); margin: var(--space-xs) 0 0; }
+
+/* brand themes: the brand accent as a fill, since many brand accents are too light to be text */
+.brand h1 { padding-bottom: var(--space-md); border-bottom: 4px solid var(--accent); }
+.brand section > h2::before, .brand h2.label::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.45em; background: var(--accent); border-radius: 2px; vertical-align: 0.08em; }
+.brand .alts li.chosen { border-top-color: var(--accent); }
+.brand .chosen .opt-key { color: var(--primary); }
+/* verdict in brand colours instead of the green/blue/amber/red call colours */
+.verdict.in-brand { --vc: var(--accent); --vbg: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.verdict.in-brand .v-badge { color: var(--on-accent); }
+.verdict.in-brand { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); }
+
+/* evidence chips and meters */
+.chips { display: inline-flex; flex-wrap: wrap; gap: var(--space-2xs); vertical-align: middle; }
+.chip { font-size: var(--text-xs); font-weight: 600; line-height: 1; padding: var(--space-2xs) var(--space-xs); border-radius: 4px; text-decoration: none; color: var(--on-strong); background: var(--s0); white-space: nowrap; transition: opacity .15s ease; }
+.chip:hover { opacity: .85; }
+.chip:active { opacity: .7; }
+.chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+.chip.s1 { background: var(--s1); } .chip.s2 { background: var(--s2); } .chip.s3 { background: var(--s3); } .chip.s4 { background: var(--s4); }
+.chip.none { background: transparent; color: var(--muted); border: 1px dashed var(--border); }
+.meter { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+.meter i { width: 12px; height: 8px; border-radius: 2px; background: var(--track); }
+.meter.s1 i.on { background: var(--s1); } .meter.s2 i.on { background: var(--s2); } .meter.s3 i.on { background: var(--s3); } .meter.s4 i.on { background: var(--s4); }
+.meter b { font-size: var(--text-sm); font-weight: 400; margin-left: var(--space-xs); color: var(--text); }
+.meter.s0 b { color: var(--muted); font-style: italic; }
+
+/* tables */
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: var(--space-sm) var(--space-sm) var(--space-sm) 0; border-bottom: 1px solid var(--border); }
+thead th { font-size: var(--text-sm); color: var(--muted); font-weight: 400; padding-top: 0; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+.risks th[scope=row] { width: 30%; font-weight: 400; }
+.rname { display: block; font-weight: 600; color: var(--primary); }
+.rq { display: block; font-size: var(--text-sm); color: var(--muted); }
+.aud, .edge { display: block; margin-top: var(--space-xs); padding-top: var(--space-xs); border-top: 1px dashed var(--border); font-size: 15px; }
+.aud-h { font-weight: 600; }
+.aud .chips, .edge .chips { margin-left: var(--space-2xs); }
+.aud .pill { font-size: var(--text-xs); padding: 0 6px; }
+.edge { color: var(--text); }
+.rev { width: 160px; }
+.rev .chips { margin-top: var(--space-xs); display: flex; }
+.pill { display: inline-block; font-size: var(--text-sm); font-weight: 600; padding: 2px var(--space-xs); border-radius: 999px; white-space: nowrap; }
+.r-low { color: var(--go); background: var(--go-bg); }
+.r-medium { color: var(--wait); background: var(--wait-bg); }
+.r-high { color: var(--stop); background: var(--stop-bg); }
+.metrics .num { font-weight: 600; }
+.evidence .eid { font-weight: 600; color: var(--muted); width: 40px; }
+.evidence .src { color: var(--muted); font-size: 14px; width: 28%; }
+.evidence tr:target { background: var(--surface); }
+
+/* options: parallel items on one hairline grid instead of boxes */
+.alts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg) var(--space-xl); }
+.alts li { display: grid; grid-template-columns: var(--space-xl) minmax(0, 1fr); align-items: start; border-top: 1px solid var(--border); padding-top: var(--space-sm); scroll-margin-top: var(--space-lg); }
+.alts li.chosen { border-top: 2px solid var(--primary); }
+.alts li:target { background: var(--surface); box-shadow: 0 0 0 var(--space-xs) var(--surface); }
+/* Option letters: set in the heading face so "option B" in the text has something clear to point at */
+.opt-key { font-family: var(--font-heading); font-weight: 600; font-size: var(--text-verdict); line-height: 1; color: var(--muted); font-variant-numeric: lining-nums; }
+.chosen .opt-key { color: var(--primary); }
+a.optref { font-weight: 600; white-space: nowrap; }
+.alts p { margin: var(--space-2xs) 0 0; color: var(--muted); font-size: 14px; }
+.alt-h { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.tag { font-size: var(--text-xs); font-weight: 600; color: var(--primary); white-space: nowrap; }
+.plain { margin: 0; padding-left: var(--space-md); }
+.plain li { margin-bottom: var(--space-xs); }
+.who { color: var(--muted); font-size: var(--text-sm); }
+section h3 { margin-top: var(--space-lg); }
+section .grid2 { margin-top: var(--space-lg); gap: var(--space-xl); }
+/* Inside sections, blocks sit on the page without boxes: one boxed level (the top summary) is enough. */
+section .card { border: 0; border-radius: 0; padding: 0; background: none; }
+section .card.accent { border-top: 2px solid var(--accent); padding-top: var(--space-sm); }
+
+footer { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: 1px solid var(--border); font-size: var(--text-xs); color: var(--muted); display: flex; justify-content: space-between; gap: var(--space-md); }
+footer p { margin: 0; }
+.made { white-space: nowrap; text-align: right; }
+@media (max-width: 720px) { .made { text-align: left; } }
+
+@media (max-width: 720px) {
+  .page { padding: var(--space-lg) var(--space-md) var(--space-xl); }
+  .verdict { grid-template-columns: minmax(0, 1fr); }
+  .grid2, section .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .docline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); }
+  .docline > div { padding: 0; border-left: 0; }
+  .docline > div:first-child { grid-column: 1 / -1; }
+  .risks thead { display: none; }
+  .risks tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-sm); padding: var(--space-sm) 0; border-bottom: 1px solid var(--border); }
+  .risks th, .risks td { border: 0; padding: 0; width: auto !important; }
+  .risks .rsum, .risks .rev { grid-column: 1 / -1; }
+  footer { flex-direction: column; }
+}
+
+/* parts: named blocks of the page on their own band (today the evidence appendix). Tints never use the red,
+   amber and green that mean risk and evidence. */
+.part { margin: var(--space-2xl) calc(-1 * var(--space-xl)) 0; padding: var(--space-xl) var(--space-xl) var(--space-xl); background: var(--part-bg, transparent); }
+.part-appendix { --part-bg: var(--surface); margin-top: var(--space-2xl); border-top: 3px double var(--border); }
+.partnav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); align-items: baseline; margin-top: var(--space-xl); font-size: var(--text-sm); }
+.partnav span { color: var(--muted); }
+.partnav a { color: var(--primary); font-weight: 600; }
+.part { scroll-margin-top: var(--space-md); }
+.part-h { margin: 0 0 var(--space-md); font-family: var(--font-heading); font-size: var(--text-verdict); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; color: var(--primary); }
+.part > section:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.part section { margin-top: var(--space-2xl); padding-top: var(--space-xl); }
+.part .rk-aud, .part .sc { background: var(--bg); }
+.part-appendix .part-h { font-size: var(--text-h2); color: var(--muted); }
+.part-appendix > section > details > summary h2 { display: none; }
+.brand .part-h::before { content: ""; display: block; width: 48px; height: 4px; margin-bottom: var(--space-sm); background: var(--accent); border-radius: 2px; }
+.page > footer { margin-top: var(--space-xl); }
+@media (max-width: 720px) { .part { margin-left: calc(-1 * var(--space-md)); margin-right: calc(-1 * var(--space-md)); padding: var(--space-lg) var(--space-md); } }
+
+/* four risks: one compact row each (name, rating, takeaway, evidence); the row opens a contained detail panel */
+.rk { border-top: 1px solid var(--border); scroll-margin-top: var(--space-lg); }
+.rk:last-of-type { border-bottom: 1px solid var(--border); }
+.rk-row { display: grid; grid-template-columns: 9.75rem 5rem minmax(0, 1fr) 8.5rem 1rem; align-items: baseline; gap: var(--space-md);
+  padding: var(--space-sm) var(--space-xs); cursor: pointer; list-style: none; border-radius: var(--radius); }
+.rk-row::-webkit-details-marker { display: none; }
+.rk-row:hover { background: var(--surface); }
+.rk-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rk-num { flex: none; width: 1.6rem; font-family: var(--font-heading); font-size: 2.4rem; font-weight: 700; line-height: 1; margin-block: -0.5rem -0.2rem; color: color-mix(in srgb, var(--primary) 12%, transparent); font-variant-numeric: tabular-nums; }
+.rk-name { display: flex; align-items: baseline; gap: 0.4rem; }
+.rk-name { font-family: var(--font-heading); font-weight: 600; color: var(--primary); }
+.rk-rating .was { display: block; font-size: var(--text-sm); }
+.rk-take { line-height: 1.45; font-size: 15px; }
+.rk-ev { font-size: var(--text-sm); color: var(--muted); white-space: nowrap; }
+.rk-chev { width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); align-self: center; justify-self: center; margin-top: -4px; transition: transform .15s; }
+.rk[open] .rk-chev { transform: rotate(-135deg); margin-top: 4px; }
+.rk[open] { --rk-panel: color-mix(in srgb, var(--primary) 5%, var(--bg)); }
+.rk[open] > .rk-row { background: var(--rk-panel); border-radius: var(--radius) var(--radius) 0 0; }
+.rk[open] > .rk-row:hover { background: var(--rk-panel); }
+.rk-panel { margin: 0 0 var(--space-sm); padding: var(--space-sm) var(--space-md) var(--space-md) calc(9.75rem + 5rem + 2 * var(--space-md) + var(--space-xs));
+  background: var(--rk-panel); border-radius: 0 0 var(--radius) var(--radius); font-size: var(--text-sm); }
+.rk-q { margin: 0 0 var(--space-sm); color: var(--muted); }
+.rk-auds { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-sm); margin: 0 0 var(--space-sm); }
+.rk-aud { padding: var(--space-xs) var(--space-sm); background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); }
+.rk-aud-h { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); margin-bottom: 2px; }
+.aud-name { font-weight: 600; }
+.rk-aud p, .rk-edge p { margin: 0; }
+.rk-edge { margin: 0 0 var(--space-sm); padding: var(--space-xs) var(--space-sm); border-left: 0; background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); }
+.rk-edge-h { display: block; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+.rk-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); color: var(--muted); }
+@media (max-width: 720px) {
+  .rk-row { grid-template-columns: minmax(0, 1fr) auto 1rem; gap: var(--space-2xs) var(--space-sm); }
+  .rk-num { font-size: 2.2rem; width: 1.4rem; }
+  .rk-take { grid-column: 1 / 3; grid-row: 2; }
+  .rk-ev { grid-column: 1 / 3; grid-row: 3; }
+  .rk-chev { grid-column: 3; grid-row: 1; }
+  .rk-panel { padding-left: var(--space-sm); }
+}
+@media print { .rk-chev { display: none; } .rk-num { color: #EDEDED; } .rk-row, .rk[open] > .rk-row, .rk-panel { background: #FFFFFF; } .rk { break-inside: avoid; } }
+
+/* summary strip: the four risks and the evidence at a glance, so the call reads without scrolling */
+.scorecard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); margin: 0 0 var(--space-md); }
+.sc { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2xs); padding: var(--space-sm); border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); text-decoration: none; transition: border-color .15s ease; }
+.sc:hover { border-color: var(--primary); }
+.sc:active, .sc-row:active { opacity: .8; }
+.sc:focus-visible, .sc-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
+.sc-name { font-size: var(--text-sm); font-weight: 600; color: var(--primary); }
+.sc-ev { font-size: var(--text-xs); color: var(--muted); }
+.sc-ev::before { content: "Evidence: "; }
+.sc-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; font-size: var(--text-sm); }
+.sc-row:hover .sc-go { text-decoration-thickness: 2px; }
+.sc-tq { font-weight: 600; }
+.sc-gaps { color: var(--wait); font-weight: 600; }
+.sc-go { margin-left: auto; color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.risks tbody tr { scroll-margin-top: var(--space-lg); }
+.risks tbody tr:target { background: var(--surface); }
+.was { display: block; margin-top: var(--space-2xs); font-size: var(--text-xs); color: var(--muted); }
+.v-was { margin-top: var(--space-xs); font-size: var(--text-sm); opacity: .9; }
+.v-was::before { content: "↺ "; }
+
+/* revisit: what we said would matter, and where it stands */
+.k-open { color: var(--s0); background: var(--surface); }
+.k-holds { color: var(--go); background: var(--go-bg); }
+.k-triggered { color: var(--stop); background: var(--stop-bg); }
+.checks th[scope=row] { width: 44%; font-weight: 400; }
+.ck-kind { display: block; font-size: var(--text-xs); color: var(--muted); }
+.checks td:nth-child(2) { width: 160px; }
+.checks .chips { margin-left: var(--space-2xs); }
+
+/* optional ICE / RICE score: the formula with its parts */
+.scoreline { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--space-xs); margin: var(--space-md) 0 var(--space-xs); }
+.sp { display: flex; flex-direction: column; gap: 2px; min-width: 110px; flex: 1 1 110px; padding: var(--space-sm); border-top: 2px solid var(--border); }
+.sp b { font-family: var(--font-heading); font-size: var(--text-verdict); font-weight: 600; line-height: 1.1; color: var(--primary); font-variant-numeric: lining-nums tabular-nums; }
+.sp-name { font-size: var(--text-sm); color: var(--muted); }
+.sp-note { font-size: var(--text-xs); color: var(--muted); }
+.sp .chips { margin-top: var(--space-2xs); }
+.sp-op { align-self: center; font-size: var(--text-lead); color: var(--muted); }
+.sp-total { border-top-color: var(--primary); }
+.brand .sp-total { border-top-color: var(--accent); }
+@media (max-width: 720px) { .sp-op { display: none; } .sp { flex-basis: 40%; } }
+@media print { .scoreline { break-inside: avoid; } }
+
+/* AI quality bar, handed on to ship-ai-or-not */
+.aibar th[scope=row] { width: 30%; font-weight: 400; }
+.aibar .num { width: 140px; font-weight: 600; }
+.aibar .tag { display: block; color: var(--stop); }
+.aibar .chips { margin-left: var(--space-2xs); }
+.handoff { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--muted); }
+
+/* appendix: evidence and assumptions, folded on screen, open in print */
+.appendix details > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-md); }
+.appendix details > summary::-webkit-details-marker { display: none; }
+.appendix summary h2 { margin: 0; }
+.appendix summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+.sum-note { font-size: var(--text-sm); color: var(--muted); }
+.open-word { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.open-word::before { content: "Show"; }
+details[open] .open-word::before { content: "Hide"; }
+.appendix details[open] > summary { margin-bottom: var(--space-xs); }
+
+/* phones: tables become labelled cards */
+@media (max-width: 720px) {
+  .scorecard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-go { margin-left: 0; }
+  .metrics thead, .evidence thead, .checks thead, .aibar thead { display: none; }
+  .metrics tr, .checks tr, .aibar tr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-xs) var(--space-lg); padding: var(--space-sm) 0; border-bottom: 1px solid var(--border); }
+  .metrics td, .checks th, .checks td, .aibar th, .aibar td { border: 0; padding: 0; width: auto !important; }
+  .metrics .mname, .checks th[scope=row], .aibar th[scope=row] { grid-column: 1 / -1; font-weight: 600; }
+  .checks td:last-child, .aibar td:nth-child(2) { grid-column: 1 / -1; }
+  .metrics td[data-label]::before, .checks td[data-label]::before, .aibar td[data-label]::before { content: attr(data-label); display: block; font-size: var(--text-xs); font-weight: 400; color: var(--muted); }
+  .evidence tr { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-2xs) var(--space-xs); padding: var(--space-sm) 0; border-bottom: 1px solid var(--border); }
+  .evidence td { border: 0; padding: 0; width: auto !important; }
+  .evidence td.eid { grid-row: 1 / span 3; }
+  .evidence td.src, .evidence td.str { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  /* Paper is white, whatever the screen background: tinted pages print as a grey slab. Separation comes from hairlines. */
+  :root { --bg: #FFFFFF; }
+  html, body, .page { background: #FFFFFF; }
+  body { font-size: 10.5pt; }
+  .card, .card.flip { background: #FFFFFF; border: 1px solid var(--border); }
+  section .card { border: 0; }
+  .sc, .sc-row { background: #FFFFFF; border: 1px solid var(--border); }
+  .page { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .pdf-btn, .open-word, .partnav { display: none; }
+  details::details-content { content-visibility: visible; display: contents; }
+  .part { margin: var(--space-lg) 0 0; padding: var(--space-lg); }
+  .part-appendix { break-before: page; }
+  .sc, .sc-row { break-inside: avoid; }
+  .scorecard { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Keep small blocks whole, but let the long top cards break so page 1 is not left half empty. */
+  .verdict, .warn, tr, .alts li, .flip li, .reasons li, .sp, .card.flip { break-inside: avoid; }
+  .grid2 { display: block; }
+  .grid2 > .card { margin-bottom: var(--space-md); }
+  section .grid2 > .card { margin-bottom: var(--space-lg); }
+  h2, h3 { break-after: avoid; }
+  section { margin-top: var(--space-lg); padding-top: var(--space-sm); }
+  a { color: inherit; text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* The parts of the page that only a portfolio has. Loaded after page.css and built on its tokens.
+   The four calls reuse the fixed meanings: fund = go, hold = test (steady), fix = wait, stop = stop. */
+.v-move { --vc: var(--primary); --vbg: color-mix(in srgb, var(--primary) 6%, var(--bg)); }
+.v-move .v-badge { color: var(--bg); }
+.verdict.v-move.in-brand .v-badge { color: var(--on-accent); }
+.c-fund { color: var(--go); background: var(--go-bg); }
+.c-hold { color: var(--test); background: var(--test-bg); }
+.c-fix { color: var(--wait); background: var(--wait-bg); }
+.c-stop { color: var(--stop); background: var(--stop-bg); }
+.sc-list { font-size: var(--text-sm); line-height: 1.4; color: var(--text); }
+.sc-list.none { color: var(--muted); }
+
+.grid2 > .card:only-child { grid-column: 1 / -1; }
+
+/* the split: one row per product, today against proposed */
+.pf { --cols: 7.6rem 3.4rem 10.5rem 6rem minmax(0, 1fr) 1rem; }
+.pf .rk-row { grid-template-columns: var(--cols); align-items: start; }
+.pf .rk-row > * { min-width: 0; }
+.pf .rk-name { overflow-wrap: anywhere; }
+.pf .rk-chev { align-self: start; margin-top: 6px; }
+.pf .rk-panel { padding-left: calc(7.6rem + var(--space-md) + var(--space-xs)); }
+.pf .facts { margin: 0 0 var(--space-sm); }
+.pf .facts dd.unknown { color: var(--muted); font-style: italic; }
+.pf-head { display: grid; grid-template-columns: var(--cols); gap: var(--space-md); padding: 0 var(--space-xs) var(--space-xs); font-size: var(--text-sm); color: var(--muted); }
+.kind { display: block; font-family: var(--font-body); font-size: var(--text-xs); font-weight: 400; color: var(--muted); }
+.ppl { font-size: 15px; font-variant-numeric: tabular-nums; }
+.ppl b { font-weight: 600; }
+.bar { display: block; height: 7px; border-radius: 2px; margin-top: 4px; }
+.bar.now { background: color-mix(in srgb, var(--text) 22%, transparent); }
+.bar.next { background: var(--primary); }
+.bar.money { background: var(--accent); }
+.rev2 { font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.rev2 small { display: block; font-size: var(--text-sm); color: var(--muted); }
+.pf-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-lg); padding: var(--space-sm) var(--space-xs) 0; font-size: var(--text-sm); }
+.key { display: flex; flex-wrap: wrap; gap: var(--space-md); font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--space-md); }
+.key i { display: inline-block; width: 18px; margin: 0 6px 1px 0; }
+
+/* what the split is judged against, agreed before the numbers */
+.goals { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-xs) var(--space-md); padding-bottom: var(--space-md); margin-bottom: var(--space-md); border-bottom: 1px solid var(--border); }
+.goals > span { color: var(--muted); font-size: var(--text-sm); padding-top: 2px; }
+.goals ol { margin: 0; padding-left: var(--space-md); }
+
+/* people against revenue */
+.sh { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-xs) var(--space-md); align-items: center; padding: var(--space-xs) 0; border-bottom: 1px solid var(--border); break-inside: avoid; }
+.sh:last-child { border-bottom: 0; }
+.sh-n { font-weight: 600; overflow-wrap: anywhere; }
+.sh-b { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; gap: 0 var(--space-sm); align-items: center; font-size: var(--text-sm); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.sh-b .bar { margin: 0; height: 9px; }
+
+/* what each product has to show */
+.commit th[scope=row] { font-weight: 600; width: 19%; }
+.commit td { width: 27%; }
+.commit + .kicker, .tablewrap + .kicker { margin: var(--space-md) 0 0; }
+.cause { display: block; font-weight: 400; font-size: var(--text-sm); color: var(--muted); }
+.exit + .exit { margin-top: var(--space-lg); }
+
+@media (max-width: 720px) {
+  .pf-head, .commit thead { display: none; }
+  .pf .rk-row { grid-template-columns: minmax(0, 1fr) auto 1rem; }
+  .pf .rk-row > * { grid-column: 1 / 3; }
+  .pf .rk-name { grid-column: 1; grid-row: 1; }
+  .pf .rk-rating { grid-column: 2; grid-row: 1; }
+  .pf .rk-chev { grid-column: 3; grid-row: 1; }
+  .pf .rk-panel { padding-left: var(--space-sm); }
+  .commit tr { display: block; padding: var(--space-sm) 0; border-bottom: 1px solid var(--border); }
+  .commit th, .commit td { display: block; width: auto !important; border: 0; padding: 2px 0; }
+  .commit td::before { content: attr(data-label); display: block; font-size: var(--text-xs); color: var(--muted); }
+  .sh, .goals { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  main > section:not(.pf) { break-inside: avoid; }
+  .pf { --cols: 5.8rem 3rem 7.4rem 5.4rem minmax(0, 1fr); }
+  .pf .rk { break-inside: avoid; }
+  .pf .rk-row { padding-block: 6px; }
+  .pf .rk-chev, .pf-head span:last-child { display: none; }
+  .pf .rk-panel { font-size: 9.5pt; padding: 0 var(--space-xs) var(--space-xs); }
+  .pf .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px var(--space-md); margin-bottom: 6px; }
+  .pf .facts dt { font-size: 8.5pt; }
+  .pf .facts dd { margin-top: 0; line-height: 1.35; }
+  .part-appendix { padding: var(--space-sm) var(--space-md); }
+  .evidence td { padding-block: 3px; line-height: 1.3; font-size: 9pt; }
+  .evidence .src, .evidence .meter b { font-size: 8.5pt; }
+  .part-appendix h3 { margin-top: var(--space-sm); }
+  .part-appendix .plain { columns: 2; }
+  .part-appendix .plain li { margin-bottom: 2px; font-size: 9pt; break-inside: avoid; }
+  .page > footer { margin-top: var(--space-sm); }
+}
+
+</style>
+</head>
+<body class="brand">
+<main class="page">
+
+<header class="top">
+  <div class="brandline"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgNjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQUNNRSBDb2ZmZWUgQ28uIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPgogIDx0aXRsZT5BQ01FIENvZmZlZSBDby4gKGZpY3Rpb25hbCBicmFuZCk8L3RpdGxlPgogIDxnIGZpbGw9IiMzQjJBMjAiPgogICAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzIiIHJ4PSIxOCIgcnk9IjI0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjQgMzIgMzIpIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0yNCAxMiBDIDM4IDI0LCAyNiA0MCwgNDAgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0YzRTlEQyIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDx0ZXh0IHg9IjY0IiB5PSI0MCIgZm9udC1mYW1pbHk9IkZyYXVuY2VzLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzNCMkEyMCI+QUNNRTwvdGV4dD4KICA8dGV4dCB4PSI2NiIgeT0iNTYiIGZvbnQtZmFtaWx5PSJJbnRlciwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOSIgbGV0dGVyLXNwYWNpbmc9IjIuNSIgZmlsbD0iI0I1NDYyRiI+Q09GRkVFIENPLjwvdGV4dD4KPG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRvNFpqQmpZalpoTUMxaU4yVmtMVFF5WVRRdE9HWmpOaTA1WkdSa01UZ3dOek00TkdZQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFPVlhIUER6SGpkdnFQeTJuMjR2WUVjQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRvelpXWTJNbU5oTXkxaFltRmtMVFF6TmpZdE9EVmtNUzAxTTJObE5qUmpaR0UyWkRWc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vU2FTYWlvMFRXSGxwNllmMC9DdUFyQUFBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ1dpd3h1dUVRYjRqSTVEeFB3aWpWVGI4QkwwdnFIcURzRytOUjRUTm9SaCtrWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFKeFFsczhSd2tFSTBpZlRRY292bHYwQUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSUl2SmlubmE2Z3o1TjFNd3ZlZzUxanZIbjM2UVRGRysrUWhiWXEvTlh0b1RaRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FLdFpteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT2pobU1HTmlObUV3TFdJM1pXUXROREpoTkMwNFptTTJMVGxrWkdReE9EQTNNemcwWmk5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT2pRMk9ERmtabVJrTFRFeFptRXRORGxqTXkwNFpESTNMVFkwTlRBMlpXVXlaV1F3TTNKamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0JhTERHNjRSQnZpTWprUEUvQ0tOVk52d0V2UytvZW9Pd2I0MUhoTTJoR0g2SmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2dHbGkwcDR6WjdBQXBnUWFFa2E1Y1BDYTZLTmlIMnhSSVdlZ0cxY3UvdGlhaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZ0EvVTh4OEZDQnI0cGxYa0czSXFiVnY0ZnRhK2FKUXZiYWRObnlkUDduelYwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFIYnVuYS93SXhPQXcrRmdlbXZmb2FqdTdIZEVnaVBkZ3RvZGFIRnBCWHlVYzlJSHF2eHA2MExCRVNtcW1OOEdnM2VLVkt4Rlc5OWRpenJEQ3FaaWd1QT08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4K" alt=""><button type="button" class="pdf-btn" onclick="window.print()" title="Opens the print dialog: choose Save as PDF">Save as PDF</button></div>
+  <dl class="docline"><div><dt>Company</dt><dd>Larkfield (made up, sample)</dd></div><div><dt>Period</dt><dd>2027</dd></div><div><dt>Status</dt><dd>Draft</dd></div><div><dt>Date</dt><dd>22 Dec 2026</dd></div><div><dt>For</dt><dd>Leadership team only</dd></div></dl>
+  <h1>Where should our 60 product people work in 2027?</h1>
+</header>
+<div class="verdict v-move in-brand">
+  <div class="v-badge"><span class="v-label">Move 14 people</span><span class="v-sub">out of 60, by 1 Apr 2027</span></div>
+  <div class="v-body"><p class="v-summary">Double the Payments team, give Payroll six months to fix why customers leave, and close Time tracking. Keep 6 people unassigned until the Payroll and AI assistant results are in.</p>
+    <div class="v-foot"><span class="conf" role="img" aria-label="Confidence: medium"><i class="on"></i><i class="on"></i><i class=""></i><b>Medium confidence</b></span><dl class="people"><div><dt>Recommended</dt><dd><a class="optref" href="#opt-a">Option A</a></dd></div><div><dt>Decider</dt><dd>CEO</dd></div><div><dt>Prepared by</dt><dd>CPO</dd></div><div><dt>Checked by</dt><dd>CFO</dd></div><div><dt>Decide by</dt><dd>29 Jan 2027</dd></div></dl></div></div>
+</div>
+<nav class="scorecard" aria-label="The four calls"><a class="sc" href="#split" title="More than today"><span class="pill c-fund">Fund</span><span class="sc-list">Payments</span></a><a class="sc" href="#split" title="The same or less, kept healthy"><span class="pill c-hold">Hold</span><span class="sc-list">Invoicing, Reporting, AI assistant</span></a><a class="sc" href="#split" title="Limited time, one thing to prove"><span class="pill c-fix">Fix</span><span class="sc-list">Payroll</span></a><a class="sc" href="#split" title="Close it, with a plan for customers"><span class="pill c-stop">Stop</span><span class="sc-list">Time tracking</span></a><a class="sc-row" href="#evidence"><span class="sc-tq">Evidence</span><span>12 items: 7 data, 4 anecdote, 1 opinion</span><span class="sc-gaps">3 open questions</span><span class="sc-go">See sources</span></a></nav>
+
+<div class="grid2"><div class="card"><h2 class="label">Why</h2><ol class="reasons"><li><span>Payments grew 48% with 8 people. Customers who use it cancel Invoicing half as often.</span><span class="chips"><a class="chip s3" href="#ev-E1" title="Data: Payments revenue grew 48% in 12 months to €3.6M">E1</a><a class="chip s3" href="#ev-E2" title="Data: 31% of Invoicing customers use Payments; those customers cancel half as often">E2</a></span></li><li><span>Payroll has 23% of our people and 12% of our revenue, and loses 19% of its customers a year.</span><span class="chips"><a class="chip s3" href="#ev-E4" title="Data: Payroll customers cancel at 19% a year, against 8% for Invoicing">E4</a></span></li><li><span>Time tracking keeps 8 people busy on a product most of its customers no longer open.</span><span class="chips"><a class="chip s3" href="#ev-E6" title="Data: Time tracking revenue fell 12% to €0.7M; 410 customers remain">E6</a><a class="chip s3" href="#ev-E7" title="Data: Only 22% of Time tracking customers opened it in the last 30 days">E7</a></span></li><li><span>Invoicing is stable enough to run with 14 people.</span><span class="chips"><a class="chip s3" href="#ev-E8" title="Data: Invoicing grew 6%, with support tickets down 11%">E8</a></span></li></ol></div><div class="card flip"><h2 class="label">What would change our mind</h2><ul><li><strong>Customers leave Payroll for price, not tax rules</strong><span class="flip-to">Would change: Payroll from Fix to Stop</span><span class="how">How we find out: 20 calls with lost customers by 15 January</span></li><li><strong>The bank partner cannot start before July</strong><span class="flip-to">Would change: Payments gets 4 more people, not 8</span><span class="how">How we find out: Written dates from the partner</span></li><li><strong>The AI assistant passes its quality bar</strong><span class="flip-to">Would change: AI assistant from Hold to Fund</span><span class="how">How we find out: Ship decision on 28 February</span></li></ul></div></div><section class="pf" id="split"><h2>The proposed split</h2><p class="kicker">The total stays at 60 people. Open a row for the reasoning and sources.</p><div class="goals"><span>What this split is for</span><ol><li>Grow the part of the business that helps customers get paid</li><li>Keep Invoicing safe: every other product is sold to its customers</li><li>Decide on AI from a real pilot, not from hope</li></ol></div><div class="key"><span><i class="bar now"></i>People today</span><span><i class="bar next"></i>People proposed</span></div><div class="pf-head" aria-hidden="true"><span>Product</span><span>Call</span><span>People</span><span>Yearly revenue</span><span>Why</span><span></span></div><details class="rk" id="p-payments">
+  <summary class="rk-row"><span class="rk-name"><span>Payments</span></span>
+  <span class="rk-rating"><span class="pill c-fund">Fund</span></span>
+  <span class="ppl">8 → <b>16</b> people<span class="bar now" style="width:44.4%"></span><span class="bar next" style="width:88.9%"></span></span>
+  <span class="rev2">€3.6M<small>+48% in a year</small></span>
+  <span class="rk-take">Fastest growth, and it keeps Invoicing customers from leaving.</span><span class="rk-chev" aria-hidden="true"></span></summary>
+  <div class="rk-panel"><dl class="facts"><div><dt>Is it growing, stable or shrinking?</dt><dd>Growing: +48% in a year</dd></div><div><dt>Do customers use it and stay?</dt><dd>Yes. Invoicing customers who also use Payments cancel half as often.</dd></div><div><dt>Does it fit where we are going?</dt><dd>Strong. Getting paid is the reason customers buy Larkfield.</dd></div><div><dt>What else depends on it?</dt><dd>Invoicing</dd></div><div><dt>If we didn&#x27;t have it, would we start it today?</dt><dd>Yes, with more people than today.</dd></div><div><dt>Biggest risk of this call</dt><dd>A bank partner delay would leave the new people waiting.</dd></div></dl><div class="rk-foot"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span><span class="chips"><a class="chip s3" href="#ev-E1" title="Data: Payments revenue grew 48% in 12 months to €3.6M">E1</a><a class="chip s3" href="#ev-E2" title="Data: 31% of Invoicing customers use Payments; those customers cancel half as often">E2</a><a class="chip s2" href="#ev-E3" title="Anecdote: Three requested payment methods would take 8 more people about 9 months">E3</a></span></div></div>
+</details><details class="rk" id="p-payroll">
+  <summary class="rk-row"><span class="rk-name"><span>Payroll</span></span>
+  <span class="rk-rating"><span class="pill c-fix">Fix</span></span>
+  <span class="ppl">14 → <b>12</b> people<span class="bar now" style="width:77.8%"></span><span class="bar next" style="width:66.7%"></span></span>
+  <span class="rev2">€2.9M<small>+9% in a year</small></span>
+  <span class="rk-take">Customers leave because local tax rules are missing. Fix that by 30 June or stop adding to it.</span><span class="rk-chev" aria-hidden="true"></span></summary>
+  <div class="rk-panel"><dl class="facts"><div><dt>Is it growing, stable or shrinking?</dt><dd>Growing: +9% in a year</dd></div><div><dt>Do customers use it and stay?</dt><dd>They use it, but 19% cancel each year.</dd></div><div><dt>Does it fit where we are going?</dt><dd>Good, if it works for local rules.</dd></div><div><dt>What else depends on it?</dt><dd>Nothing here</dd></div><div><dt>If we didn&#x27;t have it, would we start it today?</dt><dd>Not at 14 people. Yes, for a six-month fix with a clear test.</dd></div><div><dt>Biggest risk of this call</dt><dd>The tax rules may not be the real reason customers leave.</dd></div></dl><div class="rk-foot"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span><span class="chips"><a class="chip s3" href="#ev-E4" title="Data: Payroll customers cancel at 19% a year, against 8% for Invoicing">E4</a><a class="chip s2" href="#ev-E5" title="Anecdote: 9 of 14 customers who left Payroll named missing local tax rules">E5</a></span></div></div>
+</details><details class="rk" id="p-invoicing">
+  <summary class="rk-row"><span class="rk-name"><span>Invoicing</span></span>
+  <span class="rk-rating"><span class="pill c-hold">Hold</span></span>
+  <span class="ppl">18 → <b>14</b> people<span class="bar now" style="width:100.0%"></span><span class="bar next" style="width:77.8%"></span></span>
+  <span class="rev2">€14.2M<small>+6% in a year</small></span>
+  <span class="rk-take">Healthy and stable. It can run well with a smaller team.</span><span class="rk-chev" aria-hidden="true"></span></summary>
+  <div class="rk-panel"><dl class="facts"><div><dt>Is it growing, stable or shrinking?</dt><dd>Stable: +6% in a year</dd></div><div><dt>Do customers use it and stay?</dt><dd>Yes. 8% cancel each year, the lowest we have.</dd></div><div><dt>Does it fit where we are going?</dt><dd>Core. Every other product is sold to its customers.</dd></div><div><dt>What else depends on it?</dt><dd>Payments, Reporting</dd></div><div><dt>If we didn&#x27;t have it, would we start it today?</dt><dd>Yes, but as a product to keep healthy, not to expand.</dd></div><div><dt>Biggest risk of this call</dt><dd>Going below 14 people would slow fixes on the product that earns 60% of revenue.</dd></div></dl><div class="rk-foot"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span><span class="chips"><a class="chip s3" href="#ev-E8" title="Data: Invoicing grew 6%, with support tickets down 11%">E8</a></span></div></div>
+</details><details class="rk" id="p-reporting">
+  <summary class="rk-row"><span class="rk-name"><span>Reporting</span></span>
+  <span class="rk-rating"><span class="pill c-hold">Hold</span></span>
+  <span class="ppl">6 → <b>4</b> people<span class="bar now" style="width:33.3%"></span><span class="bar next" style="width:22.2%"></span></span>
+  <span class="rev2">€2.1M<small>+2% in a year</small></span>
+  <span class="rk-take">Well used, but more features would not bring in more revenue.</span><span class="rk-chev" aria-hidden="true"></span></summary>
+  <div class="rk-panel"><dl class="facts"><div><dt>Is it growing, stable or shrinking?</dt><dd>Stable: +2% in a year</dd></div><div><dt>Do customers use it and stay?</dt><dd>Yes. 64% of Invoicing customers open it weekly.</dd></div><div><dt>Does it fit where we are going?</dt><dd>Supports Invoicing; not a product customers buy alone.</dd></div><div><dt>What else depends on it?</dt><dd>Invoicing</dd></div><div><dt>If we didn&#x27;t have it, would we start it today?</dt><dd>Yes, as part of Invoicing.</dd></div><div><dt>Biggest risk of this call</dt><dd>A weak Reporting product could make Invoicing easier to leave.</dd></div></dl><div class="rk-foot"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span><span class="chips"><a class="chip s3" href="#ev-E9" title="Data: Reporting is used weekly by 64% of Invoicing customers but adds little new revenue">E9</a></span></div></div>
+</details><details class="rk" id="p-ai-assistant">
+  <summary class="rk-row"><span class="rk-name"><span>AI assistant<span class="kind">Bet</span></span></span>
+  <span class="rk-rating"><span class="pill c-hold">Hold</span></span>
+  <span class="ppl">6 → <b>6</b> people<span class="bar now" style="width:33.3%"></span><span class="bar next" style="width:33.3%"></span></span>
+  <span class="rev2">None yet<small>Pilot</small></span>
+  <span class="rk-take">Promising, but only seven customers have tried it. Decide after the pilot.</span><span class="rk-chev" aria-hidden="true"></span></summary>
+  <div class="rk-panel"><dl class="facts"><div><dt>Is it growing, stable or shrinking?</dt><dd>Too new to say: Pilot</dd></div><div><dt>Do customers use it and stay?</dt><dd>Early sign only: 5 of 7 pilot customers would keep it.</dd></div><div><dt>Does it fit where we are going?</dt><dd>Good, if it saves customers time on invoices.</dd></div><div><dt>What else depends on it?</dt><dd>Nothing here</dd></div><div><dt>If we didn&#x27;t have it, would we start it today?</dt><dd>Yes, at pilot size.</dd></div><div><dt>Biggest risk of this call</dt><dd>Waiting could cost a lead if a competitor launches first.</dd></div></dl><div class="rk-foot"><span class="meter s2" role="img" aria-label="Evidence: Anecdote"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><b>Anecdote</b></span><span class="chips"><a class="chip s2" href="#ev-E10" title="Anecdote: 5 of 7 pilot customers said they would keep the AI assistant">E10</a><a class="chip s1" href="#ev-E11" title="Opinion: Sales expects the AI assistant to win new deals in 2027">E11</a></span></div></div>
+</details><details class="rk" id="p-time-tracking">
+  <summary class="rk-row"><span class="rk-name"><span>Time tracking</span></span>
+  <span class="rk-rating"><span class="pill c-stop">Stop</span></span>
+  <span class="ppl">8 → <b>2</b> people<span class="bar now" style="width:44.4%"></span><span class="bar next" style="width:11.1%"></span></span>
+  <span class="rev2">€0.7M<small>−12% in a year</small></span>
+  <span class="rk-take">Shrinking and rarely opened. Two people close it by September.</span><span class="rk-chev" aria-hidden="true"></span></summary>
+  <div class="rk-panel"><dl class="facts"><div><dt>Is it growing, stable or shrinking?</dt><dd>Shrinking: −12% in a year</dd></div><div><dt>Do customers use it and stay?</dt><dd>Few do. 22% opened it in the last 30 days.</dd></div><div><dt>Does it fit where we are going?</dt><dd>Weak. Customers have moved to specialist tools.</dd></div><div><dt>What else depends on it?</dt><dd>Nothing here</dd></div><div><dt>If we didn&#x27;t have it, would we start it today?</dt><dd>No.</dd></div><div><dt>Biggest risk of this call</dt><dd>58 contracts run past the closing date and need an agreed exit.</dd></div></dl><div class="rk-foot"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span><span class="chips"><a class="chip s3" href="#ev-E6" title="Data: Time tracking revenue fell 12% to €0.7M; 410 customers remain">E6</a><a class="chip s3" href="#ev-E7" title="Data: Only 22% of Time tracking customers opened it in the last 30 days">E7</a><a class="chip s2" href="#ev-E12" title="Anecdote: 58 Time tracking customers have contracts that run past September 2027">E12</a></span></div></div>
+</details><div class="pf-total"><span><b>54 people assigned</b>, plus <b>6 held back</b> until 30 Jun 2027, makes 60. The Payroll and AI assistant results are not in yet.</span><span>Revenue today: €23.5M</span></div></section><section id="shares"><h2>Where people work and where revenue comes from today</h2><p class="kicker">A gap is a question, not an answer: new products need people before they earn. It matters most for older products.</p><div class="key"><span><i class="bar now"></i>Share of people</span><span><i class="bar money"></i>Share of revenue</span></div><div class="sh"><span class="sh-n">Invoicing</span><span class="sh-b"><span><span class="bar now" style="width:49.6%"></span></span><span>30%</span><span><span class="bar money" style="width:100.0%"></span></span><span>60%</span></span></div><div class="sh"><span class="sh-n">Payroll</span><span class="sh-b"><span><span class="bar now" style="width:38.6%"></span></span><span>23%</span><span><span class="bar money" style="width:20.4%"></span></span><span>12%</span></span></div><div class="sh"><span class="sh-n">Payments</span><span class="sh-b"><span><span class="bar now" style="width:22.1%"></span></span><span>13%</span><span><span class="bar money" style="width:25.4%"></span></span><span>15%</span></span></div><div class="sh"><span class="sh-n">Time tracking</span><span class="sh-b"><span><span class="bar now" style="width:22.1%"></span></span><span>13%</span><span><span class="bar money" style="width:4.9%"></span></span><span>3%</span></span></div><div class="sh"><span class="sh-n">Reporting</span><span class="sh-b"><span><span class="bar now" style="width:16.5%"></span></span><span>10%</span><span><span class="bar money" style="width:14.8%"></span></span><span>9%</span></span></div><div class="sh"><span class="sh-n">AI assistant</span><span class="sh-b"><span><span class="bar now" style="width:16.5%"></span></span><span>10%</span><span></span><span>0%</span></span></div></section><section id="commit"><h2>What each product has to show</h2><p class="kicker">Agreed now, so the next review starts from facts.</p><div class="tablewrap"><table class="commit"><thead><tr><th scope="col">Product</th><th scope="col">What it has to show</th><th scope="col">By</th><th scope="col">If it does not</th></tr></thead><tbody><tr><th scope="row">Payments</th><td data-label="What it has to show">Revenue reaches €5.2M</td><td data-label="By">31 Dec 2027</td><td data-label="If it does not">Move the 8 added people to the next best use</td></tr><tr><th scope="row">Payroll<span class="cause">To fix: Local tax rules are missing</span></th><td data-label="What it has to show">Yearly cancellations fall from 19% to 12%</td><td data-label="By">30 Jun 2027</td><td data-label="If it does not">Stop new work and plan an exit</td></tr><tr><th scope="row">AI assistant</th><td data-label="What it has to show">Passes the quality bar agreed for launch</td><td data-label="By">28 Feb 2027</td><td data-label="If it does not">Close the pilot and release 6 people</td></tr><tr><th scope="row">Time tracking</th><td data-label="What it has to show">Closed, with every customer moved or released</td><td data-label="By">30 Sep 2027</td><td data-label="If it does not">Go back over the exit plan and agree a new date</td></tr></tbody></table></div><p class="kicker">Invoicing and Reporting are reviewed at the next portfolio review (July 2027).</p></section><section id="exit"><h2>What stopping Time tracking takes</h2><div class="exit"><dl class="facts"><div><dt>Customers</dt><dd>410 remain, and each gets help to export or move their data</dd></div><div><dt>Contracts</dt><dd>58 run past September</dd></div><div><dt>Revenue we give up</dt><dd>€0.7M a year, before any customers we move to a partner</dd></div><div><dt>Where customers can go</dt><dd>A partner tool, or a data export to any other</dd></div><div><dt>People</dt><dd>6 move by 1 April; 2 stay until it closes</dd></div><div><dt>First step</dt><dd>Agree the exit offer with Legal and Support before anyone is told</dd></div><div><dt>Closed by</dt><dd>30 Sep 2027</dd></div></dl><p class="cite">Evidence <span class="chips"><a class="chip s3" href="#ev-E6" title="Data: Time tracking revenue fell 12% to €0.7M; 410 customers remain">E6</a><a class="chip s2" href="#ev-E12" title="Anecdote: 58 Time tracking customers have contracts that run past September 2027">E12</a></span></p></div></section><section id="options"><h2>Options considered</h2><ol class="alts"><li id="opt-a" class="chosen"><span class="opt-key" aria-label="Option A">A</span><div class="opt-body"><div class="alt-h"><strong>Fund Payments, hold some people back</strong><span class="tag">Recommended</span></div><p>Puts people behind the strongest evidence and keeps room for what we learn by June.</p></div></li><li id="opt-b" class=""><span class="opt-key" aria-label="Option B">B</span><div class="opt-body"><div class="alt-h"><strong>Fund Payments and the AI assistant now</strong></div><p>Faster if AI works, but it rests on seven pilot customers and a sales opinion.</p></div></li><li id="opt-c" class=""><span class="opt-key" aria-label="Option C">C</span><div class="opt-body"><div class="alt-h"><strong>Close Payroll as well</strong></div><p>Frees 12 more people but gives up €2.9M before testing a fix.</p></div></li><li id="opt-d" class=""><span class="opt-key" aria-label="Option D">D</span><div class="opt-body"><div class="alt-h"><strong>Keep the 2026 split</strong><span class="tag">Today's split</span></div><p>No disruption. Payments stays at 8 people while 22 work on Payroll and Time tracking.</p></div></li></ol></section><section id="gaps"><h2>What we don&#x27;t know yet</h2><ul class='plain'><li>Whether the tax rules are the main reason customers leave Payroll</li><li>How many Time tracking customers also pay for Invoicing, and might leave both</li><li>How many Invoicing engineers have the skills Payments needs</li></ul></section><div class="part part-appendix"><p class="part-h">Appendix</p><section id="evidence" class="appendix"><details><summary><h2>Evidence</h2><span class="sum-note">12 evidence items, 5 sources. <span class="open-word"></span></span></summary><p class="kicker">Strength: assumption (no source), opinion, anecdote (a few cases), data (measured at scale), tested (prototype, beta or experiment).</p><div class="tablewrap"><table class="evidence"><thead><tr><th scope="col">#</th><th scope="col">What we know</th><th scope="col">Source</th><th scope="col">Strength</th></tr></thead><tbody><tr id="ev-E1"><td class="eid">E1</td><td>Payments revenue grew 48% in 12 months to €3.6M</td><td class="src">Finance, ARR by product, Nov 2026</td><td class="str"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span></td></tr><tr id="ev-E2"><td class="eid">E2</td><td>31% of Invoicing customers use Payments; those customers cancel half as often</td><td class="src">Product analytics, 12-month cohort</td><td class="str"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span></td></tr><tr id="ev-E3"><td class="eid">E3</td><td>Three requested payment methods would take 8 more people about 9 months</td><td class="src">Engineering estimate</td><td class="str"><span class="meter s2" role="img" aria-label="Evidence: Anecdote"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><b>Anecdote</b></span></td></tr><tr id="ev-E4"><td class="eid">E4</td><td>Payroll customers cancel at 19% a year, against 8% for Invoicing</td><td class="src">Finance, cancellations by product</td><td class="str"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span></td></tr><tr id="ev-E5"><td class="eid">E5</td><td>9 of 14 customers who left Payroll named missing local tax rules</td><td class="src">Exit interviews, Q3 2026</td><td class="str"><span class="meter s2" role="img" aria-label="Evidence: Anecdote"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><b>Anecdote</b></span></td></tr><tr id="ev-E6"><td class="eid">E6</td><td>Time tracking revenue fell 12% to €0.7M; 410 customers remain</td><td class="src">Finance, ARR by product, Nov 2026</td><td class="str"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span></td></tr><tr id="ev-E7"><td class="eid">E7</td><td>Only 22% of Time tracking customers opened it in the last 30 days</td><td class="src">Product analytics</td><td class="str"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span></td></tr><tr id="ev-E8"><td class="eid">E8</td><td>Invoicing grew 6%, with support tickets down 11%</td><td class="src">Finance and support reports</td><td class="str"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span></td></tr><tr id="ev-E9"><td class="eid">E9</td><td>Reporting is used weekly by 64% of Invoicing customers but adds little new revenue</td><td class="src">Product analytics, finance</td><td class="str"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span></td></tr><tr id="ev-E10"><td class="eid">E10</td><td>5 of 7 pilot customers said they would keep the AI assistant</td><td class="src">Pilot interviews, Nov 2026</td><td class="str"><span class="meter s2" role="img" aria-label="Evidence: Anecdote"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><b>Anecdote</b></span></td></tr><tr id="ev-E11"><td class="eid">E11</td><td>Sales expects the AI assistant to win new deals in 2027</td><td class="src">Head of Sales</td><td class="str"><span class="meter s1" role="img" aria-label="Evidence: Opinion"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><b>Opinion</b></span></td></tr><tr id="ev-E12"><td class="eid">E12</td><td>58 Time tracking customers have contracts that run past September 2027</td><td class="src">Legal, contract list</td><td class="str"><span class="meter s2" role="img" aria-label="Evidence: Anecdote"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><b>Anecdote</b></span></td></tr></tbody></table></div><h3>What this is based on</h3><ul class='plain'><li>Finance: revenue by product <span class=who>(revenue, growth and cancellations, as of 30 Nov 2026)</span></li><li>Headcount sheet <span class=who>(people per product, as of 1 Dec 2026)</span></li><li>Product analytics <span class=who>(usage and retention, as of 10 Dec 2026)</span></li><li>Payroll exit interviews <span class=who>(why customers leave, as of 30 Sep 2026)</span></li><li>Contract list from Legal <span class=who>(Time tracking end dates, as of 4 Dec 2026)</span></li></ul></details></section></div>
+<footer><p>Sample for a made-up company. Every name and number is invented.</p><p class="made">Made with fund-or-not<br>by Damjan Gataric</p></footer>
+</main>
+<script>
+// Links to an evidence item open the folded appendix first.
+document.addEventListener("click", function (ev) {
+  var a = ev.target.closest && ev.target.closest('a[href^="#ev-"], a[href="#evidence"]');
+  var det = a && document.querySelector("#evidence details");
+  if (det && !det.open) det.open = true;
+});
+window.addEventListener("beforeprint", function () {
+  document.querySelectorAll("details").forEach(function (det) { det.open = true; });
+});
+</script>
+</body>
+</html>

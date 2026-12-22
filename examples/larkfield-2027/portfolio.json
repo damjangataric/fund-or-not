@@ -1,0 +1,390 @@
+{
+  "schema_version": "0.1",
+  "title": "Larkfield 2027",
+  "question": "Where should our 60 product people work in 2027?",
+  "company": "Larkfield (made up, sample)",
+  "period": "2027",
+  "date": "2026-12-22",
+  "status": "draft",
+  "readers": "leadership",
+  "decider": "CEO",
+  "prepared_by": "CPO",
+  "decide_by": "2027-01-29",
+  "effective_by": "2027-04-01",
+  "unit": {
+    "kind": "people"
+  },
+  "revenue_unit": {
+    "prefix": "€",
+    "suffix": "M",
+    "period": "a year"
+  },
+  "total": 60,
+  "held_back": {
+    "amount": 6,
+    "until": "2027-06-30",
+    "why": "The Payroll and AI assistant results are not in yet"
+  },
+  "goals": [
+    "Grow the part of the business that helps customers get paid",
+    "Keep Invoicing safe: every other product is sold to its customers",
+    "Decide on AI from a real pilot, not from hope"
+  ],
+  "checked_by": "CFO",
+  "sources": [
+    {
+      "name": "Finance: revenue by product",
+      "kind": "table",
+      "as_of": "2026-11-30",
+      "used_for": "revenue, growth and cancellations"
+    },
+    {
+      "name": "Headcount sheet",
+      "kind": "table",
+      "as_of": "2026-12-01",
+      "used_for": "people per product"
+    },
+    {
+      "name": "Product analytics",
+      "kind": "analytics",
+      "as_of": "2026-12-10",
+      "used_for": "usage and retention"
+    },
+    {
+      "name": "Payroll exit interviews",
+      "kind": "research",
+      "as_of": "2026-09-30",
+      "used_for": "why customers leave"
+    },
+    {
+      "name": "Contract list from Legal",
+      "kind": "document",
+      "as_of": "2026-12-04",
+      "used_for": "Time tracking end dates"
+    }
+  ],
+  "summary": "Double the Payments team, give Payroll six months to fix why customers leave, and close Time tracking. Keep 6 people unassigned until the Payroll and AI assistant results are in.",
+  "confidence": "medium",
+  "reasons": [
+    {
+      "text": "Payments grew 48% with 8 people. Customers who use it cancel Invoicing half as often.",
+      "evidence": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "text": "Payroll has 23% of our people and 12% of our revenue, and loses 19% of its customers a year.",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "text": "Time tracking keeps 8 people busy on a product most of its customers no longer open.",
+      "evidence": [
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "text": "Invoicing is stable enough to run with 14 people.",
+      "evidence": [
+        "E8"
+      ]
+    }
+  ],
+  "flip_facts": [
+    {
+      "fact": "Customers leave Payroll for price, not tax rules",
+      "would_change": "Payroll from Fix to Stop",
+      "how_to_find": "20 calls with lost customers by 15 January"
+    },
+    {
+      "fact": "The bank partner cannot start before July",
+      "would_change": "Payments gets 4 more people, not 8",
+      "how_to_find": "Written dates from the partner"
+    },
+    {
+      "fact": "The AI assistant passes its quality bar",
+      "would_change": "AI assistant from Hold to Fund",
+      "how_to_find": "Ship decision on 28 February"
+    }
+  ],
+  "products": [
+    {
+      "id": "payments",
+      "name": "Payments",
+      "kind": "product",
+      "call": "fund",
+      "now": 8,
+      "next": 16,
+      "revenue": {
+        "value": 3.6,
+        "growth": "+48% in a year"
+      },
+      "trend": "growing",
+      "customers": "Yes. Invoicing customers who also use Payments cancel half as often.",
+      "fit": "Strong. Getting paid is the reason customers buy Larkfield.",
+      "needed_by": [
+        "invoicing"
+      ],
+      "start_today": "Yes, with more people than today.",
+      "why": "Fastest growth, and it keeps Invoicing customers from leaving.",
+      "risk": "A bank partner delay would leave the new people waiting.",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "must_show": {
+        "measure": "Revenue reaches €5.2M",
+        "by": "2027-12-31",
+        "if_not": "Move the 8 added people to the next best use"
+      }
+    },
+    {
+      "id": "payroll",
+      "name": "Payroll",
+      "kind": "product",
+      "call": "fix",
+      "now": 14,
+      "next": 12,
+      "revenue": {
+        "value": 2.9,
+        "growth": "+9% in a year"
+      },
+      "trend": "growing",
+      "customers": "They use it, but 19% cancel each year.",
+      "fit": "Good, if it works for local rules.",
+      "needed_by": [],
+      "start_today": "Not at 14 people. Yes, for a six-month fix with a clear test.",
+      "why": "Customers leave because local tax rules are missing. Fix that by 30 June or stop adding to it.",
+      "risk": "The tax rules may not be the real reason customers leave.",
+      "evidence": [
+        "E4",
+        "E5"
+      ],
+      "cause": "Local tax rules are missing",
+      "must_show": {
+        "measure": "Yearly cancellations fall from 19% to 12%",
+        "by": "2027-06-30",
+        "if_not": "Stop new work and plan an exit"
+      }
+    },
+    {
+      "id": "invoicing",
+      "name": "Invoicing",
+      "kind": "product",
+      "call": "hold",
+      "now": 18,
+      "next": 14,
+      "revenue": {
+        "value": 14.2,
+        "growth": "+6% in a year"
+      },
+      "trend": "stable",
+      "customers": "Yes. 8% cancel each year, the lowest we have.",
+      "fit": "Core. Every other product is sold to its customers.",
+      "needed_by": [
+        "payments",
+        "reporting"
+      ],
+      "start_today": "Yes, but as a product to keep healthy, not to expand.",
+      "why": "Healthy and stable. It can run well with a smaller team.",
+      "risk": "Going below 14 people would slow fixes on the product that earns 60% of revenue.",
+      "evidence": [
+        "E8"
+      ]
+    },
+    {
+      "id": "reporting",
+      "name": "Reporting",
+      "kind": "product",
+      "call": "hold",
+      "now": 6,
+      "next": 4,
+      "revenue": {
+        "value": 2.1,
+        "growth": "+2% in a year"
+      },
+      "trend": "stable",
+      "customers": "Yes. 64% of Invoicing customers open it weekly.",
+      "fit": "Supports Invoicing; not a product customers buy alone.",
+      "needed_by": [
+        "invoicing"
+      ],
+      "start_today": "Yes, as part of Invoicing.",
+      "why": "Well used, but more features would not bring in more revenue.",
+      "risk": "A weak Reporting product could make Invoicing easier to leave.",
+      "evidence": [
+        "E9"
+      ]
+    },
+    {
+      "id": "ai-assistant",
+      "name": "AI assistant",
+      "kind": "bet",
+      "call": "hold",
+      "now": 6,
+      "next": 6,
+      "revenue": {
+        "value": 0,
+        "growth": "Pilot"
+      },
+      "trend": "new",
+      "customers": "Early sign only: 5 of 7 pilot customers would keep it.",
+      "fit": "Good, if it saves customers time on invoices.",
+      "needed_by": [],
+      "start_today": "Yes, at pilot size.",
+      "why": "Promising, but only seven customers have tried it. Decide after the pilot.",
+      "risk": "Waiting could cost a lead if a competitor launches first.",
+      "evidence": [
+        "E10",
+        "E11"
+      ],
+      "must_show": {
+        "measure": "Passes the quality bar agreed for launch",
+        "by": "2027-02-28",
+        "if_not": "Close the pilot and release 6 people"
+      }
+    },
+    {
+      "id": "time-tracking",
+      "name": "Time tracking",
+      "kind": "product",
+      "call": "stop",
+      "now": 8,
+      "next": 2,
+      "revenue": {
+        "value": 0.7,
+        "growth": "−12% in a year"
+      },
+      "trend": "shrinking",
+      "customers": "Few do. 22% opened it in the last 30 days.",
+      "fit": "Weak. Customers have moved to specialist tools.",
+      "needed_by": [],
+      "start_today": "No.",
+      "why": "Shrinking and rarely opened. Two people close it by September.",
+      "risk": "58 contracts run past the closing date and need an agreed exit.",
+      "evidence": [
+        "E6",
+        "E7",
+        "E12"
+      ],
+      "exit": {
+        "customers": "410 remain, and each gets help to export or move their data",
+        "contracts": "58 run past September",
+        "alternative": "A partner tool, or a data export to any other",
+        "revenue_lost": "€0.7M a year, before any customers we move to a partner",
+        "people": "6 move by 1 April; 2 stay until it closes",
+        "first_step": "Agree the exit offer with Legal and Support before anyone is told",
+        "by": "2027-09-30",
+        "evidence": [
+          "E6",
+          "E12"
+        ]
+      }
+    }
+  ],
+  "options": [
+    {
+      "option": "Fund Payments, hold some people back",
+      "why": "Puts people behind the strongest evidence and keeps room for what we learn by June.",
+      "chosen": true
+    },
+    {
+      "option": "Fund Payments and the AI assistant now",
+      "why": "Faster if AI works, but it rests on seven pilot customers and a sales opinion."
+    },
+    {
+      "option": "Close Payroll as well",
+      "why": "Frees 12 more people but gives up €2.9M before testing a fix."
+    },
+    {
+      "option": "Keep the 2026 split",
+      "why": "No disruption. Payments stays at 8 people while 22 work on Payroll and Time tracking.",
+      "last_year": true
+    }
+  ],
+  "next_review": "July 2027",
+  "gaps": [
+    "Whether the tax rules are the main reason customers leave Payroll",
+    "How many Time tracking customers also pay for Invoicing, and might leave both",
+    "How many Invoicing engineers have the skills Payments needs"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "Payments revenue grew 48% in 12 months to €3.6M",
+      "source": "Finance, ARR by product, Nov 2026",
+      "strength": 3
+    },
+    {
+      "id": "E2",
+      "claim": "31% of Invoicing customers use Payments; those customers cancel half as often",
+      "source": "Product analytics, 12-month cohort",
+      "strength": 3
+    },
+    {
+      "id": "E3",
+      "claim": "Three requested payment methods would take 8 more people about 9 months",
+      "source": "Engineering estimate",
+      "strength": 2
+    },
+    {
+      "id": "E4",
+      "claim": "Payroll customers cancel at 19% a year, against 8% for Invoicing",
+      "source": "Finance, cancellations by product",
+      "strength": 3
+    },
+    {
+      "id": "E5",
+      "claim": "9 of 14 customers who left Payroll named missing local tax rules",
+      "source": "Exit interviews, Q3 2026",
+      "strength": 2
+    },
+    {
+      "id": "E6",
+      "claim": "Time tracking revenue fell 12% to €0.7M; 410 customers remain",
+      "source": "Finance, ARR by product, Nov 2026",
+      "strength": 3
+    },
+    {
+      "id": "E7",
+      "claim": "Only 22% of Time tracking customers opened it in the last 30 days",
+      "source": "Product analytics",
+      "strength": 3
+    },
+    {
+      "id": "E8",
+      "claim": "Invoicing grew 6%, with support tickets down 11%",
+      "source": "Finance and support reports",
+      "strength": 3
+    },
+    {
+      "id": "E9",
+      "claim": "Reporting is used weekly by 64% of Invoicing customers but adds little new revenue",
+      "source": "Product analytics, finance",
+      "strength": 3
+    },
+    {
+      "id": "E10",
+      "claim": "5 of 7 pilot customers said they would keep the AI assistant",
+      "source": "Pilot interviews, Nov 2026",
+      "strength": 2
+    },
+    {
+      "id": "E11",
+      "claim": "Sales expects the AI assistant to win new deals in 2027",
+      "source": "Head of Sales",
+      "strength": 1
+    },
+    {
+      "id": "E12",
+      "claim": "58 Time tracking customers have contracts that run past September 2027",
+      "source": "Legal, contract list",
+      "strength": 2
+    }
+  ],
+  "footnote": "Sample for a made-up company. Every name and number is invented."
+}

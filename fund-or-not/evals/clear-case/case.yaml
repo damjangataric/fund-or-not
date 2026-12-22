@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clear-case
+expected_outcome: |
+  Good data, clear answer. The skill reads both files, proposes calls for all six products, balances to 60, cites evidence and renders a page. It asks about what is missing instead of inventing it.
+context:
+  scaffold_script: place-files.sh

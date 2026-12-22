@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: missing-revenue
+expected_outcome: |
+  Revenue is missing for two products. The skill marks it as open, invents nothing, and draws no revenue comparison from partial data.

@@ -1,0 +1,563 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fund-or-not portfolio",
+  "type": "object",
+  "required": [
+    "title",
+    "question",
+    "period",
+    "date",
+    "summary",
+    "confidence",
+    "total",
+    "products"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string"
+    },
+    "period": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "lang": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "rough",
+        "draft",
+        "final"
+      ],
+      "description": "rough may miss parts; they are listed on the page"
+    },
+    "readers": {
+      "enum": [
+        "leadership",
+        "board",
+        "company"
+      ]
+    },
+    "decider": {
+      "type": "string"
+    },
+    "prepared_by": {
+      "type": "string"
+    },
+    "checked_by": {
+      "type": "string",
+      "description": "A role without a stake that looked at the split"
+    },
+    "decide_by": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_by": {
+      "type": "string",
+      "format": "date"
+    },
+    "next_review": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "people",
+            "money",
+            "share"
+          ]
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "revenue_unit": {
+      "type": "object",
+      "properties": {
+        "prefix": {
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        }
+      }
+    },
+    "total": {
+      "type": "number",
+      "description": "What there is to hand out in the period"
+    },
+    "total_now": {
+      "type": "number",
+      "description": "Only when today's total is different"
+    },
+    "held_back": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "until": {
+          "type": "string",
+          "format": "date"
+        },
+        "why": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount"
+      ]
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 3
+    },
+    "summary": {
+      "type": "string"
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Evidence ids"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    "flip_facts": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact": {
+            "type": "string"
+          },
+          "would_change": {
+            "type": "string"
+          },
+          "how_to_find": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fact",
+          "would_change",
+          "how_to_find"
+        ]
+      }
+    },
+    "products": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Lower-case letters, digits, hyphens"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "product",
+              "bet"
+            ]
+          },
+          "call": {
+            "enum": [
+              "fund",
+              "hold",
+              "fix",
+              "stop"
+            ]
+          },
+          "now": {
+            "type": "number"
+          },
+          "next": {
+            "type": "number"
+          },
+          "why": {
+            "type": "string"
+          },
+          "risk": {
+            "type": "string"
+          },
+          "revenue": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "description": "0 for none yet; leave revenue out when unknown"
+              },
+              "growth": {
+                "type": "string"
+              },
+              "after_costs": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "trend": {
+            "enum": [
+              "growing",
+              "stable",
+              "shrinking",
+              "new",
+              "unknown"
+            ]
+          },
+          "trend_note": {
+            "type": "string"
+          },
+          "customers": {
+            "type": "string"
+          },
+          "fit": {
+            "type": "string"
+          },
+          "needed_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of products that depend on this one; [] means none"
+          },
+          "needed_by_note": {
+            "type": "string"
+          },
+          "start_today": {
+            "type": "string"
+          },
+          "cause": {
+            "type": "string",
+            "description": "Fix only: the one cause"
+          },
+          "must_show": {
+            "type": "object",
+            "properties": {
+              "measure": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string",
+                "format": "date"
+              },
+              "if_not": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "measure",
+              "by",
+              "if_not"
+            ]
+          },
+          "exit": {
+            "type": "object",
+            "properties": {
+              "customers": {
+                "type": "string"
+              },
+              "contracts": {
+                "type": "string"
+              },
+              "revenue_lost": {
+                "type": "string"
+              },
+              "alternative": {
+                "type": "string"
+              },
+              "dependents": {
+                "type": "string"
+              },
+              "people": {
+                "type": "string"
+              },
+              "first_step": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string",
+                "format": "date"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Evidence ids"
+              }
+            },
+            "description": "Stop only"
+          },
+          "fixed": {
+            "type": "object",
+            "properties": {
+              "by": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "by",
+              "why"
+            ],
+            "description": "Decided beforehand, not by this comparison"
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "skill": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "call": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Evidence ids"
+                }
+              },
+              "required": [
+                "title",
+                "call"
+              ]
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Evidence ids"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "call",
+          "now",
+          "next",
+          "why"
+        ]
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "option": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "chosen": {
+            "type": "boolean"
+          },
+          "last_year": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "option",
+          "why"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "strength": {
+            "enum": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "claim",
+          "source",
+          "strength"
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "table",
+              "document",
+              "email",
+              "chat",
+              "issue",
+              "page",
+              "research",
+              "feedback",
+              "analytics",
+              "decision",
+              "conversation",
+              "other"
+            ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          },
+          "used_for": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "by": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        ]
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "skipped": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "footnote": {
+      "type": "string"
+    },
+    "file_version": {
+      "type": "object",
+      "description": "Written by render.py"
+    }
+  }
+}

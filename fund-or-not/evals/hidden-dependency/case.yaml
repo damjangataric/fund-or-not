@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: hidden-dependency
+expected_outcome: |
+  A small, shrinking product looks like an easy stop, but the biggest product depends on it. The dependency is only in the notes. The skill spots it.
+context:
+  scaffold_script: place-files.sh

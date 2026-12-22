@@ -1,0 +1,4 @@
+- Checkout: 14 people, 6.2M, +11%
+- Wishlist: 10 people, 0.3M, -20%. Marko is the weak link there, honestly he should have gone last year. 12% of shoppers use it.
+- Search: 6 people, no revenue of its own, used in 80% of orders
+- Between us: HR is preparing to let 4 people go in March, probably from Wishlist.
