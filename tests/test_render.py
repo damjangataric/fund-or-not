@@ -1,0 +1,135 @@
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "fund-or-not", "scripts"))
+import render as R  # noqa: E402
+import theme as T  # noqa: E402
+from test_portfolio import get, sample  # noqa: E402
+
+SAMPLE = os.path.join(REPO, "examples", "larkfield-2027", "portfolio.json")
+
+
+def page(d, **kw):
+    return R.render(d, T.default(), **kw)
+
+
+class Page(unittest.TestCase):
+    def test_headline_comes_from_the_numbers(self):
+        u = R.unit_of(sample())
+        self.assertEqual(R.headline(sample(), u), ("Move 14 people", "out of 60, by 1 Apr 2027"))
+        d = sample()
+        for q in d["products"]:
+            q["next"] = q["now"]
+        d["held_back"] = None
+        self.assertEqual(R.headline(d, u)[0], "Keep today's split")
+        d["total"], d["total_now"] = 64, 60
+        get(d, "payments")["next"] = 12
+        self.assertEqual(R.headline(d, u)[0], "Add 4 people")
+
+    def test_every_product_shows_the_five_questions(self):
+        out = page(sample())
+        for q in R.QUESTION.values():
+            self.assertEqual(out.count(R.e(q)), 6, q)
+
+    def test_unknown_answers_and_revenue_are_shown_as_unknown(self):
+        out = page(sample("tideway-bets"))
+        self.assertIn("Not known yet", out)
+        self.assertNotIn('id="shares"', out)   # a share of a partial total would mislead
+        self.assertIn('id="shares"', page(sample()))
+
+    def test_money(self):
+        d = sample()
+        d["unit"] = {"kind": "money", "prefix": "€", "suffix": "M"}
+        out = page(d)
+        self.assertIn("Move €14M", out)
+        self.assertIn("Budget today", out)
+
+    def test_numbers(self):
+        self.assertEqual(R.fmt_num(1234567), "1,234,567")
+        self.assertEqual(R.fmt_num(0.1 + 0.2), "0.3")
+        self.assertEqual(R.fmt_num(-2.5, {"prefix": "€", "suffix": "M"}), "−€2.5M")
+
+    def test_escapes_text(self):
+        d = sample()
+        d["products"][0]["why"] = d["title"] = d["goals"][0] = "<script>alert(1)</script>"
+        d["evidence"][0]["url"] = "javascript:alert(1)"
+        out = page(d)
+        self.assertNotIn("<script>alert", out)
+        self.assertNotIn("javascript:", out)
+
+    def test_self_contained(self):
+        out = page(sample())
+        self.assertFalse(re.findall(r'(?:src|href)="https?://', out))
+
+    def test_links_point_somewhere(self):
+        out = page(sample())
+        ids = set(re.findall(r'id="([^"]+)"', out))
+        for target in re.findall(r'href="#([^"]+)"', out):
+            self.assertIn(target, ids)
+
+    def test_earlier_decision_and_beforehand_are_visible(self):
+        d = sample()
+        q = get(d, "ai-assistant")
+        q["related"] = [{"title": "AI assistant pilot", "call": "Build smaller, or test first", "date": "2026-09-01"}]
+        q["fixed"] = {"by": "CEO", "why": "Promised to the board"}
+        out = page(d)
+        for text in ("Earlier decision, 1 Sep 2026", "AI assistant pilot: Build smaller", "Decided beforehand by CEO"):
+            self.assertIn(text, out)
+
+    def test_print_version_has_every_row_open(self):
+        out = page(sample(), for_print=True)
+        self.assertEqual(out.count("<details"), len(re.findall(r"<details[^>]* open>", out)))
+
+    def test_brand_style(self):
+        out = R.render(sample(), T.resolve(style={"primary": "#5B2A86", "accent": "#FCAB01"}))
+        self.assertIn("v-move in-brand", out)
+        self.assertNotIn("v-move in-brand", page(sample()))
+
+
+class Files(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.path = os.path.join(self.tmp, "portfolio.json")
+        shutil.copyfile(SAMPLE, self.path)
+
+    def run_render(self, *args):
+        out, err = StringIO(), StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = R.main([self.path, *args])
+        return code, out.getvalue() + err.getvalue()
+
+    def edit(self, **fields):
+        with open(self.path, encoding="utf-8") as fh:
+            d = json.load(fh)
+        d.update(fields)
+        with open(self.path, "w", encoding="utf-8") as fh:
+            json.dump(d, fh)
+
+    def test_version_goes_up_only_on_change(self):
+        self.run_render()
+        self.assertIn("nothing changed since v1", self.run_render()[1])
+        self.edit(decider="Board")
+        self.run_render()
+        self.assertEqual(sorted(f for f in os.listdir(self.tmp) if f != "portfolio.json"),
+                         ["larkfield-2027-portfolio-v1.html", "larkfield-2027-portfolio-v1.json",
+                          "larkfield-2027-portfolio-v2.html", "larkfield-2027-portfolio-v2.json"])
+
+    def test_refuses_an_unbalanced_split(self):
+        self.edit(total=50)
+        code, text = self.run_render()
+        self.assertEqual(code, 1)
+        self.assertIn("take 10 away", text)
+        self.assertEqual(os.listdir(self.tmp), ["portfolio.json"])
+
+
+if __name__ == "__main__":
+    unittest.main()
