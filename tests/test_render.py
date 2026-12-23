@@ -89,21 +89,24 @@ class Page(unittest.TestCase):
         self.assertEqual(out.count("<details"), len(re.findall(r"<details[^>]* open>", out)))
 
     def test_footer_note_takes_two_rows(self):
-        self.assertEqual(R.two_rows("One here. Two <b> here."), "One here.<br>Two &lt;b&gt; here.")
+        self.assertEqual(R.two_rows("One here. Two <b> here."), "One here. <br>Two &lt;b&gt; here.")
         self.assertEqual(R.two_rows("Only one sentence"), "Only one sentence")
-        self.assertIn("five questions.<br>Evidence strength", page({**sample(), "footnote": ""}))
+        self.assertIn("five questions. <br>Evidence strength", page({**sample(), "footnote": ""}))
 
     def test_brand_style(self):
         out = R.render(sample(), T.resolve(style={"primary": "#5B2A86", "accent": "#FCAB01"}))
         self.assertIn("v-move in-brand", out)
+        self.assertIn('<body class="brand own-marks">', out)
+        self.assertIn('<body class="brand">', R.render(sample(), T.resolve(style={"primary": "#5B2A86"}), verdict_colours="semantic"))
+        self.assertIn("<body>", page(sample()))
         self.assertNotIn("v-move in-brand", page(sample()))
 
-    def _css_pack(self, tmp, dark_accent):
+    def _css_pack(self, tmp, dark_accent, extra=""):
         os.makedirs(os.path.join(tmp, "css"))
         with open(os.path.join(tmp, "brand.json"), "w") as fh:
             json.dump({"brand": {"name": "Peak"}}, fh)
         with open(os.path.join(tmp, "css", "brand.css"), "w") as fh:
-            fh.write(":root { --color-brand-night: #14213D; --color-brand-snow: #F7FAFC; --color-brand-glacier: #CFE3EF; "
+            fh.write(":root { " + extra + "--color-brand-night: #14213D; --color-brand-snow: #F7FAFC; --color-brand-glacier: #CFE3EF; "
                      "--color-primary: #14213D; --color-accent: #B84300; --color-surface: #FDFEFF; --color-background: #F7FAFC; "
                      "--color-text: #14213D; --color-text-muted: #435C7A; }\n"
                      '[data-theme="dark"] { --color-accent: %s; }' % dark_accent)
@@ -133,6 +136,24 @@ class Page(unittest.TestCase):
             v = T.resolve(style={"primary": primary, "accent": accent})["vars"]
             for ink in ("badge-ink", "on-primary"):
                 self.assertGreaterEqual(T.contrast(v[ink], v["primary"]), 4.5, (primary, accent, ink))
+
+    def test_labels_use_the_brands_own_middle_shade(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            v = self._css_pack(tmp, "#FF6B1A")
+            self.assertTrue(T.contrast(v["tint"], v["bg"]) < T.contrast(v["shade"], v["bg"]) < T.contrast(v["primary"], v["bg"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self._css_pack(tmp, "#FF6B1A", "--color-brand-ridge: #2F6096;")["shade"], "#2F6096")
+
+    def test_middle_shade_is_never_a_shade_of_the_accent(self):
+        v = T.resolve(brand=os.path.join(REPO, "fund-or-not", "evals", "_shared", "acme-brand"))["vars"]
+        self.assertNotIn(v["shade"], (v["accent"], v["accent-ink"]))
+        self.assertGreater(T.contrast(v["primary"], v["shade"]), 1.5)
+
+    def test_labels_stay_readable_for_any_brand(self):
+        for primary, accent in (("#111111", "#FCAB01"), ("#1B7F79", "#E4572E"), ("#F2C230", "#1D3D8F"), ("#C2185B", "#C2185B"), ("#666666", "#666666")):
+            v = T.resolve(style={"primary": primary, "accent": accent})["vars"]
+            for ink, fill in (("on-shade", "shade"), ("on-accent", "accent"), ("text", "tint")):
+                self.assertGreaterEqual(T.contrast(v[ink], v[fill]), 4.5, (primary, ink))
 
     def test_text_stays_readable_on_the_tint(self):
         for primary in ("#111111", "#F2C230", "#1B7F79", "#D9D9D9", "#C2185B"):

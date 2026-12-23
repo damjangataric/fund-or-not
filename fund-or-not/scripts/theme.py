@@ -329,6 +329,16 @@ def add_balance(theme, colours=(), bright=None):
             v["accent"], v["on-accent"] = bright, on
     v["on-primary"] = max((v["bg"], v["text"], "#FBFBF9", "#111111"), key=lambda c: contrast(c, v["primary"]))
     v["badge-ink"] = v["accent"] if contrast(v["accent"], v["primary"]) >= 4.5 else v["on-primary"]
+
+    # A middle shade between the tint and the primary, for labels: the brand's own when it has one
+    # (never a shade of the accent, which marks what needs attention)
+    def ink(c):
+        return max((v["bg"], v["text"], "#FBFBF9", "#111111"), key=lambda t: contrast(t, c))
+
+    middle = [c for c in colours if same_family(c, v["primary"]) and not same_family(c, v["accent"]) and 3 <= contrast(c, v["bg"]) < contrast(v["primary"], v["bg"])]
+    middle += [mix(v["primary"], v["bg"], s) for s in (.68, .75, .85)]
+    v["shade"] = next((c for c in middle if contrast(ink(c), c) >= 4.5), v["primary"])
+    v["on-shade"] = ink(v["shade"])
     return theme
 
 

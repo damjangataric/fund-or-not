@@ -158,7 +158,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .evidence tr:target { background: var(--surface); }
 
 /* options: equal cards. The recommended one differs in four ways that do not need colour: a thick border, a fill, a solid label and a solid letter */
-.alts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-md); }
+.alts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-md); }
 .alts li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-sm); align-items: start; border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-md); scroll-margin-top: var(--space-lg); }
 .alts li.chosen { border: 2px solid var(--primary); padding: calc(var(--space-md) - 1px); background: var(--tint, color-mix(in srgb, var(--primary) 7%, var(--bg))); }
 .alts li:target { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
@@ -197,6 +197,7 @@ footer p { margin: 0; }
   .risks th, .risks td { border: 0; padding: 0; width: auto !important; }
   .risks .rsum, .risks .rev { grid-column: 1 / -1; }
   footer { flex-direction: column; }
+  footer p:not(.made) br { display: none; }
 }
 
 /* parts: named blocks of the page on their own band (today the evidence appendix). Tints never use the red,
@@ -236,6 +237,7 @@ footer p { margin: 0; }
 .rk-chev { width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); align-self: center; justify-self: center; margin-top: -4px; transition: transform .15s; }
 .rk[open] .rk-chev { transform: rotate(-135deg); margin-top: 4px; }
 .rk[open] { --rk-panel: color-mix(in srgb, var(--primary) 5%, var(--bg)); }
+.brand .rk[open] { --rk-panel: color-mix(in srgb, var(--tint) 45%, var(--bg)); }
 .rk[open] > .rk-row { background: var(--rk-panel); border-radius: var(--rk-r) var(--rk-r) 0 0; }
 .rk[open] > .rk-row:hover { background: var(--rk-panel); }
 .rk-panel { padding: var(--space-sm) var(--space-md) var(--space-md) calc(9.75rem + 5rem + 2 * var(--space-md) + var(--space-xs));
@@ -318,6 +320,23 @@ footer p { margin: 0; }
 .open-word::before { content: "Show"; }
 details[open] .open-word::before { content: "Hide"; }
 .appendix details[open] > summary { margin-bottom: var(--space-xs); }
+
+/* labels in the brand's own colours: pale shade, middle shade and accent say how much attention something needs,
+   and darker evidence tags are stronger. The words always say it too. --verdict-colours semantic keeps green, amber and red. */
+.own-marks .r-low { color: var(--text); background: var(--tint); }
+.own-marks .r-medium, .own-marks .k-holds { color: var(--on-shade); background: var(--shade); }
+.own-marks .r-high, .own-marks .k-triggered { color: var(--on-accent); background: var(--accent); }
+.own-marks .k-open { color: var(--text); background: var(--bg); box-shadow: inset 0 0 0 1px var(--shade); }
+.own-marks .chip.s4 { color: var(--on-primary); background: var(--primary); }
+.own-marks .chip.s3 { color: var(--on-shade); background: var(--shade); }
+.own-marks .chip.s2 { color: var(--text); background: var(--tint); box-shadow: inset 0 0 0 1px var(--shade); }
+.own-marks .chip.s1 { color: var(--text); background: var(--bg); box-shadow: inset 0 0 0 1px var(--shade); }
+.own-marks .chip.s0 { color: var(--muted); background: var(--bg); box-shadow: none; outline: 1px dashed var(--muted); outline-offset: -1px; }
+.own-marks .meter i.on { background: var(--primary); }
+.own-marks .sc-gaps { color: var(--text); }
+.own-marks .sc-gaps::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--accent); }
+.own-marks .warn { color: var(--text); background: var(--bg); border: 2px solid var(--accent); }
+.own-marks .warn b, .own-marks .aibar .tag { color: var(--primary); }
 
 /* phones: tables become labelled cards */
 @media (max-width: 720px) {
