@@ -75,6 +75,9 @@ def headline(d, u):
         sub = f"{u['words'](t['now'])} today, {u['fmt'](t['total'])} in {d['period']}{by}"
     else:
         sub = f"out of {u['fmt'](t['total'])}{by}"
+    asked = P.asked_total(d)
+    if asked is not None:
+        sub += f". Teams asked for {u['fmt'](asked)}"
     if t["moved"]:
         return f"Move {u['words'](t['moved'])}", sub
     if grows > 0:
@@ -86,6 +89,12 @@ def headline(d, u):
 
 def bar(kind, value, top):
     return f'<span class="bar {kind}" style="width:{max(0, value) / top * 100:.1f}%"></span>' if value > 0 else ""
+
+
+def opinion_note(d, ids):
+    """Marks a reason or a call that leans on something nobody has confirmed, so it can't read as a fact."""
+    weak = P.unconfirmed(d, ids)
+    return f'<span class="unsure">Not confirmed: {e(", ".join(weak))}</span>' if weak else ""
 
 
 def rev_text(p, ru):
@@ -183,6 +192,7 @@ def split_section(d, u, idx, t_, for_print):
     names = {q["id"]: q["name"] for q in ps}
     ru = d.get("revenue_unit") or {}
     top = max([max(q["now"], q["next"]) for q in ps] + [0.01])   # never divide by zero
+    with_rev = any(P.revenue(q) for q in ps)   # a column of "Not known yet" says nothing: the open questions say it once
     rows = []
     for q in ps:
         rev, sub = rev_text(q, ru)
@@ -191,16 +201,17 @@ def split_section(d, u, idx, t_, for_print):
         rows.append(f"""<details class="rk" id="p-{e(q['id'])}"{" open" if for_print else ""}>
   <summary class="rk-row"><span class="rk-name"><span>{e(q['name'])}{'<span class="kind">Bet</span>' if q.get("kind") == "bet" else ""}{'<span class="kind">Decided beforehand</span>' if q.get("fixed") else ""}</span></span>
   <span class="rk-rating"><span class="pill c-{q['call']}">{CALL[q['call']]}</span></span>
-  <span class="ppl">{e(u['fmt'](q['now']))} → <b>{e(u['fmt'](q['next']))}</b>{noun}{bar("now", q["now"], top)}{bar("next", q["next"], top)}</span>
-  <span class="rev2">{e(rev)}<small>{e(sub)}</small></span>
+  <span class="ppl">{e(u['fmt'](q['now']))} → <b>{e(u['fmt'](q['next']))}</b>{noun}{bar("now", q["now"], top)}{bar("next", q["next"], top)}{f'<small class="asked">Asked for {e(u["fmt"](q["asked"]))}</small>' if P.is_num(q.get("asked")) else ""}</span>
+  {f'<span class="rev2">{e(rev)}<small>{e(sub)}</small></span>' if with_rev else ""}
   <span class="rk-take">{t_(q['why'])}</span><span class="rk-chev" aria-hidden="true"></span></summary>
-  <div class="rk-panel"><dl class="facts">{answers(q, names)}</dl><div class="rk-foot">{meter(s)}{chips(q.get("evidence"), idx)}</div></div>
+  <div class="rk-panel"><dl class="facts">{answers(q, names)}</dl><div class="rk-foot">{meter(s)}{chips(q.get("evidence"), idx)}{opinion_note(d, q.get("evidence")) if s > 1 else ""}</div></div>
 </details>""")
     head = {"people": "People", "money": "Budget", "share": "Share"}[u["kind"]]
     key = (f'<div class="key"><span><i class="bar now"></i>{head} today</span><span><i class="bar next"></i>{head} proposed</span></div>')
     period = ru.get("period")
-    cols = (f'<div class="pf-head" aria-hidden="true"><span>Product</span><span>Call</span><span>{head}</span>'
-            f'<span>{"Yearly revenue" if period in (None, "a year") else "Revenue " + e(period)}</span><span>Why</span><span></span></div>')
+    rev_head = f'<span>{"Yearly revenue" if period in (None, "a year") else "Revenue " + e(period)}</span>' if with_rev else ""
+    cols = (f'<div class="pf-h"><div class="pf-head" aria-hidden="true"><span>Product</span><span>Call</span><span>{head}</span>'
+            f'{rev_head}<span>Why</span><span></span></div></div>')
     line = f'<b>{e(u["words"](t["assigned"]))} assigned</b>'
     hb = d.get("held_back") or {}
     if t["held"]:
@@ -210,7 +221,11 @@ def split_section(d, u, idx, t_, for_print):
     rev_line = f'<span>Revenue today: {e(fmt_num(rt, ru))}</span>' if rt else ""
     kicker = (f"The total stays at {u['words'](t['total'])}." if P.amount(t["now"]) == t["total"]
               else f"The total goes from {u['words'](t['now'])} to {u['fmt'](t['total'])}.")
-    body = f'{key}{cols}{"".join(rows)}<div class="pf-total"><span>{line}</span>{rev_line}</div>'
+    asked = P.asked_total(d)
+    if asked is not None:
+        diff = P.amount(asked - t["total"])
+        kicker += f" Teams asked for {u['fmt'](asked)}" + (f", {u['fmt'](diff)} more than there {'is' if diff == 1 or u['kind'] != 'people' else 'are'}." if diff > 0 else ".")
+    body = f'{key}<div class="pf-table{"" if with_rev else " no-rev"}">{cols}<div class="pf-rows">{"".join(rows)}</div></div><div class="pf-total"><span>{line}</span>{rev_line}</div>'
     if d.get("goals"):
         body = '<div class="goals"><span>What this split is for</span><ol>' + "".join(f"<li>{t_(g)}</li>" for g in d["goals"]) + "</ol></div>" + body
     # on paper every row is already open
@@ -249,7 +264,8 @@ def commit_section(d):
         if q["call"] == "stop":
             x = q.get("exit") or {}
             if not m and x.get("by"):
-                m = {"measure": "Closed, with every customer moved or released", "by": x["by"],
+                earns = (P.revenue(q) or {}).get("value")   # without customers there is nobody to move
+                m = {"measure": "Closed, with every customer moved or released" if earns else "Closed, with every step of the exit done", "by": x["by"],
                      "if_not": "Go back over the exit plan and agree a new date"}
         if not m and q["call"] != "hold":
             continue   # only in a rough version, where it is listed as open
@@ -393,7 +409,7 @@ def render(d, theme, for_print=False, version=None, verdict_colours=None):
     reasons = ""
     for r in d.get("reasons") or []:
         txt, ev = text_or_item(r)
-        reasons += f"<li><span>{t_(txt)}</span>{chips(ev, idx) if ev else ''}</li>"
+        reasons += f"<li><span>{t_(txt)}</span>{chips(ev, idx) if ev else ''}{opinion_note(d, ev)}</li>"
     flips = "".join(f'<li><strong>{t_(f["fact"])}</strong><span class="flip-to">Would change: {t_(f["would_change"])}</span>'
                     f'<span class="how">How we find out: {t_(f["how_to_find"])}</span></li>' for f in d.get("flip_facts") or [])
     cards = [f'<div class="card"><h2 class="label">Why</h2><ol class="reasons">{reasons}</ol></div>'] if reasons else []
@@ -404,6 +420,7 @@ def render(d, theme, for_print=False, version=None, verdict_colours=None):
 <header class="top">
   <div class="brandline">{logo}<button type="button" class="pdf-btn" onclick="window.print()" title="Opens the print dialog: choose Save as PDF">Save as PDF</button></div>
   <dl class="docline">{docline}</dl>
+  {'<p class="madeup">Test page: all numbers are made up</p>' if d.get("made_up") else ""}
   <h1>{e(d["question"])}</h1>
 </header>
 <div class="verdict v-move{' in-brand' if theme.get('brand') else ''}">

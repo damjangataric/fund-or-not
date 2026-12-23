@@ -9,8 +9,11 @@ The reader wasn't in the conversation. They should get the split in 30 seconds a
 - `reasons`: three or four, strongest first, each with a number and evidence ids. The case **against** the split has to show somewhere: in a risk, an option or an open question.
 - `products[].why`: one sentence that makes sense without opening the row. `risk`: what goes wrong if this call is wrong.
 - `products[].revenue`: `value`, `growth`, and `after_costs` when known. Use 0 for a bet with no revenue yet. Leave `revenue` out when nobody knows it: the page then lists it as open and drops the comparison of people and revenue, because shares of a partial total mislead.
+- `products[].asked`: what the team asked for, when the user gives it. The row shows it, and page 1 shows the sum next to the total once every product has one.
+- `made_up`: true when the user says the numbers are a test or an example. Page 1 then says so.
 - `products[].may_add` (Fund only): the revenue the extra people may bring in, as `value` in the revenue unit and `basis` in a few words ("85 waiting companies at today's €4,800 each"). When something with revenue is closed, page 1 shows both sums side by side, and warns when the split gives up more than it may bring. Nobody has an estimate: leave it out, and the page says so.
 - `conflicts`: numbers on which two sources disagree and nobody could settle it: `what`, `used` (this page's number and its source), `other` (the same for the other), `effect` (what changes if the other is right). They show on page 1 and count as open questions, so don't repeat them in `gaps`.
+- `must_show` on a Stop is optional: without it the page asks for a finished exit. Give one when something else has to be proven first, such as a client confirming in writing that it can wait.
 - `must_show.measure`: today's value and the target ("Shops leaving in a year fall from 17% to 10%").
 - `held_back`: `amount`, `until`, `why` as a full sentence.
 - `decider`, `prepared_by`, `checked_by`: roles, not names, unless the user wants names. Skipped: leave out and add to `skipped`.
@@ -24,6 +27,7 @@ The reader wasn't in the conversation. They should get the split in 30 seconds a
 ## Writing
 - Plain words and full sentences. "Close it" beats "sunset"; "fewer people" beats "optimise capacity".
 - Numbers as digits with unit and date. Check every ratio you write against the numbers in the split.
+- Something nobody has confirmed reads as unconfirmed everywhere, also in `summary`, `reasons` and `why`: "Sales expects Client A can wait", not "Client A can wait". The user's own answer about someone else is an opinion (1) until that person confirms it. The page marks reasons that cite such evidence.
 - Facts, not praise: "8% cancel a year, the lowest we have", not "a robust core product".
 - No em dashes, no "not X but Y", no groups of three adjectives, one hedge per claim at most.
 - Write about products, never about the people in them. "Connect loses shops", not "the Connect team underperforms".
