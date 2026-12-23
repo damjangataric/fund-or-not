@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&amp;display=swap">
 <style>
-:root{--bg:#FDFEFF;--surface:#F7FAFC;--border:#CFDFEB;--text:#14213D;--muted:#435C7A;--primary:#14213D;--accent:#FF6B1A;--accent-ink:#B84300;--font-body:"Archivo", system-ui, -apple-system, "Segoe UI", "Roboto", "Arial", sans-serif;--font-heading:"Archivo", system-ui, -apple-system, "Segoe UI", "Roboto", "Arial", sans-serif;--radius:14px;--on-accent:#14213D;--tint:#CFE3EF;--on-primary:#FDFEFF;--badge-ink:#FF6B1A;--shade:#2F6096;--on-shade:#FDFEFF;}
+:root{--bg:#FDFEFF;--surface:#F7FAFC;--border:#CFDFEB;--text:#14213D;--muted:#435C7A;--primary:#14213D;--accent:#FF6B1A;--accent-ink:#B84300;--font-body:"Archivo", system-ui, -apple-system, "Segoe UI", "Roboto", "Arial", sans-serif;--font-heading:"Archivo", system-ui, -apple-system, "Segoe UI", "Roboto", "Arial", sans-serif;--radius:14px;--on-accent:#14213D;--tint:#CFE3EF;--muted-on-tint:#2C3F5C;--line-on-tint:#A0B2C2;--on-primary:#FDFEFF;--badge-ink:#FF6B1A;--shade:#2F6096;--on-shade:#FDFEFF;}
 /* page look shared with build-or-not (portfolio parts are in portfolio.css). Polished with the Hallmark floor rules (genre editorial, posture restrained).
    It is a document, not a landing page: the verdict leads, evidence is one click away, one boxed level, colour only where it means something.
    Theme variables (--bg, --surface, --border, --text, --muted, --primary, --accent, --accent-ink, --on-accent, --font-body, --font-heading, --radius) come from theme.py.
@@ -23,6 +23,7 @@
   --stop: #A61B1B; --stop-bg: #FBEAEA;
   --s0: #5F6673; --s1: #9A5512; --s2: #7A6510; --s3: #2D7353; --s4: #13633D;
   --on-strong: #FBFBF9;
+  --line: var(--border);
   --track: color-mix(in srgb, var(--text) 12%, transparent);
   --shadow: 0 1px 2px color-mix(in srgb, var(--text) 5%, transparent), 0 8px 24px color-mix(in srgb, var(--text) 6%, transparent);
   --focus: var(--accent-ink);
@@ -128,7 +129,10 @@ section > h2 + :not(.kicker) { margin-top: var(--space-md); }
 body.brand { background: var(--tint); }
 .brand .page { border-top: 12px solid var(--primary); }
 .brand .card.flip, .brand .sc-row, .brand .part-appendix { background: var(--tint); }
-.brand .card.flip li { border-color: color-mix(in srgb, var(--primary) 20%, transparent); }
+/* on a tint the quiet text, lines and empty meter steps need more contrast than on the page background */
+.brand .verdict.in-brand, .brand .card.flip, .brand .sc-row, .brand .part-appendix, .brand .rk[open], .brand .alts .chosen { --muted: var(--muted-on-tint); --border: var(--line-on-tint); --track: color-mix(in srgb, var(--text) 22%, transparent); }
+.brand .part-appendix { border-top-color: var(--tint); }
+.brand .rk[open] { border-color: var(--line); }
 .brand .verdict.in-brand a, .brand .sc-row a, .brand .sc-go, .brand .part-appendix a:not(.chip), .brand .part-appendix .open-word { color: var(--primary); }
 
 /* evidence chips and meters */
@@ -166,7 +170,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .r-medium { color: var(--wait); background: var(--wait-bg); }
 .r-high { color: var(--stop); background: var(--stop-bg); }
 .metrics .num { font-weight: 600; }
-.evidence .eid { font-weight: 600; color: var(--muted); width: 40px; }
+.evidence .eid { font-weight: 600; color: var(--primary); width: 40px; }
 .evidence .src { color: var(--muted); font-size: 14px; width: 28%; }
 .evidence tr:target { background: var(--surface); }
 
@@ -225,7 +229,7 @@ footer p { margin: 0; }
 .part > section:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
 .part section { margin-top: var(--space-2xl); padding-top: var(--space-xl); }
 .part .rk-aud, .part .sc { background: var(--bg); }
-.part-appendix .part-h { font-size: var(--text-h2); color: var(--muted); }
+.part-appendix .part-h { font-size: var(--text-h2); }
 .part-appendix > section > details > summary h2 { display: none; }
 .brand .part-h::before { content: ""; display: block; width: 48px; height: 4px; margin-bottom: var(--space-sm); background: var(--accent); border-radius: 2px; }
 .page > footer { margin-top: var(--space-xl); }
@@ -376,9 +380,9 @@ details[open] .open-word::before { content: "Hide"; }
   html, body, .page { background: #FFFFFF; }
   body.brand { background: #FFFFFF; }
   body { font-size: 10.5pt; }
-  .card, .card.flip, .brand .card.flip { background: #FFFFFF; border: 1px solid var(--border); }
+  .card, .card.flip, .brand .card.flip { background: #FFFFFF; border: 1px solid var(--line); }
   section .card { border: 0; }
-  .sc, .sc-row, .brand .sc-row { background: #FFFFFF; border: 1px solid var(--border); }
+  .sc, .sc-row, .brand .sc-row { background: #FFFFFF; border: 1px solid var(--line); }
   .page, .brand .page { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; border-radius: 0; }
   .pdf-btn, .open-word, .partnav { display: none; }
   details::details-content { content-visibility: visible; display: contents; }
