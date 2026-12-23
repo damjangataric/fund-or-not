@@ -161,7 +161,7 @@ class Page(unittest.TestCase):
             self.assertGreaterEqual(T.contrast(v["text"], v["tint"]), 7, primary)
             self.assertGreaterEqual(T.contrast(v["muted"], v["tint"]), 4.5, primary)
             self.assertGreaterEqual(T.contrast(v["muted-on-tint"], v["tint"]), 7, primary)
-            self.assertGreaterEqual(T.contrast(v["line-on-tint"], v["tint"]), 1.5, primary)
+            self.assertTrue(1.5 <= T.contrast(v["line-on-tint"], v["tint"]) <= 4, primary)
 
 
 class Files(unittest.TestCase):
