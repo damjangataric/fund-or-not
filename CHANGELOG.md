@@ -16,3 +16,4 @@ First version.
 - A rough first version from three facts: the products, what each has today, and the total. Missing parts are listed on the page.
 - Decisions made beforehand stay visible with who made them and why.
 - A shareable page and PDF, versioned file names, brand packs, and a stricter sharing check for job and customer information.
+- Samples for Vertigoat, the made-up company the skills share: next year's split, which builds on its earlier build-or-not decisions, and a rough first version for one team's bets.
