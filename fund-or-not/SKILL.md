@@ -35,7 +35,7 @@ The total must balance. The script refuses a split that hands out more, or less,
 ## How to run it
 
 Make it easy. The user is busy and rarely has clean data.
-- **Three things are enough to start:** the products, roughly how many people (or how much money) each has today, and the total for the next period. Everything else improves the page.
+- **Three things are enough to start:** the products, roughly how many people (or how much money) each has today, and the total for the next period. Everything else improves the page. If they say what each team asked for, keep it in `asked`: the sum against the total is often the real decision.
 - **Read before you ask.** Never ask for something their files or tools already say.
 - **One question per turn**, clickable when the app allows it (`references/asking.md`), with your best guess first. "Skip" and "best guess" always work.
 - **Show a page early.** Make a first rough page as soon as the three things are there (`status: "rough"`), then improve it. 
@@ -109,8 +109,8 @@ python scripts/render.py portfolio.json --default-look                 # the use
 - Pass on `theme note`, `sharing note` and `open question note` lines in plain words. If no browser is found for the PDF, say so: the user can download the HTML file, open it in a browser and press Save as PDF there.
 
 ## Rules
-- **No made-up numbers.** Use the user's figures. Something unknown goes in `gaps`; a guess goes in `assumptions` with whose guess it is.
-- **Evidence on every call.** A belief is opinion, whoever holds it. The page warns when a call rests on weak evidence; don't remove the warning, and say it in chat too.
+- **No made-up numbers.** Use the user's figures. If they say the figures are a test, set `made_up` to true, so page 1 says so. Something unknown goes in `gaps`; a guess goes in `assumptions` with whose guess it is.
+- **Evidence on every call.** A belief is opinion, whoever holds it, and the user's answer about what a client wants stays unconfirmed until the client says so. Word it that way everywhere on the page. The page warns when a call rests on weak evidence; don't remove the warning, and say it in chat too.
 - **A new bet is judged on its tests, not on its revenue.** Little revenue is no reason to stop something that started last quarter.
 - **Revenue isn't profit.** A small, old product can cost almost nothing to keep. Ask what it costs to run before proposing Stop.
 - **Small products can carry big ones.** Check question 4 before every Stop or deep cut.

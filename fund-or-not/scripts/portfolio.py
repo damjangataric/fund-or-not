@@ -89,6 +89,12 @@ def totals(d):
     }
 
 
+def asked_total(d):
+    """What the teams asked for together, or None while any product has no request: a partial sum would mislead."""
+    vals = [q.get("asked") for q in products(d)]
+    return amount(sum(vals)) if vals and all(is_num(v) for v in vals) else None
+
+
 def revenue(p):
     r = p.get("revenue")
     return r if isinstance(r, dict) and is_num(r.get("value")) else None
@@ -124,6 +130,12 @@ def strongest(d, ids):
     idx = evidence_index(d)
     levels = [idx[i].get("strength", 0) for i in ids or [] if i in idx]
     return max(levels) if levels else 0
+
+
+def unconfirmed(d, ids):
+    """Cited evidence that is only an opinion or an assumption, next to stronger items or on its own."""
+    idx = evidence_index(d)
+    return [i for i in ids or [] if i in idx and idx[i].get("strength", 0) <= 1]
 
 
 def unanswered(p):
@@ -256,6 +268,8 @@ def _review(d):
             _need(c, key, f"conflicts[{i}]", p)
     for rel in dicts(d.get("unplaced_decisions")):
         p.append(f"the earlier decision {rel.get('title')!r} is not placed yet: move it to related on the product it belongs to, or drop it")
+    if d.get("made_up") is not None and not isinstance(d["made_up"], bool):
+        p.append("made_up should be true or false")
     goals = d.get("goals")
     if goals is not None and (not isinstance(goals, list) or len(goals) > 3 or not all(isinstance(g, str) and g.strip() for g in goals)):
         p.append("goals: up to 3 short lines on what this split is for")
@@ -330,6 +344,8 @@ def _check_products(d, cited, p, soft):
                 ok = False
             elif q[key] < 0:
                 p.append(f"{w}.{key} can't be below zero")
+        if q.get("asked") is not None and (not is_num(q["asked"]) or q["asked"] < 0):
+            p.append(f"{w}.asked should be a number: what the team asked for. Leave it out when they asked for nothing")
         r = q.get("revenue")
         if r is not None and revenue(q) is None:
             p.append(f"{w}.revenue needs a number in value (0 for none yet); leave revenue out when nobody knows it")
@@ -505,7 +521,9 @@ def auto_gaps(d):
     if s:
         out += [f"How much revenue the extra people on {q['name']} would bring in" for q in s["funds"] if q not in s["known"]]
     unknown = [str(q.get("name")) for q in products(d) if revenue(q) is None]
-    if unknown:
+    if unknown and len(unknown) == len(products(d)):
+        out.append("What revenue each of them brings in")
+    elif unknown:
         out.append(f"Revenue for {', '.join(unknown)}")
     try:
         today = dt.date.fromisoformat(str(d.get("date")))

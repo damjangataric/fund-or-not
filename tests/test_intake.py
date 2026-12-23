@@ -77,6 +77,11 @@ class Tables(TmpFiles):
         self.assertIn("A: now is 5 in a.csv and 6 in b.md", text)
         self.assertEqual([q["now"] for q in d["products"]], [5, 3, 7])
 
+    def test_requests_are_not_the_plan(self):
+        a = self.write("a.md", "| Bet | People today | People requested |\n|---|---|---|\n| Core | 5 | 5 |\n| Tutor | 3 | 6 |\n")
+        d, _, _ = I.build([a])
+        self.assertEqual([(q["now"], q["asked"], q["next"]) for q in d["products"]], [(5, 5, None), (3, 6, None)])
+
     def test_xlsx(self):
         path = os.path.join(self.tmp, "plan.xlsx")
         xlsx(path, [["Team plan"], ["Product", "Headcount", "YoY growth"], ["Core", 2.375, 0.48], ["New app", 4, ""]])

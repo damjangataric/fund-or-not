@@ -10,7 +10,7 @@ It copies numbers, never calls: every product still needs a call, and every odd 
 
 Usage:
   python intake.py FILE [FILE ...] [-o portfolio.json] [--sheet NAME] [--map COLUMN=FIELD ...]
-  fields for --map: name, now, next, revenue, growth, stage, owner_note, skip
+  fields for --map: name, now, asked, next, revenue, growth, stage, owner_note, skip
 """
 import argparse
 import csv
@@ -27,11 +27,12 @@ import portfolio as P  # noqa: E402
 import versioning as V  # noqa: E402
 
 TABLES = (".csv", ".tsv", ".xlsx", ".md", ".txt")
-FIELDS = ("name", "now", "next", "revenue", "growth", "stage", "owner_note", "skip")
+FIELDS = ("name", "now", "asked", "next", "revenue", "growth", "stage", "owner_note", "skip")
 # First match wins, so the narrow patterns come first.
 HEADERS = (
     ("growth", r"growth|yoy|y/y|change|trend|%\s*(up|down)|wachstum"),
-    ("next", r"\b(next|planned|plan|proposed|target|request(ed)?|budget 20\d\d)\b.*|(people|headcount|fte)\s*(next|planned|proposed)"),
+    ("asked", r"\b(asked|asks?|asking|request(s|ed)?|wanted|wish(es)?)\b"),
+    ("next", r"\b(next|planned|plan|proposed|target|budget 20\d\d)\b.*|(people|headcount|fte)\s*(next|planned|proposed)"),
     ("revenue", r"revenue|\barr\b|\bmrr\b|sales|turnover|umsatz|income"),
     ("now", r"people|head ?count|\bhc\b|\bftes?\b|team size|engineers|staff|\bnow\b|current|today|budget|spend|cost|allocation|effort"),
     ("name", r"product|\bbet\b|initiative|\bname\b|portfolio|\bline\b|project|\bapp\b"),
@@ -198,7 +199,7 @@ def table_products(rows, forced, notes, label):
         v, scale, note = parse_number(raw)
         if note:
             notes.append(f"{label}: {name}, {header[col[field]]}: {note}")
-        if v is not None and field in ("now", "next", "revenue"):
+        if v is not None and field in ("now", "asked", "next", "revenue"):
             scales.setdefault(field, set()).add(scale)
             v *= SCALE.get(scale, 1)
         return v
@@ -210,9 +211,9 @@ def table_products(rows, forced, notes, label):
                 notes.append(f"{label}: a row without a name was left out: {[str(c) for c in row]}")
             continue
         if TOTAL_ROW.match(name):
-            totals = {f: num(row, f, name) for f in ("now", "next", "revenue")}
+            totals = {f: num(row, f, name) for f in ("now", "asked", "next", "revenue")}
             continue
-        q = {"name": name, "now": num(row, "now", name), "next": num(row, "next", name), "revenue": num(row, "revenue", name)}
+        q = {"name": name, "now": num(row, "now", name), "asked": num(row, "asked", name), "next": num(row, "next", name), "revenue": num(row, "revenue", name)}
         for f in ("growth", "stage", "owner_note"):
             if f in col and col[f] < len(row) and str(row[col[f]]).strip():
                 raw = row[col[f]]
@@ -222,7 +223,7 @@ def table_products(rows, forced, notes, label):
                     notes.append(f"{label}: {name}, {header[col[f]]}: stored as {raw}, shown as {text}. Check it is a percentage")
                 q[f] = text
         out.append(q)
-    for f in ("now", "next", "revenue"):
+    for f in ("now", "asked", "next", "revenue"):
         have = [q[f] for q in out if q[f] is not None]
         if totals.get(f) is not None and have and abs(sum(have) - totals[f]) > P.EPS:
             notes.append(f"{label}: {header[col[f]]} adds up to {sum(have):g}, but the total row says {totals[f]:g}. Ask which is right")
@@ -341,12 +342,14 @@ def build(paths, sheet=None, forced=None):
                 continue
             if old.get(f) is None:
                 old[f] = v
-            elif f in ("now", "next", "revenue") and abs(old[f] - v) > P.EPS and old["file"] != q["file"]:
+            elif f in ("now", "asked", "next", "revenue") and abs(old[f] - v) > P.EPS and old["file"] != q["file"]:
                 notes.append(f"{old['name']}: {f} is {old[f]:g} in {old['file']} and {v:g} in {q['file']}. Ask which is right; {old[f]:g} is used for now")
     for q in by_name.values():
         p = {"id": product_id(q["name"], {x["id"] for x in d["products"]}), "name": q["name"],
              "kind": q.get("kind") or ("bet" if re.search(r"pilot|beta|prototype|idea|bet|discovery|explor", str(q.get("stage", "")), re.I) else "product"),
              "call": None, "now": None if q["now"] is None else P.amount(q["now"]), "next": None if q["next"] is None else P.amount(q["next"])}
+        if q.get("asked") is not None:
+            p["asked"] = P.amount(q["asked"])
         if q["revenue"] is not None:
             p["revenue"] = {"value": P.amount(q["revenue"])}
             if q.get("growth"):

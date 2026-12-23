@@ -420,6 +420,10 @@
               "basis"
             ],
             "description": "Fund only: revenue the extra people may bring in"
+          },
+          "asked": {
+            "type": "number",
+            "description": "What the team asked for"
           }
         },
         "required": [
@@ -605,6 +609,10 @@
         ]
       },
       "description": "Two sources disagree and nobody has settled it"
+    },
+    "made_up": {
+      "type": "boolean",
+      "description": "The user says the numbers are a test: page 1 says so"
     }
   }
 }

@@ -52,6 +52,52 @@ class Page(unittest.TestCase):
         self.assertIn('<span class="on-screen">Open a row', html)
         self.assertIn('<span class="on-paper">The reasoning and sources are under each row.', html)
 
+    def test_what_teams_asked_for_shows_next_to_the_total(self):
+        d = sample()
+        self.assertNotIn("sked for", page(d))
+        for q, n in zip(d["products"], (20, 14, 24, 9, 11)):
+            q["asked"] = n
+        html = page(d)
+        self.assertIn("Teams asked for 78, 18 more than there are.", html)
+        self.assertIn("out of 60, by 1 May 2027. Teams asked for 78", html)
+        self.assertIn("Asked for 20", html)
+        del d["products"][0]["asked"]
+        self.assertNotIn("Teams asked for", page(d))
+
+    def test_no_revenue_column_when_nobody_knows_any(self):
+        d = sample()
+        self.assertIn("Yearly revenue", page(d))
+        for q in d["products"]:
+            q.pop("revenue", None)
+            q.pop("may_add", None)
+        html = page(d)
+        self.assertNotIn("Yearly revenue", html)
+        self.assertNotIn('class="rev2"', html)
+        self.assertEqual(html.count("What revenue each of them brings in"), 1)
+
+    def test_unconfirmed_evidence_is_marked(self):
+        d = sample()
+        d["reasons"] = [{"text": "Sales expects resorts to wait", "evidence": ["E5", "E6"]}, {"text": "Track grows", "evidence": ["E1"]}]
+        html = page(d)
+        why = html[html.index('class="reasons"'):html.index("What would change our mind")]
+        self.assertEqual(why.count("Not confirmed: E6"), 1)
+        self.assertEqual(why.count("Not confirmed"), 1)
+
+    def test_made_up_numbers_are_said_on_page_one(self):
+        d = sample()
+        self.assertNotIn("Test page", page(d))
+        d["made_up"] = True
+        html = page(d)
+        self.assertLess(html.index("Test page: all numbers are made up"), html.index("<h1>"))
+
+    def test_closing_something_without_revenue_moves_no_customers(self):
+        d = sample()
+        self.assertIn("Closed, with every customer moved or released", page(d))
+        get(d, "summit-live")["revenue"]["value"] = 0
+        html = page(d)
+        self.assertNotIn("every customer moved", html)
+        self.assertIn("Closed, with every step of the exit done", html)
+
     def test_todays_split_is_not_said_twice(self):
         d = sample()
         last = next(o for o in d["options"] if o.get("last_year"))
