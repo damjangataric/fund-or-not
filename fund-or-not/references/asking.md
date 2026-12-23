@@ -32,5 +32,5 @@ Check the tools available in this session. Don't name the tool to the user; just
 | Review | After each page | Accept · Challenge a call · Add context |
 | Finish | Who reads it | Leadership team (recommended) · Board · Whole company |
 | Finish | Sharing check, per item | Keep · Use the rewrite · Remove (several items on one card) |
-| Finish | Style | See `brands.md`. Not for a rough page |
+| Finish | Style | See `brands.md`. Only if it isn't settled yet: a rough page carries a one-line offer instead |
 | Finish | Next step | The one that fits best · Something else · Done |

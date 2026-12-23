@@ -17,6 +17,14 @@ The default is what the user already told Claude, in this order:
 
 If 2 and 3 name different brands, the project wins. If the default isn't installed, say so in one line and offer the ones that are. Never call a brand the default because it comes first in the list, or because the portfolio is about that company.
 
+## After a first rough page
+Never hold up the first page with a question about style. If 1, 2 or 3 above names an installed brand, use it. Otherwise use the default look, and offer the brand in one line in the message that shows the page:
+- **One pack installed:** "This is the default look. Want it in the <Brand> style?"
+- **Several installed:** "This is the default look. Want it in one of your brands: <names>?"
+- **None installed:** "This is the default look. Want this in your brand? Send a brand pack, or your colours and logo."
+
+It is an offer, not a step: go on with the question about the split in the same message. If they say yes, render the same split again with the brand. If they say no, keep the default look and don't ask again. If they don't answer, ask as below at Finish.
+
 ## Ask once
 | Installed | What to do |
 |---|---|
