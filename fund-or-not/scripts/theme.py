@@ -325,7 +325,7 @@ def add_balance(theme, colours=(), bright=None):
     v["tint"] = next((c for c in pale if fits(c)), v["surface"])
     # Quiet text and lines that sit on the tint: 7:1 for the text, and lines you can see
     v["muted-on-tint"] = next((c for c in (mix(v["text"], v["muted"], s) for s in (0, .25, .5, .75)) if contrast(c, v["tint"]) >= 7), v["text"])
-    v["line-on-tint"] = next((c for c in (mix(v["primary"], v["tint"], s) for s in (.25, .35, .45, .6)) if contrast(c, v["tint"]) >= 1.6), v["muted"])
+    v["line-on-tint"] = next((c for c in (mix(ink, v["tint"], s) for ink in (v["primary"], v["text"]) for s in (.25, .35, .45)) if contrast(c, v["tint"]) >= 1.6), v["muted"])
     if is_hex(bright or "") and same_family(bright, v["accent"]):
         on = max((v["text"], v["bg"]), key=lambda c: contrast(c, bright))
         if contrast(on, bright) >= 4.5:
@@ -338,7 +338,8 @@ def add_balance(theme, colours=(), bright=None):
     def ink(c):
         return max((v["bg"], v["text"], "#FBFBF9", "#111111"), key=lambda t: contrast(t, c))
 
-    middle = [c for c in colours if same_family(c, v["primary"]) and not same_family(c, v["accent"]) and 3 <= contrast(c, v["bg"]) < contrast(v["primary"], v["bg"])]
+    middle = [c for c in colours if same_family(c, v["primary"]) and not same_family(c, v["accent"])
+              and 3 <= contrast(c, v["bg"]) < contrast(v["primary"], v["bg"])]
     middle += [mix(v["primary"], v["bg"], s) for s in (.68, .75, .85)]
     v["shade"] = next((c for c in middle if contrast(ink(c), c) >= 4.5), v["primary"])
     v["on-shade"] = ink(v["shade"])
