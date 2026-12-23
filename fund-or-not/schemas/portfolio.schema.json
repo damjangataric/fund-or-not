@@ -299,6 +299,10 @@
               },
               "if_not": {
                 "type": "string"
+              },
+              "needs": {
+                "type": "string",
+                "description": "What has to be in place before the target can be reached, such as testers from outside"
               }
             },
             "required": [
@@ -485,6 +489,13 @@
               3,
               4
             ]
+          },
+          "about": {
+            "enum": [
+              "use",
+              "other"
+            ],
+            "description": "use: people use it, stay, buy more or leave, or how well it did in a test. other: a contract's value, a cost, a date. Required at strength 3 or 4 when a product cites it"
           }
         },
         "required": [

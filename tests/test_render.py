@@ -10,6 +10,7 @@ from io import StringIO
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "fund-or-not", "scripts"))
+import portfolio as P  # noqa: E402
 import render as R  # noqa: E402
 import theme as T  # noqa: E402
 from test_portfolio import get, sample  # noqa: E402
@@ -51,6 +52,43 @@ class Page(unittest.TestCase):
         html = page(sample())
         self.assertIn('<span class="on-screen">Open a row', html)
         self.assertIn('<span class="on-paper">The reasoning and sources are under each row.', html)
+
+    def test_data_about_something_else_does_not_hide_the_warning(self):
+        d = sample()
+        track = next(q for q in d["products"] if q["id"] == "track")
+        d["evidence"] += [{"id": "X1", "claim": "A paid pilot depends on it", "source": "Notes", "strength": 2},
+                          {"id": "X2", "claim": "The contract is worth €20,000", "source": "Finance", "strength": 3}]
+        track["evidence"] = ["X1", "X2"]
+        self.assertTrue(any(".about is missing" in x for x in P.check(d)))
+        d["evidence"][-1]["about"] = "other"
+        self.assertEqual(P.check(d), [])
+        self.assertIn("Track gets more on anecdote-level evidence only", page(d))
+        track["evidence"] = ["X2"]
+        html = page(d)
+        self.assertIn("Track gets more on evidence that doesn&#x27;t show use or growth", html)
+        self.assertIn("No evidence on use or growth", html)
+        d["evidence"][-1]["about"] = "use"
+        self.assertNotIn("Track gets more on", page(d))
+
+    def test_a_target_bigger_than_any_known_number_is_pointed_out(self):
+        d = sample()
+        self.assertEqual(P.target_notes(d), [])
+        track = next(q for q in d["products"] if q["id"] == "track")
+        d["evidence"].append({"id": "X1", "claim": "40 of 210 employees tried it", "source": "Notes", "strength": 3})
+        track["must_show"]["measure"] = "A test with 200 people shows a gain"
+        self.assertEqual(P.target_notes(d), [])
+        track["must_show"]["measure"] = "A test with at least 4,000 people shows a gain"
+        self.assertIn("4,000 people, but the most in the evidence is 210", P.target_notes(d)[0])
+        track["must_show"]["needs"] = "Testers from outside"
+        self.assertEqual(P.target_notes(d), [])
+        self.assertIn("Needs first: Testers from outside", page(d))
+
+    def test_a_stop_that_keeps_people_says_until_when(self):
+        d = sample()
+        stop = next(q for q in d["products"] if q["call"] == "stop")
+        self.assertIn(f"2 stay until {R.fmt_date(stop['exit']['by'])}", page(d))
+        stop["next"] = 0
+        self.assertNotIn(f"stay until {R.fmt_date(stop['exit']['by'])}", page(d))
 
     def test_what_teams_asked_for_shows_next_to_the_total(self):
         d = sample()

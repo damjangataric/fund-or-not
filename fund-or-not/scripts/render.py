@@ -97,6 +97,20 @@ def opinion_note(d, ids):
     return f'<span class="unsure">Not confirmed: {e(", ".join(weak))}</span>' if weak else ""
 
 
+def backing_label(s, q):
+    """The strength of what is known about use and growth. Strong evidence about something else must not look like support."""
+    return meter(s) if s or not q.get("evidence") else '<span class="unsure">No evidence on use or growth</span>'
+
+
+def stays_note(q, u):
+    """Why a product that stops still has people: they are there until it is closed."""
+    if q["call"] != "stop" or q["next"] <= 0:
+        return ""
+    verb = {True: "stays", False: "stay"}[q["next"] == 1] + " " if u["kind"] == "people" else ""
+    by = (q.get("exit") or {}).get("by")
+    return f'<small class="asked">{e(u["fmt"](q["next"]))} {verb}{"until " + e(fmt_date(by)) if by else "until it is closed"}</small>'
+
+
 def rev_text(p, ru):
     r = P.revenue(p)
     if r is None:
@@ -196,15 +210,15 @@ def split_section(d, u, idx, t_, for_print):
     rows = []
     for q in ps:
         rev, sub = rev_text(q, ru)
-        s = P.strongest(d, q.get("evidence"))
+        s = P.backing(d, q.get("evidence"))
         noun = f' {u["noun"]}' if u["noun"] else ""
         rows.append(f"""<details class="rk" id="p-{e(q['id'])}"{" open" if for_print else ""}>
   <summary class="rk-row"><span class="rk-name"><span>{e(q['name'])}{'<span class="kind">Bet</span>' if q.get("kind") == "bet" else ""}{'<span class="kind">Decided beforehand</span>' if q.get("fixed") else ""}</span></span>
   <span class="rk-rating"><span class="pill c-{q['call']}">{CALL[q['call']]}</span></span>
-  <span class="ppl">{e(u['fmt'](q['now']))} → <b>{e(u['fmt'](q['next']))}</b>{noun}{bar("now", q["now"], top)}{bar("next", q["next"], top)}{f'<small class="asked">Asked for {e(u["fmt"](q["asked"]))}</small>' if P.is_num(q.get("asked")) else ""}</span>
+  <span class="ppl">{e(u['fmt'](q['now']))} → <b>{e(u['fmt'](q['next']))}</b>{noun}{bar("now", q["now"], top)}{bar("next", q["next"], top)}{f'<small class="asked">Asked for {e(u["fmt"](q["asked"]))}</small>' if P.is_num(q.get("asked")) else ""}{stays_note(q, u)}</span>
   {f'<span class="rev2">{e(rev)}<small>{e(sub)}</small></span>' if with_rev else ""}
   <span class="rk-take">{t_(q['why'])}</span><span class="rk-chev" aria-hidden="true"></span></summary>
-  <div class="rk-panel"><dl class="facts">{answers(q, names)}</dl><div class="rk-foot">{meter(s)}{chips(q.get("evidence"), idx)}{opinion_note(d, q.get("evidence")) if s > 1 else ""}</div></div>
+  <div class="rk-panel"><dl class="facts">{answers(q, names)}</dl><div class="rk-foot">{backing_label(s, q)}{chips(q.get("evidence"), idx)}{opinion_note(d, q.get("evidence")) if s != 1 else ""}</div></div>
 </details>""")
     head = {"people": "People", "money": "Budget", "share": "Share"}[u["kind"]]
     key = (f'<div class="key"><span><i class="bar now"></i>{head} today</span><span><i class="bar next"></i>{head} proposed</span></div>')
@@ -273,7 +287,8 @@ def commit_section(d):
             rest.append(q["name"])
             continue
         cause = f'<span class="cause">To fix: {e(q["cause"])}</span>' if q["call"] == "fix" and q.get("cause") else ""
-        rows.append(f'<tr><th scope="row">{e(q["name"])}{cause}</th><td data-label="What it has to show">{e(m["measure"])}</td>'
+        needs = f'<span class="cause">Needs first: {e(m["needs"])}</span>' if m.get("needs") else ""
+        rows.append(f'<tr><th scope="row">{e(q["name"])}{cause}</th><td data-label="What it has to show">{e(m["measure"])}{needs}</td>'
                     f'<td data-label="By">{e(fmt_date(m["by"]))}</td><td data-label="If it does not">{e(m["if_not"])}</td></tr>')
     if not rows:
         return ""
@@ -566,6 +581,8 @@ def main(argv=None):
         missing = P.unanswered(q)
         if missing:
             print(f"  open question note: {q['name']} has no answer yet for: {', '.join(QUESTION[m] for m in missing)}")
+    for n in P.target_notes(d):
+        print(f"target note: {n}")
     for n in P.evidence_notes(d):
         print("  evidence note:", n)
     for n in P.sharing_flags(d):

@@ -301,79 +301,92 @@
       "id": "E1",
       "claim": "Track revenue grew 38% in 12 months to €5M",
       "source": "Finance, revenue by product, Feb 2027",
-      "strength": 3
+      "strength": 3,
+      "about": "use"
     },
     {
       "id": "E2",
       "claim": "In a four-week beta, 24% of people changed their own drop-off and failed first tries fell from 23% to 14%",
       "source": "Route analytics and beta dashboard, 3 Mar 2027",
-      "strength": 4
+      "strength": 4,
+      "about": "use"
     },
     {
       "id": "E3",
       "claim": "A new address in the same valley takes ~5 weeks and time slots ~3 weeks; with 12 people the rest of the 2027 list waits",
       "source": "Engineering estimate, TRK-455",
-      "strength": 2
+      "strength": 2,
+      "about": "other"
     },
     {
       "id": "E4",
       "claim": "Summit Live brings in €1M, 6% less than a year ago, and loses about €0.6M a year after team and map costs",
       "source": "Finance, revenue by product, Feb 2027",
-      "strength": 3
+      "strength": 3,
+      "about": "use"
     },
     {
       "id": "E5",
       "claim": "3% of people who track a parcel opened the 3D map more than once last month",
       "source": "Track analytics, Feb 2027",
-      "strength": 3
+      "strength": 3,
+      "about": "use"
     },
     {
       "id": "E6",
       "claim": "The CEO believes Summit Live wins deals for the rest of the company",
       "source": "CEO, planning session",
-      "strength": 1
+      "strength": 1,
+      "about": "use"
     },
     {
       "id": "E7",
       "claim": "Summit Live was named as a reason to buy in 2 of 41 deals won last year",
       "source": "Deal notes, 2026",
-      "strength": 3
+      "strength": 3,
+      "about": "use"
     },
     {
       "id": "E8",
       "claim": "14 of 63 resorts that pay for Summit Live have contracts past December 2027",
       "source": "Legal, contract list",
-      "strength": 3
+      "strength": 3,
+      "about": "other"
     },
     {
       "id": "E9",
       "claim": "Route grew 4%, and 97% of courier companies renewed",
       "source": "Finance and renewals, Feb 2027",
-      "strength": 3
+      "strength": 3,
+      "about": "use"
     },
     {
       "id": "E10",
       "claim": "17% of online shops leave Connect each year, against 3% of courier companies on Route",
       "source": "Finance, cancellations by product",
-      "strength": 3
+      "strength": 3,
+      "about": "use"
     },
     {
       "id": "E11",
       "claim": "11 of 16 shops that left Connect said a shop update broke the checkout plugin",
       "source": "Exit calls, Dec 2026 to Feb 2027",
-      "strength": 2
+      "strength": 2,
+      "about": "use"
     },
     {
       "id": "E12",
       "claim": "Ask Billy was too early for 38 of 60 replayed deliveries",
       "source": "Prototype replay, Dec 2026",
-      "strength": 3
+      "strength": 3,
+      "about": "use"
     },
     {
       "id": "E13",
       "claim": "44% of about 18,000 monthly support questions ask when a parcel will arrive",
       "source": "Support tags, Q4 2026",
-      "strength": 3
+      "strength": 3,
+      "about": "other"
     }
   ],
   "sources": [
