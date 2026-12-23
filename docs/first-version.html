@@ -172,15 +172,15 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .evidence .src { color: var(--muted); font-size: 14px; width: 28%; }
 .evidence tr:target { background: var(--surface); }
 
-/* options: equal cards. The recommended one differs in four ways that do not need colour: a thick border, a fill, a solid label and a solid letter */
+/* options: equal cards. The recommended one differs in three ways that do not need colour: a thick border, a fill and a solid label */
 .alts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-md); }
 .alts li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-sm); align-items: start; border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-md); scroll-margin-top: var(--space-lg); }
 .alts li.chosen { border: 2px solid var(--primary); padding: calc(var(--space-md) - 1px); background: var(--tint, color-mix(in srgb, var(--primary) 7%, var(--bg))); }
 .alts li:target { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
 /* Option letters: set in the heading face so "option B" in the text has something clear to point at */
-.opt-key { display: grid; place-items: center; height: 32px; border-radius: 6px; font-family: var(--font-heading); font-weight: 600; font-size: var(--text-h2); line-height: 1; color: var(--muted); font-variant-numeric: lining-nums; }
-.chosen .opt-key { background: var(--primary); color: var(--on-primary, var(--bg)); }
-.chosen .alt-h .tag:first-of-type { order: -1; margin-bottom: 2px; padding: 3px 10px; border-radius: 999px; background: var(--primary); color: var(--on-primary, var(--bg)); }
+.opt-key { display: grid; place-items: center; height: 1.6rem; font-family: var(--font-heading); font-weight: 600; font-size: var(--text-h2); line-height: 1; color: var(--muted); font-variant-numeric: lining-nums; }
+.chosen .opt-key { color: var(--primary); }
+.chosen .alt-h .tag:first-of-type { margin: 4px 0 2px; padding: 3px 10px; border-radius: 999px; background: var(--primary); color: var(--on-primary, var(--bg)); }
 .alts .chosen p { color: var(--text); }
 a.optref { font-weight: 600; white-space: nowrap; }
 .alts p { margin: var(--space-2xs) 0 0; color: var(--muted); font-size: 14px; }
