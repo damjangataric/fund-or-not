@@ -30,7 +30,7 @@ Every fact goes in `evidence[]` with `id`, `claim`, `source`, optional `url`, an
 
 | | Name | Examples |
 |---|---|---|
-| 0 | Assumption | A guess, a number nobody sourced |
+| 0 | Assumption | A guess, a number nobody sourced. These go in `assumptions`, not in `evidence` |
 | 1 | Opinion | What a leader, a salesperson or one loud customer believes. A senior title doesn't raise it |
 | 2 | Anecdote | A few interviews, some tickets, a team's estimate |
 | 3 | Data | Revenue, usage, retention, a survey at scale, many tickets from many customers |
@@ -44,6 +44,7 @@ Every fact goes in `evidence[]` with `id`, `claim`, `source`, optional `url`, an
 | Stop | 3 on use or revenue, plus the exit | The page warns, fields are required |
 
 - Cite what the call really rests on. The page shows the strongest item, so check that it is **about the call**: solid revenue data doesn't prove customers will stay.
+- A number that a document states has a source, so it is never an Assumption. Rate it by where it comes from: Data when it is measured, Anecdote when a deck or email doesn't say. Another source disagreeing doesn't lower it; that goes in `conflicts`.
 - Missing information isn't evidence. Put it in `gaps`.
 - A big pile of feedback counts once per customer, not once per message.
 

@@ -111,6 +111,10 @@
         "by": "2028-03-31",
         "if_not": "Go back to 12 people"
       },
+      "may_add": {
+        "value": 2,
+        "basis": "if it reaches its target of €7M"
+      },
       "related": [
         {
           "skill": "build-or-not",

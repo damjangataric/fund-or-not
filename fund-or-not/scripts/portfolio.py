@@ -102,6 +102,19 @@ def revenue_total(d):
     return amount(sum(v["value"] for v in vals))
 
 
+def swap(d):
+    """What closing products gives up in revenue, against what the funded ones may add. None when the split closes nothing that earns.
+    "adds" is None while no funded product has a number: the page then says it isn't known."""
+    stops = [q for q in products(d) if q.get("call") == "stop" and revenue(q) and revenue(q)["value"] > 0]
+    if not stops:
+        return None
+    funds = [q for q in products(d) if q.get("call") == "fund"]
+    known = [q for q in funds if isinstance(q.get("may_add"), dict) and is_num(q["may_add"].get("value"))]
+    return {"stops": stops, "funds": funds, "known": known,
+            "gives_up": amount(sum(revenue(q)["value"] for q in stops)),
+            "adds": amount(sum(q["may_add"]["value"] for q in known)) if known else None}
+
+
 def evidence_index(d):
     return {ev.get("id"): ev for ev in dicts(d.get("evidence"))}
 
@@ -195,7 +208,7 @@ def _review(d):
         if unit.get("kind") == "money" and not (unit.get("prefix") or unit.get("suffix")):
             p.append("unit: give the currency for money (prefix \"€\", suffix \"M\")")
 
-    for key in ("products", "evidence", "reasons", "flip_facts", "options", "sources"):
+    for key in ("products", "evidence", "reasons", "flip_facts", "options", "sources", "conflicts"):
         v = d.get(key)
         if v is not None and not isinstance(v, list):
             p.append(f"{key} should be a list")
@@ -238,6 +251,9 @@ def _review(d):
     _check_balance(d, p)
     _check_options(d, p, soft)
     _check_sources(d, p)
+    for i, c in enumerate(d.get("conflicts") or []):
+        for key in ("what", "used", "other"):
+            _need(c, key, f"conflicts[{i}]", p)
     for rel in dicts(d.get("unplaced_decisions")):
         p.append(f"the earlier decision {rel.get('title')!r} is not placed yet: move it to related on the product it belongs to, or drop it")
     goals = d.get("goals")
@@ -317,6 +333,14 @@ def _check_products(d, cited, p, soft):
         r = q.get("revenue")
         if r is not None and revenue(q) is None:
             p.append(f"{w}.revenue needs a number in value (0 for none yet); leave revenue out when nobody knows it")
+        add = q.get("may_add")
+        if add is not None:
+            if not isinstance(add, dict) or not is_num(add.get("value")):
+                p.append(f"{w}.may_add needs a number in value; leave may_add out when nobody knows it")
+            else:
+                _need(add, "basis", f"{w}.may_add", p)
+            if call != "fund":
+                p.append(f"{w} has may_add but its call is {call!r}; only Fund has it")
         nb = q.get("needed_by")
         if nb is not None and not isinstance(nb, list):
             p.append(f"{w}.needed_by should be a list of product ids ([] when nothing depends on it)")
@@ -462,6 +486,9 @@ def auto_warnings(d):
             out.append(f"{name} loses half or more of what it has today, and {' and '.join(users)} depends on it. Check what breaks.")
         if isinstance(q.get("fixed"), dict) and s < CALL_BAR and q["fixed"].get("by"):
             out.append(f"{name} was decided beforehand by {q['fixed']['by']}, not by this comparison. The evidence behind it is {level} level.")
+    s = swap(d)
+    if s and s["adds"] is not None and len(s["known"]) == len(s["funds"]) and s["adds"] < s["gives_up"]:
+        out.append("This split gives up more revenue than it is expected to bring in. Decide whether the other reasons are worth the difference.")
     t = totals(d)
     if d.get("status") == "rough":
         out.insert(0, ROUGH_NOTE)
@@ -473,6 +500,10 @@ def auto_warnings(d):
 def auto_gaps(d):
     """Open questions the numbers themselves show."""
     out = missing(d)
+    out += [f"{c['what']}: which number is right, {c['used']}, or {c['other']}" for c in dicts(d.get("conflicts"))]
+    s = swap(d)
+    if s:
+        out += [f"How much revenue the extra people on {q['name']} would bring in" for q in s["funds"] if q not in s["known"]]
     unknown = [str(q.get("name")) for q in products(d) if revenue(q) is None]
     if unknown:
         out.append(f"Revenue for {', '.join(unknown)}")
@@ -486,6 +517,12 @@ def auto_gaps(d):
             if age > OLD_DAYS:
                 out.append(f"Whether {src['name']} still holds: it is {round(age / 30.4)} months old")
     return out
+
+
+def evidence_notes(d):
+    """Evidence rated as an assumption: it has a source, so either the rating or the place is wrong."""
+    return [f"{ev.get('id')} is rated Assumption, which means no source, but it names one ({ev.get('source')}). "
+            "Rate it by what that source is, or move it to assumptions" for ev in dicts(d.get("evidence")) if ev.get("strength") == 0]
 
 
 # Prompts for the sharing check, not verdicts. Stricter than build-or-not: these pages touch jobs and customers.

@@ -14,6 +14,19 @@
 .sc-list { font-size: var(--text-sm); line-height: 1.4; color: var(--text); }
 .sc-list.none { color: var(--muted); }
 
+/* page 1: what the split gives up against what it may bring, and numbers that disagree */
+.swap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); margin: 0 0 var(--space-md); }
+.swap > div { padding: var(--space-sm) var(--space-md); border: 1px solid var(--border); border-radius: var(--radius); }
+.swap dt { font-size: var(--text-sm); color: var(--muted); }
+.swap dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.swap dd.unknown { font-style: italic; }
+.swap small { display: block; font-size: var(--text-sm); font-weight: 400; font-style: normal; color: var(--muted); }
+.conflicts { padding: var(--space-sm) var(--space-md); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: var(--space-md); }
+.conflicts ul { margin: var(--space-2xs) 0 0; padding: 0; list-style: none; }
+.conflicts li + li { margin-top: var(--space-xs); }
+.conflicts strong { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--muted); }
+.on-paper { display: none; }
+
 .grid2 > .card:only-child { grid-column: 1 / -1; }
 
 /* the split: one row per product, today against proposed */
@@ -69,11 +82,18 @@
   .commit tr { display: block; padding: var(--space-sm) 0; border-bottom: 1px solid var(--border); }
   .commit th, .commit td { display: block; width: auto !important; border: 0; padding: 2px 0; }
   .commit td::before { content: attr(data-label); display: block; font-size: var(--text-xs); color: var(--muted); }
-  .sh, .goals { grid-template-columns: minmax(0, 1fr); }
+  .sh, .goals, .swap { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media print {
-  main > section:not(.pf) { break-inside: avoid; }
+  /* Sections may run over a page, so no page is left half empty; what stays whole is a row, a card, a cell or a chart. */
+  #shares, .swap, .conflicts, .facts > div, .plain li, .ap-block, .goals { break-inside: avoid; }
+  .kicker, .key, .pf-head, thead { break-after: avoid; }
+  .commit + .kicker, .tablewrap + .kicker { break-before: avoid; break-after: auto; }
+  .sh { padding-block: 4px; }
+  .pf-total, .page > footer { break-before: avoid; }
+  .on-screen { display: none; }
+  .on-paper { display: inline; }
   .pf { --cols: 5.8rem 3rem 7.4rem 5.4rem minmax(0, 1fr); }
   .pf .rk { break-inside: avoid; }
   .pf .rk-row { padding-block: 6px; }
@@ -82,11 +102,11 @@
   .pf .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px var(--space-md); margin-bottom: 6px; }
   .pf .facts dt { font-size: 8.5pt; }
   .pf .facts dd { margin-top: 0; line-height: 1.35; }
-  .part-appendix { padding: var(--space-sm) var(--space-md); }
-  .evidence td { padding-block: 3px; line-height: 1.3; font-size: 9pt; }
-  .evidence .src, .evidence .meter b { font-size: 8.5pt; }
+  .part-appendix { padding: var(--space-sm) 0; }
+  .evidence td { padding-block: 2px; line-height: 1.25; font-size: 8.5pt; }
+  .evidence .src, .evidence .meter b { font-size: 8pt; }
   .part-appendix h3 { margin-top: var(--space-sm); }
   .part-appendix .plain { columns: 2; }
-  .part-appendix .plain li { margin-bottom: 2px; font-size: 9pt; break-inside: avoid; }
+  .part-appendix .plain li { margin-bottom: 2px; font-size: 8.5pt; line-height: 1.35; break-inside: avoid; }
   .page > footer { margin-top: var(--space-sm); }
 }

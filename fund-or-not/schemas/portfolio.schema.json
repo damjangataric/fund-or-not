@@ -402,6 +402,24 @@
               "type": "string"
             },
             "description": "Evidence ids"
+          },
+          "may_add": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "description": "In revenue_unit"
+              },
+              "basis": {
+                "type": "string",
+                "description": "How the number was worked out"
+              }
+            },
+            "required": [
+              "value",
+              "basis"
+            ],
+            "description": "Fund only: revenue the extra people may bring in"
           }
         },
         "required": [
@@ -558,6 +576,35 @@
     "file_version": {
       "type": "object",
       "description": "Written by render.py"
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "used": {
+            "type": "string",
+            "description": "The number on this page and its source"
+          },
+          "other": {
+            "type": "string",
+            "description": "The other number and its source"
+          },
+          "effect": {
+            "type": "string",
+            "description": "What changes if the other one is right"
+          }
+        },
+        "required": [
+          "what",
+          "used",
+          "other"
+        ]
+      },
+      "description": "Two sources disagree and nobody has settled it"
     }
   }
 }
