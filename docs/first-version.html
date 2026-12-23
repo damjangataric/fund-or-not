@@ -117,8 +117,6 @@ section > h2 + :not(.kicker) { margin-top: var(--space-md); }
 /* brand themes: the brand accent as a fill, since many brand accents are too light to be text */
 .brand h1 { padding-bottom: var(--space-md); border-bottom: 4px solid var(--accent); }
 .brand section > h2::before, .brand h2.label::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.45em; background: var(--accent); border-radius: 2px; vertical-align: 0.08em; }
-.brand .alts li.chosen { border-top-color: var(--accent); }
-.brand .chosen .opt-key { color: var(--primary); }
 /* verdict in brand colours instead of the green/blue/amber/red call colours */
 .verdict.in-brand { --vc: var(--accent); --vbg: var(--tint); border-color: transparent; }
 .verdict.in-brand .v-badge { background: var(--primary); color: var(--on-primary); }
@@ -128,7 +126,6 @@ section > h2 + :not(.kicker) { margin-top: var(--space-md); }
 body.brand { background: var(--tint); }
 .brand .page { border-top: 12px solid var(--primary); }
 .brand .card.flip, .brand .sc-row, .brand .part-appendix { background: var(--tint); }
-.brand .part-appendix { border-top-color: var(--primary); }
 .brand .card.flip li { border-color: color-mix(in srgb, var(--primary) 20%, transparent); }
 .brand .verdict.in-brand a, .brand .sc-row a, .brand .sc-go, .brand .part-appendix a:not(.chip), .brand .part-appendix .open-word { color: var(--primary); }
 
@@ -171,14 +168,16 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .evidence .src { color: var(--muted); font-size: 14px; width: 28%; }
 .evidence tr:target { background: var(--surface); }
 
-/* options: parallel items on one hairline grid instead of boxes */
-.alts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg) var(--space-xl); }
-.alts li { display: grid; grid-template-columns: var(--space-xl) minmax(0, 1fr); align-items: start; border-top: 1px solid var(--border); padding-top: var(--space-sm); scroll-margin-top: var(--space-lg); }
-.alts li.chosen { border-top: 2px solid var(--primary); }
-.alts li:target { background: var(--surface); box-shadow: 0 0 0 var(--space-xs) var(--surface); }
+/* options: equal cards. The recommended one differs in four ways that do not need colour: a thick border, a fill, a solid label and a solid letter */
+.alts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-md); }
+.alts li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-sm); align-items: start; border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-md); scroll-margin-top: var(--space-lg); }
+.alts li.chosen { border: 2px solid var(--primary); padding: calc(var(--space-md) - 1px); background: var(--tint, color-mix(in srgb, var(--primary) 7%, var(--bg))); }
+.alts li:target { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
 /* Option letters: set in the heading face so "option B" in the text has something clear to point at */
-.opt-key { font-family: var(--font-heading); font-weight: 600; font-size: var(--text-verdict); line-height: 1; color: var(--muted); font-variant-numeric: lining-nums; }
-.chosen .opt-key { color: var(--primary); }
+.opt-key { display: grid; place-items: center; height: 32px; border-radius: 6px; font-family: var(--font-heading); font-weight: 600; font-size: var(--text-h2); line-height: 1; color: var(--muted); font-variant-numeric: lining-nums; }
+.chosen .opt-key { background: var(--primary); color: var(--on-primary, var(--bg)); }
+.chosen .alt-h .tag:first-of-type { order: -1; margin-bottom: 2px; padding: 3px 10px; border-radius: 999px; background: var(--primary); color: var(--on-primary, var(--bg)); }
+.alts .chosen p { color: var(--text); }
 a.optref { font-weight: 600; white-space: nowrap; }
 .alts p { margin: var(--space-2xs) 0 0; color: var(--muted); font-size: 14px; }
 .alt-h { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
@@ -214,7 +213,7 @@ footer p { margin: 0; }
 /* parts: named blocks of the page on their own band (today the evidence appendix). Tints never use the red,
    amber and green that mean risk and evidence. */
 .part { margin: var(--space-2xl) calc(-1 * var(--space-xl)) 0; padding: var(--space-xl) var(--space-xl) var(--space-xl); background: var(--part-bg, transparent); }
-.part-appendix { --part-bg: var(--surface); margin-top: var(--space-2xl); border-top: 3px double var(--border); }
+.part-appendix { --part-bg: var(--surface); margin-top: var(--space-2xl); border-top: 1px solid var(--border); }
 .partnav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); align-items: baseline; margin-top: var(--space-xl); font-size: var(--text-sm); }
 .partnav span { color: var(--muted); }
 .partnav a { color: var(--primary); font-weight: 600; }
@@ -230,10 +229,12 @@ footer p { margin: 0; }
 @media (max-width: 720px) { .part { margin-left: calc(-1 * var(--space-md)); margin-right: calc(-1 * var(--space-md)); padding: var(--space-lg) var(--space-md); } }
 
 /* four risks: one compact row each (name, rating, takeaway, evidence); the row opens a contained detail panel */
-.rk { border-top: 1px solid var(--border); scroll-margin-top: var(--space-lg); }
+/* The row sits inside its lines with a gap, so an open (or hovered) block never touches them. Corners stay small whatever the brand radius. */
+.rk { --rk-r: min(var(--radius), 8px); padding-block: var(--space-2xs); border-top: 1px solid var(--border); scroll-margin-top: var(--space-lg); }
+.rk[open] { padding-block: var(--space-xs); }
 .rk:last-of-type { border-bottom: 1px solid var(--border); }
 .rk-row { display: grid; grid-template-columns: 9.75rem 5rem minmax(0, 1fr) 8.5rem 1rem; align-items: baseline; gap: var(--space-md);
-  padding: var(--space-sm) var(--space-xs); cursor: pointer; list-style: none; border-radius: var(--radius); }
+  padding: var(--space-sm) var(--space-xs); cursor: pointer; list-style: none; border-radius: var(--rk-r); }
 .rk-row::-webkit-details-marker { display: none; }
 .rk-row:hover { background: var(--surface); }
 .rk-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -246,10 +247,10 @@ footer p { margin: 0; }
 .rk-chev { width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); align-self: center; justify-self: center; margin-top: -4px; transition: transform .15s; }
 .rk[open] .rk-chev { transform: rotate(-135deg); margin-top: 4px; }
 .rk[open] { --rk-panel: color-mix(in srgb, var(--primary) 5%, var(--bg)); }
-.rk[open] > .rk-row { background: var(--rk-panel); border-radius: var(--radius) var(--radius) 0 0; }
+.rk[open] > .rk-row { background: var(--rk-panel); border-radius: var(--rk-r) var(--rk-r) 0 0; }
 .rk[open] > .rk-row:hover { background: var(--rk-panel); }
-.rk-panel { margin: 0 0 var(--space-sm); padding: var(--space-sm) var(--space-md) var(--space-md) calc(9.75rem + 5rem + 2 * var(--space-md) + var(--space-xs));
-  background: var(--rk-panel); border-radius: 0 0 var(--radius) var(--radius); font-size: var(--text-sm); }
+.rk-panel { padding: var(--space-sm) var(--space-md) var(--space-md) calc(9.75rem + 5rem + 2 * var(--space-md) + var(--space-xs));
+  background: var(--rk-panel); border-radius: 0 0 var(--rk-r) var(--rk-r); font-size: var(--text-sm); }
 .rk-q { margin: 0 0 var(--space-sm); color: var(--muted); }
 .rk-auds { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-sm); margin: 0 0 var(--space-sm); }
 .rk-aud { padding: var(--space-xs) var(--space-sm); background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); }
@@ -267,7 +268,7 @@ footer p { margin: 0; }
   .rk-chev { grid-column: 3; grid-row: 1; }
   .rk-panel { padding-left: var(--space-sm); }
 }
-@media print { .rk-chev { display: none; } .rk-num { color: #EDEDED; } .rk-row, .rk[open] > .rk-row, .rk-panel { background: #FFFFFF; } .rk { break-inside: avoid; } }
+@media print { .rk-chev { display: none; } .rk-num { color: #EDEDED; } .rk-row, .rk[open] > .rk-row, .rk-panel { background: #FFFFFF; } .rk, .rk[open] { break-inside: avoid; padding-block: 0; } }
 
 /* summary strip: the four risks and the evidence at a glance, so the call reads without scrolling */
 .scorecard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); margin: 0 0 var(--space-md); }
@@ -509,7 +510,7 @@ details[open] .open-word::before { content: "Hide"; }
   <span class="rk-take">Promised to one large shop, so it continues until June.</span><span class="rk-chev" aria-hidden="true"></span></summary>
   <div class="rk-panel"><dl class="facts"><div><dt>Is it growing, stable or shrinking?</dt><dd class=unknown>Not known yet</dd></div><div><dt>Do customers use it and stay?</dt><dd class=unknown>Not known yet</dd></div><div><dt>Does it fit where we are going?</dt><dd class=unknown>Not known yet</dd></div><div><dt>What else depends on it?</dt><dd class=unknown>Not known yet</dd></div><div><dt>If we didn&#x27;t have it, would we start it today?</dt><dd class=unknown>Not known yet</dd></div><div><dt>Decided beforehand by the Head of Sales</dt><dd>It is part of a signed contract</dd></div><div><dt>Biggest risk of this call</dt><dd class=unknown>Not known yet</dd></div></dl><div class="rk-foot"><span class="meter s1" role="img" aria-label="Evidence: Opinion"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><b>Opinion</b></span><span class="chips"><a class="chip s1" href="#ev-E5" title="Opinion: The Head of Sales expects more shops to ask for it">E5</a></span></div></div>
 </details><div class="pf-total"><span><b>100% assigned</b></span></div></section><section id="commit"><h2>What each product has to show</h2><p class="kicker">Agreed now, so the next review starts from facts.</p><div class="tablewrap"><table class="commit"><thead><tr><th scope="col">Product</th><th scope="col">What it has to show</th><th scope="col">By</th><th scope="col">If it does not</th></tr></thead><tbody><tr><th scope="row">Rerouting, next step</th><td data-label="What it has to show">Failed first tries under 15% in all valleys (today 23% outside the beta)</td><td data-label="By">30 Jun 2027</td><td data-label="If it does not">Go back to 25% and find out why the beta was better</td></tr><tr><th scope="row">Tracking page in shop colours</th><td data-label="What it has to show">5 more shops ask for it</td><td data-label="By">30 Jun 2027</td><td data-label="If it does not">Keep it for the one shop and stop adding to it</td></tr></tbody></table></div><p class="kicker">Tracking and alerts is reviewed at the next portfolio review.</p></section><section id="exit"><h2>What stopping Tip your courier takes</h2><div class="exit"><dl class="facts"><div><dt>Customers</dt><dd>140 people who tipped</dd></div><div><dt>People</dt><dd>The 20% moves to rerouting</dd></div><div><dt>First step</dt><dd>Pay out the last tips</dd></div></dl></div></section><section id="gaps"><h2>What we don&#x27;t know yet</h2><ul class='plain'><li>How rerouting works in valleys with only one road</li><li>Which facts would change the split</li><li>The exit plan for Tip your courier: contracts, revenue given up, closing date</li><li>Other ways to split, including keeping today&#x27;s</li><li>The biggest risk of the call on Rerouting, next step, Tip your courier, Tracking page in shop colours</li><li>Revenue for Tracking and alerts, Tracking page in shop colours</li><li>Whether Courier survey still holds: it is 9 months old</li></ul></section><div class="part part-appendix"><p class="part-h">Appendix</p><section id="evidence" class="appendix"><details><summary><h2>Evidence</h2><span class="sum-note">5 evidence items, 1 source. <span class="open-word"></span></span></summary><p class="kicker">Strength: assumption (no source), opinion, anecdote (a few cases), data (measured at scale), tested (prototype, beta or experiment).</p><div class="tablewrap"><table class="evidence"><thead><tr><th scope="col">#</th><th scope="col">What we know</th><th scope="col">Source</th><th scope="col">Strength</th></tr></thead><tbody><tr id="ev-E1"><td class="eid">E1</td><td>Failed first tries in the beta valleys were 14%, against 23% before</td><td class="src">Route analytics, beta valleys, 3 Mar 2027</td><td class="str"><span class="meter s4" role="img" aria-label="Evidence: Tested"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>Tested</b></span></td></tr><tr id="ev-E2"><td class="eid">E2</td><td>298 of 1,240 people (24%) changed their drop-off in the app</td><td class="src">Beta dashboard, 3 Mar 2027</td><td class="str"><span class="meter s4" role="img" aria-label="Evidence: Tested"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>Tested</b></span></td></tr><tr id="ev-E3"><td class="eid">E3</td><td>88% of recipients open Track at least once per parcel</td><td class="src">Track analytics, Feb 2027</td><td class="str"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span></td></tr><tr id="ev-E4"><td class="eid">E4</td><td>140 of 14,000 people offered it left a tip in two months</td><td class="src">Courier tips test, Jan-Feb 2027</td><td class="str"><span class="meter s4" role="img" aria-label="Evidence: Tested"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>Tested</b></span></td></tr><tr id="ev-E5"><td class="eid">E5</td><td>The Head of Sales expects more shops to ask for it</td><td class="src">Head of Sales</td><td class="str"><span class="meter s1" role="img" aria-label="Evidence: Opinion"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><b>Opinion</b></span></td></tr></tbody></table></div><h3>What this is based on</h3><ul class='plain'><li>Courier survey <span class=who>(what slows couriers down, as of 10 Jun 2026)</span></li></ul></details></section></div>
-<footer><p>Vertigoat is a made-up company. Every name and number is invented.</p><p class="made">Made with fund-or-not<br>by Damjan Gataric</p></footer>
+<footer><p>Vertigoat is a made-up company.<br>Every name and number is invented.</p><p class="made">Made with fund-or-not<br>by Damjan Gataric</p></footer>
 </main>
 <script>
 // Links to an evidence item open the folded appendix first.
