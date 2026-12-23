@@ -120,9 +120,16 @@ section > h2 + :not(.kicker) { margin-top: var(--space-md); }
 .brand .alts li.chosen { border-top-color: var(--accent); }
 .brand .chosen .opt-key { color: var(--primary); }
 /* verdict in brand colours instead of the green/blue/amber/red call colours */
-.verdict.in-brand { --vc: var(--accent); --vbg: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.verdict.in-brand { --vc: var(--accent); --vbg: var(--tint); border-color: transparent; }
 .verdict.in-brand .v-badge { color: var(--on-accent); }
-.verdict.in-brand { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); }
+.verdict.in-brand .conf i.on { background: var(--primary); }
+/* balance: about 60% light background, 30% the primary and its tint, 10% accent */
+body.brand { background: var(--tint); }
+.brand .page { border-top: 12px solid var(--primary); }
+.brand .card.flip, .brand .sc-row, .brand .part-appendix { background: var(--tint); }
+.brand .part-appendix { border-top-color: var(--primary); }
+.brand .card.flip li { border-color: color-mix(in srgb, var(--primary) 20%, transparent); }
+.brand .verdict.in-brand a, .brand .sc-row a, .brand .sc-go, .brand .part-appendix a:not(.chip), .brand .part-appendix .open-word { color: var(--primary); }
 
 /* evidence chips and meters */
 .chips { display: inline-flex; flex-wrap: wrap; gap: var(--space-2xs); vertical-align: middle; }
@@ -344,15 +351,16 @@ details[open] .open-word::before { content: "Hide"; }
   /* Paper is white, whatever the screen background: tinted pages print as a grey slab. Separation comes from hairlines. */
   :root { --bg: #FFFFFF; }
   html, body, .page { background: #FFFFFF; }
+  body.brand { background: #FFFFFF; }
   body { font-size: 10.5pt; }
-  .card, .card.flip { background: #FFFFFF; border: 1px solid var(--border); }
+  .card, .card.flip, .brand .card.flip { background: #FFFFFF; border: 1px solid var(--border); }
   section .card { border: 0; }
-  .sc, .sc-row { background: #FFFFFF; border: 1px solid var(--border); }
-  .page { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .sc, .sc-row, .brand .sc-row { background: #FFFFFF; border: 1px solid var(--border); }
+  .page, .brand .page { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; border-radius: 0; }
   .pdf-btn, .open-word, .partnav { display: none; }
   details::details-content { content-visibility: visible; display: contents; }
   .part { margin: var(--space-lg) 0 0; padding: var(--space-lg); }
-  .part-appendix { break-before: page; }
+  .part-appendix, .brand .part-appendix { break-before: page; background: #FFFFFF; }
   .sc, .sc-row { break-inside: avoid; }
   .scorecard { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   /* Keep small blocks whole, but let the long top cards break so page 1 is not left half empty. */
