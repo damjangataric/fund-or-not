@@ -474,6 +474,20 @@ def brand_offer(folder=None):
             f"as a clickable choice (references/brands.md). {found} If the answer is no, render with --default-look from then on")
 
 
+def reply_note(d):
+    """What the message that shows a rough page has to say, so the chat doesn't stop at the page."""
+    parts = ["give the page and its PDF"]
+    odd = [f"{c['what']}: {c['used']}, not {c['other']}" for c in P.dicts(d.get("conflicts"))]
+    if odd:
+        parts.append("say which numbers disagree (" + "; ".join(odd) + ")")
+    gaps = all_gaps(d)
+    if gaps:
+        parts.append("end with one clickable question about the gap that could change the split most. Open now: " + "; ".join(gaps))
+    else:
+        parts.append("end with one clickable question: accept, challenge a call, or add context")
+    return "in the message that shows this page, " + ", ".join(parts)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("portfolio")
@@ -539,6 +553,8 @@ def main(argv=None):
         print("  evidence note:", n)
     for n in P.sharing_flags(d):
         print("  sharing note:", n)
+    if d.get("status") == "rough":
+        print("  reply note:", reply_note(d))
     if not (a.brand or a.style or a.default_look):
         print("  brand question:", brand_offer())
     if not a.no_pdf and (a.pdf is not None or version):

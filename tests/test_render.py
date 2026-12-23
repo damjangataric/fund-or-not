@@ -256,6 +256,14 @@ class Files(unittest.TestCase):
             json.dump({"primary": "#14213D"}, fh)
         self.assertNotIn("brand question", self.run_render("--style", style)[1])
 
+    def test_a_rough_page_says_what_the_reply_needs(self):
+        self.assertNotIn("reply note", self.run_render()[1])
+        self.edit(status="rough", conflicts=[{"what": "People today", "used": "15, the sum of the list", "other": "14, the total given"}])
+        text = self.run_render()[1]
+        self.assertIn("People today: 15, the sum of the list, not 14, the total given", text)
+        self.assertIn("one clickable question about the gap", text)
+        self.assertIn("Whether resorts that lose Summit Live also leave Route", text)
+
     def test_brand_question_names_the_installed_packs(self):
         self.assertIn("No brand pack found", R.brand_offer(self.tmp))
         pack = os.path.join(self.tmp, "hive-brand")
