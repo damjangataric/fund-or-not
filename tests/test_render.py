@@ -14,7 +14,7 @@ import render as R  # noqa: E402
 import theme as T  # noqa: E402
 from test_portfolio import get, sample  # noqa: E402
 
-SAMPLE = os.path.join(REPO, "examples", "larkfield-2027", "portfolio.json")
+SAMPLE = os.path.join(REPO, "examples", "vertigoat-next-year", "portfolio.json")
 
 
 def page(d, **kw):
@@ -24,23 +24,23 @@ def page(d, **kw):
 class Page(unittest.TestCase):
     def test_headline_comes_from_the_numbers(self):
         u = R.unit_of(sample())
-        self.assertEqual(R.headline(sample(), u), ("Move 14 people", "out of 60, by 1 Apr 2027"))
+        self.assertEqual(R.headline(sample(), u), ("Move 11 people", "out of 60, by 1 May 2027"))
         d = sample()
         for q in d["products"]:
             q["next"] = q["now"]
         d["held_back"] = None
         self.assertEqual(R.headline(d, u)[0], "Keep today's split")
         d["total"], d["total_now"] = 64, 60
-        get(d, "payments")["next"] = 12
+        get(d, "track")["next"] = 16
         self.assertEqual(R.headline(d, u)[0], "Add 4 people")
 
     def test_every_product_shows_the_five_questions(self):
         out = page(sample())
         for q in R.QUESTION.values():
-            self.assertEqual(out.count(R.e(q)), 6, q)
+            self.assertEqual(out.count(R.e(q)), 5, q)
 
     def test_unknown_answers_and_revenue_are_shown_as_unknown(self):
-        out = page(sample("tideway-bets"))
+        out = page(sample("track-team-bets"))
         self.assertIn("Not known yet", out)
         self.assertNotIn('id="shares"', out)   # a share of a partial total would mislead
         self.assertIn('id="shares"', page(sample()))
@@ -49,7 +49,7 @@ class Page(unittest.TestCase):
         d = sample()
         d["unit"] = {"kind": "money", "prefix": "€", "suffix": "M"}
         out = page(d)
-        self.assertIn("Move €14M", out)
+        self.assertIn("Move €11M", out)
         self.assertIn("Budget today", out)
 
     def test_numbers(self):
@@ -77,7 +77,7 @@ class Page(unittest.TestCase):
 
     def test_earlier_decision_and_beforehand_are_visible(self):
         d = sample()
-        q = get(d, "ai-assistant")
+        q = get(d, "ask-billy")
         q["related"] = [{"title": "AI assistant pilot", "call": "Build smaller, or test first", "date": "2026-09-01"}]
         q["fixed"] = {"by": "CEO", "why": "Promised to the board"}
         out = page(d)
@@ -120,8 +120,8 @@ class Files(unittest.TestCase):
         self.edit(decider="Board")
         self.run_render()
         self.assertEqual(sorted(f for f in os.listdir(self.tmp) if f != "portfolio.json"),
-                         ["larkfield-2027-portfolio-v1.html", "larkfield-2027-portfolio-v1.json",
-                          "larkfield-2027-portfolio-v2.html", "larkfield-2027-portfolio-v2.json"])
+                         ["vertigoat-next-year-sample-portfolio-v1.html", "vertigoat-next-year-sample-portfolio-v1.json",
+                          "vertigoat-next-year-sample-portfolio-v2.html", "vertigoat-next-year-sample-portfolio-v2.json"])
 
     def test_refuses_an_unbalanced_split(self):
         self.edit(total=50)

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(REPO, "fund-or-not", "scripts"))
 import intake as I  # noqa: E402
 from test_portfolio import sample  # noqa: E402
 
-LARK = os.path.join(REPO, "examples", "larkfield-2027")
+VERT = os.path.join(REPO, "examples", "vertigoat-next-year")
 
 
 def xlsx(path, rows):
@@ -60,11 +60,11 @@ class TmpFiles(unittest.TestCase):
 
 class Tables(TmpFiles):
     def test_two_files_join_by_product(self):
-        d, notes, unread = I.build([os.path.join(LARK, "headcount.csv"), os.path.join(LARK, "revenue.csv")])
+        d, notes, unread = I.build([os.path.join(VERT, "headcount.csv"), os.path.join(VERT, "revenue.csv")])
         self.assertEqual([(q["name"], q["now"], (q.get("revenue") or {}).get("value")) for q in d["products"]],
-                         [("Payments", 8, 3.6), ("Payroll", 14, 2.9), ("Invoicing", 18, 14.2), ("Reporting", 6, 2.1), ("AI assistant", 6, None), ("Time tracking", 8, 0.7)])
+                         [("Route", 22, 14), ("Track", 12, 5), ("Connect", 10, 4), ("Summit Live", 11, 1), ("Ask Billy", 5, None)])
         self.assertEqual((d["total_now"], unread), (60, []))
-        self.assertEqual(next(q for q in d["products"] if q["name"] == "AI assistant")["kind"], "bet")
+        self.assertEqual(next(q for q in d["products"] if q["name"] == "Ask Billy")["kind"], "bet")
         self.assertTrue(all(q["call"] is None and q["next"] is None for q in d["products"]))
 
     def test_odd_numbers_are_reported_not_repaired(self):
@@ -105,7 +105,7 @@ class Tables(TmpFiles):
     def test_never_overwrites(self):
         out = self.write("portfolio.json", "{}")
         with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-            self.assertEqual(I.main([os.path.join(LARK, "headcount.csv"), "-o", out]), 1)
+            self.assertEqual(I.main([os.path.join(VERT, "headcount.csv"), "-o", out]), 1)
 
 
 class OtherSkills(TmpFiles):
@@ -113,7 +113,7 @@ class OtherSkills(TmpFiles):
         ev = [{"id": "E1", "claim": "7 of 10 kept it", "source": "Pilot", "strength": 2}]
         a = self.write("b.json", json.dumps({"title": "SSO", "level": "epic", "date": "2026-11-01", "verdict": {"call": "build-smaller", "confidence": "medium"}, "evidence": ev}))
         b = self.write("s.json", json.dumps({"title": "Bot", "mode": "bar", "failure_modes": [{}], "evidence": ev, "gaps": ["Cost"]}))
-        d, _, _ = I.build([os.path.join(LARK, "headcount.csv"), a, b])
+        d, _, _ = I.build([os.path.join(VERT, "headcount.csv"), a, b])
         self.assertEqual([r["call"] for r in d["unplaced_decisions"]], ["Build smaller, or test first (medium confidence)", "Quality bar set, not reviewed yet"])
         self.assertEqual([x["id"] for x in d["evidence"]], ["E1", "E2"])
         self.assertTrue(any("not placed yet" in p for p in I.P.check(d)))
@@ -122,8 +122,8 @@ class OtherSkills(TmpFiles):
         a = self.write("old.json", json.dumps(sample()))
         d, notes, _ = I.build([a])
         by = {q["id"]: q for q in d["products"]}
-        self.assertEqual(by["payments"]["now"], 16)
-        self.assertIn("Revenue reaches €5.2M", by["payments"]["related"][0]["title"])
+        self.assertEqual(by["track"]["now"], 18)
+        self.assertIn("Revenue reaches €7M (today €5M)", by["track"]["related"][0]["title"])
 
 
 if __name__ == "__main__":

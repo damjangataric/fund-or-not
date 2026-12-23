@@ -17,7 +17,7 @@ Portfolio decisions go wrong in the same few ways. Companies mostly repeat last 
 | Timing | Do the moves depend on hiring, a partner or a contract date? |
 
 ## Facts that would change the split (`flip_facts`)
-One to three. For each: the fact, stated so you could see it happen; what would change ("Payroll from Fix to Stop"); and the cheapest way to find out. If you can check one now in a connected tool, offer to.
+One to three. For each: the fact, stated so you could see it happen; what would change ("Connect from Fix to Stop"); and the cheapest way to find out. If you can check one now in a connected tool, offer to.
 
 ## Options
 Three or four, in plain words, each with its real drawback:

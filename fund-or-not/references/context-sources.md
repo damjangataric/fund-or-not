@@ -33,8 +33,8 @@ Search narrowly, one product or question at a time. Record the link in `url`.
 
 **Confluence or Notion.** `type = page AND text ~ "strategy 2027"`, product names with "roadmap", "retention", "sunset", "post-mortem". Check the last-updated date.
 
-**Email and chat (Gmail, Outlook, Slack).** Ask first, and say what you will search for: "May I search your mail for Payroll cancellations from the last six months?"
-- Search by product and topic with a date limit, for example `"Payroll" (cancel OR churn OR "not renewing") newer_than:6m`. Don't browse the inbox.
+**Email and chat (Gmail, Outlook, Slack).** Ask first, and say what you will search for: "May I search your mail for Connect cancellations from the last six months?"
+- Search by product and topic with a date limit, for example `"Connect" (cancel OR churn OR "not renewing") newer_than:6m`. Don't browse the inbox.
 - Useful for customers who say why they leave, partner dates, and decisions made in passing. Usually anecdote (2) or opinion (1).
 - Source line: "Customer emails, Oct-Dec 2026 (6 customers)". No names, addresses or quotes that identify someone. Skip anything about a person's job, pay or health.
 

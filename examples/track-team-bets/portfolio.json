@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.1",
+  "title": "Track bets, spring 2027 (sample)",
+  "question": "Which bets get the Track team's effort this spring?",
+  "company": "Vertigoat (made up)",
+  "period": "April to June 2027",
+  "date": "2027-03-08",
+  "status": "rough",
+  "readers": "leadership",
+  "unit": {
+    "kind": "share"
+  },
+  "total": 100,
+  "goals": [
+    "Get more parcels delivered on the first try"
+  ],
+  "summary": "Put half of the effort into the next step of rerouting, which already cuts failed deliveries. Close the courier tips test.",
+  "confidence": "low",
+  "reasons": [
+    {
+      "text": "In a four-week beta, failed first tries fell from 23% to 14% when people could change their own drop-off.",
+      "evidence": [
+        "E1"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "rerouting",
+      "name": "Rerouting, next step",
+      "kind": "bet",
+      "call": "fund",
+      "now": 25,
+      "next": 50,
+      "revenue": {
+        "value": 0,
+        "growth": "Beta"
+      },
+      "trend": "new",
+      "customers": "24% of people offered it used it",
+      "fit": "Yes: fewer failed deliveries",
+      "needed_by": [],
+      "start_today": "Yes",
+      "why": "The only bet with a test behind it, and the result is clear.",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "must_show": {
+        "measure": "Failed first tries under 15% in all valleys (today 23% outside the beta)",
+        "by": "2027-06-30",
+        "if_not": "Go back to 25% and find out why the beta was better"
+      }
+    },
+    {
+      "id": "tracking",
+      "name": "Tracking and alerts",
+      "call": "hold",
+      "now": 45,
+      "next": 40,
+      "trend": "stable",
+      "needed_by": [
+        "rerouting"
+      ],
+      "needed_by_note": "Everything in Track runs on it",
+      "start_today": "Yes",
+      "why": "Everyone who tracks a parcel uses it, and it needs steady care.",
+      "evidence": [
+        "E3"
+      ],
+      "risk": "Slower fixes when the ski season starts."
+    },
+    {
+      "id": "tips",
+      "name": "Tip your courier",
+      "kind": "bet",
+      "call": "stop",
+      "now": 20,
+      "next": 0,
+      "revenue": {
+        "value": 0,
+        "growth": "Test"
+      },
+      "trend": "shrinking",
+      "customers": "1% of people left a tip",
+      "fit": "Weak",
+      "needed_by": [],
+      "start_today": "No",
+      "why": "Two months of testing and almost nobody left a tip.",
+      "evidence": [
+        "E4"
+      ],
+      "exit": {
+        "customers": "140 people who tipped",
+        "first_step": "Pay out the last tips",
+        "people": "The 20% moves to rerouting"
+      }
+    },
+    {
+      "id": "shop-page",
+      "name": "Tracking page in shop colours",
+      "kind": "bet",
+      "call": "hold",
+      "now": 10,
+      "next": 10,
+      "trend": "unknown",
+      "why": "Promised to one large shop, so it continues until June.",
+      "evidence": [
+        "E5"
+      ],
+      "fixed": {
+        "by": "the Head of Sales",
+        "why": "It is part of a signed contract"
+      },
+      "must_show": {
+        "measure": "5 more shops ask for it",
+        "by": "2027-06-30",
+        "if_not": "Keep it for the one shop and stop adding to it"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "Failed first tries in the beta valleys were 14%, against 23% before",
+      "source": "Route analytics, beta valleys, 3 Mar 2027",
+      "strength": 4
+    },
+    {
+      "id": "E2",
+      "claim": "298 of 1,240 people (24%) changed their drop-off in the app",
+      "source": "Beta dashboard, 3 Mar 2027",
+      "strength": 4
+    },
+    {
+      "id": "E3",
+      "claim": "88% of recipients open Track at least once per parcel",
+      "source": "Track analytics, Feb 2027",
+      "strength": 3
+    },
+    {
+      "id": "E4",
+      "claim": "140 of 14,000 people offered it left a tip in two months",
+      "source": "Courier tips test, Jan-Feb 2027",
+      "strength": 4
+    },
+    {
+      "id": "E5",
+      "claim": "The Head of Sales expects more shops to ask for it",
+      "source": "Head of Sales",
+      "strength": 1
+    }
+  ],
+  "sources": [
+    {
+      "name": "Courier survey",
+      "kind": "research",
+      "as_of": "2026-06-10",
+      "used_for": "what slows couriers down"
+    }
+  ],
+  "gaps": [
+    "How rerouting works in valleys with only one road"
+  ],
+  "footnote": "Vertigoat is a made-up company. Every name and number is invented."
+}
