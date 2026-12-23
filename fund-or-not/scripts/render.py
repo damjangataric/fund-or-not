@@ -263,6 +263,11 @@ def two_rows(note):
     return f"{e(note[:i])} <br>{e(note[i:].strip())}"
 
 
+def short(key):
+    """In the document line these never take a second line; long companies, periods and readers can."""
+    return ' class="short"' if key in ("Status", "Date", "Version") else ""
+
+
 def options_section(d, t_):
     if not d.get("options"):
         return ""
@@ -336,7 +341,7 @@ def render(d, theme, for_print=False, version=None, verdict_colours=None):
     label, sub = headline(d, u)
     doc = [("Company", d.get("company")), ("Period", d["period"]), ("Status", d.get("status", "draft").capitalize()),
            ("Date", fmt_date(d["date"])), ("Version", version), ("For", READERS[d.get("readers", "leadership")])]
-    docline = "".join(f"<div><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in doc if v)
+    docline = "".join(f"<div{short(k)}><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in doc if v)
     chosen = next((opt_key(i) for i, o in enumerate(d.get("options") or []) if o.get("chosen")), None)
     people = [("Recommended", f'<a class="optref" href="#opt-{chosen.lower()}">Option {chosen}</a>' if chosen else ""),
               ("Decider", e(d.get("decider") or "")), ("Prepared by", e(d.get("prepared_by") or "")),

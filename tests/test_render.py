@@ -88,6 +88,13 @@ class Page(unittest.TestCase):
         out = page(sample(), for_print=True)
         self.assertEqual(out.count("<details"), len(re.findall(r"<details[^>]* open>", out)))
 
+    def test_document_line_keeps_short_values_whole(self):
+        out = page(sample(), version=2)
+        for k in ("Status", "Date", "Version"):
+            self.assertIn(f'<div class="short"><dt>{k}</dt>', out)
+        for k in ("Company", "Period", "For"):
+            self.assertIn(f"<div><dt>{k}</dt>", out)
+
     def test_footer_note_takes_two_rows(self):
         self.assertEqual(R.two_rows("One here. Two <b> here."), "One here. <br>Two &lt;b&gt; here.")
         self.assertEqual(R.two_rows("Only one sentence"), "Only one sentence")

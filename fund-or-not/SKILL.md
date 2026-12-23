@@ -38,7 +38,7 @@ Make it easy. The user is busy and rarely has clean data.
 - **Three things are enough to start:** the products, roughly how many people (or how much money) each has today, and the total for the next period. Everything else improves the page.
 - **Read before you ask.** Never ask for something their files or tools already say.
 - **One question per turn**, clickable when the app allows it (`references/asking.md`), with your best guess first. "Skip" and "best guess" always work.
-- **Show a page early.** Make a first rough page as soon as the three things are there (`status: "rough"`), then improve it.
+- **Show a page early.** Make a first rough page as soon as the three things are there (`status: "rough"`), then improve it. If it is in the default look, add one line under it: "Want this in your brand?"
 - Talk about their products, not about this skill's fields or rules.
 
 ### 1. Start (2 minutes)
@@ -96,7 +96,7 @@ python scripts/render.py portfolio.json --style style.json             # colours
 ```
 - Files are named `<title>-portfolio-v1.html`, `.pdf` and `.json`. The number goes up only when something changed. Give the user the files under these names. Keep working in `portfolio.json`.
 - The script refuses to render while there are problems and lists them. Fix them and run it again; never hand-write the page.
-- **Style:** if the user named a brand, use it. Otherwise look for installed brand packs and offer them once (`references/brands.md`), then colours given now, then the default. With a brand or style, Fund, Hold, Fix, Stop and the evidence labels use its own shades and accent; `--verdict-colours semantic` keeps green, blue, amber and red, if the user prefers those. For a first rough page, use the default and don't ask.
+- **Style:** if the user named a brand, use it. Otherwise look for installed brand packs and offer them once (`references/brands.md`), then colours given now, then the default. With a brand or style, Fund, Hold, Fix, Stop and the evidence labels use its own shades and accent; `--verdict-colours semantic` keeps green, blue, amber and red, if the user prefers those. Make the first rough page without asking, in the default look unless a brand is already settled, and offer the brand in one line when you show it.
 - Pass on `theme note`, `sharing note` and `open question note` lines in plain words. If no browser is found for the PDF, the page has a Save as PDF button.
 
 ## Rules

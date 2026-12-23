@@ -49,11 +49,14 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-r
 .pdf-btn:active { opacity: .8; }
 .pdf-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
 .logo { display: block; height: 28px; width: auto; max-width: 180px; }
-.docline { display: flex; flex-wrap: wrap; row-gap: var(--space-xs); margin: 0 0 var(--space-lg); padding: var(--space-sm) 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
-.docline > div { padding: 0 var(--space-md); border-left: 1px solid var(--border); }
+/* always one row: when a wide font or long values do not fit, the long values take a second line inside their own column */
+.docline { display: flex; margin: 0 0 var(--space-lg); padding: var(--space-sm) 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
+.docline > div { max-width: 40%; padding: 0 var(--space-md); border-left: 1px solid var(--border); overflow-wrap: break-word; }
 .docline > div:first-child { padding-left: 0; border-left: 0; }
+.docline > div:last-child { padding-right: 0; }
+.docline > .short { flex: none; }
 .docline dt { color: var(--muted); }
-.docline dd { margin: 0; font-weight: 600; color: var(--text); }
+.docline dd { margin: 0; font-weight: 600; color: var(--text); text-wrap: balance; }
 
 /* verdict */
 .verdict { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--vc); background: var(--vbg); margin-bottom: var(--space-md); }
@@ -63,7 +66,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-r
 .v-dont-build { --vc: var(--stop); --vbg: var(--stop-bg); }
 .v-badge { background: var(--vc); color: var(--on-strong); padding: var(--space-lg); display: flex; flex-direction: column; justify-content: center; gap: var(--space-2xs); }
 .v-label { font-family: var(--font-heading); font-size: var(--text-verdict); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
-.v-sub { font-size: var(--text-sm); }
+.v-sub { font-size: var(--text-sm); text-wrap: balance; }
 .v-body { padding: var(--space-lg); }
 .v-summary { font-size: var(--text-lead); line-height: 1.5; color: var(--text); margin-bottom: var(--space-md); }
 .v-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-xl); }
@@ -71,7 +74,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-r
 .conf i { width: 20px; height: 8px; border-radius: 2px; background: var(--track); }
 .conf i.on { background: var(--vc); }
 .conf b { font-weight: 600; margin-left: var(--space-xs); }
-.people { display: flex; flex-wrap: wrap; gap: var(--space-lg); margin: 0; font-size: var(--text-sm); color: var(--text); }
+.people { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin: 0; font-size: var(--text-sm); color: var(--text); }
 .people dt { color: var(--muted); }
 .people dd { margin: 0; font-weight: 600; }
 
@@ -108,13 +111,12 @@ section > h2 + :not(.kicker) { margin-top: var(--space-md); }
 .brand h1 { padding-bottom: var(--space-md); border-bottom: 4px solid var(--accent); }
 .brand section > h2::before, .brand h2.label::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.45em; background: var(--accent); border-radius: 2px; vertical-align: 0.08em; }
 /* verdict in brand colours instead of the green/blue/amber/red call colours */
-.verdict.in-brand { --vc: var(--accent); --vbg: var(--tint); border-color: transparent; }
+.verdict.in-brand { --vc: var(--accent); --vbg: var(--tint); border: 0; }
 .verdict.in-brand .v-badge { background: var(--primary); color: var(--on-primary); }
 .verdict.in-brand .v-label { color: var(--badge-ink); }
 .verdict.in-brand .conf i.on { background: var(--primary); }
 /* balance: about 60% light background, 30% the primary and its tint, 10% accent */
 body.brand { background: var(--tint); }
-.brand .page { border-top: 12px solid var(--primary); }
 .brand .card.flip, .brand .sc-row, .brand .part-appendix { background: var(--tint); }
 /* on a tint the quiet text, lines and empty meter steps need more contrast than on the page background */
 .brand .verdict.in-brand, .brand .card.flip, .brand .sc-row, .brand .part-appendix, .brand .rk[open], .brand .alts .chosen { --muted: var(--muted-on-tint); --border: var(--line-on-tint); --track: color-mix(in srgb, var(--text) 22%, transparent); }
@@ -194,7 +196,7 @@ footer p { margin: 0; }
   .verdict { grid-template-columns: minmax(0, 1fr); }
   .grid2, section .grid2 { grid-template-columns: minmax(0, 1fr); }
   .docline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); }
-  .docline > div { padding: 0; border-left: 0; }
+  .docline > div { max-width: none; padding: 0; border-left: 0; }
   .docline > div:first-child { grid-column: 1 / -1; }
   .risks thead { display: none; }
   .risks tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-sm); padding: var(--space-sm) 0; border-bottom: 1px solid var(--border); }
@@ -370,7 +372,8 @@ details[open] .open-word::before { content: "Hide"; }
   .card, .card.flip, .brand .card.flip { background: #FFFFFF; border: 1px solid var(--line); }
   section .card { border: 0; }
   .sc, .sc-row, .brand .sc-row { background: #FFFFFF; border: 1px solid var(--line); }
-  .page, .brand .page { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; border-radius: 0; }
+  .page { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; border-radius: 0; }
+  .docline > div { padding-inline: 10px; }
   .pdf-btn, .open-word, .partnav { display: none; }
   details::details-content { content-visibility: visible; display: contents; }
   .part { margin: var(--space-lg) 0 0; padding: var(--space-lg); }
