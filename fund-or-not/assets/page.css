@@ -115,7 +115,6 @@ section > h2 + :not(.kicker) { margin-top: var(--space-md); }
 body.brand { background: var(--tint); }
 .brand .page { border-top: 12px solid var(--primary); }
 .brand .card.flip, .brand .sc-row, .brand .part-appendix { background: var(--tint); }
-.brand .part-appendix { border-top-color: var(--primary); }
 .brand .card.flip li { border-color: color-mix(in srgb, var(--primary) 20%, transparent); }
 .brand .verdict.in-brand a, .brand .sc-row a, .brand .sc-go, .brand .part-appendix a:not(.chip), .brand .part-appendix .open-word { color: var(--primary); }
 
@@ -203,7 +202,7 @@ footer p { margin: 0; }
 /* parts: named blocks of the page on their own band (today the evidence appendix). Tints never use the red,
    amber and green that mean risk and evidence. */
 .part { margin: var(--space-2xl) calc(-1 * var(--space-xl)) 0; padding: var(--space-xl) var(--space-xl) var(--space-xl); background: var(--part-bg, transparent); }
-.part-appendix { --part-bg: var(--surface); margin-top: var(--space-2xl); border-top: 3px double var(--border); }
+.part-appendix { --part-bg: var(--surface); margin-top: var(--space-2xl); border-top: 1px solid var(--border); }
 .partnav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); align-items: baseline; margin-top: var(--space-xl); font-size: var(--text-sm); }
 .partnav span { color: var(--muted); }
 .partnav a { color: var(--primary); font-weight: 600; }
