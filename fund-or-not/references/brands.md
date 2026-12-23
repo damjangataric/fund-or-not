@@ -18,12 +18,14 @@ The default is what the user already told Claude, in this order:
 If 2 and 3 name different brands, the project wins. If the default isn't installed, say so in one line and offer the ones that are. Never call a brand the default because it comes first in the list, or because the portfolio is about that company.
 
 ## After a first rough page
-Never hold up the first page with a question about style. If 1, 2 or 3 above names an installed brand, use it. Otherwise use the default look, and offer the brand in one line in the message that shows the page:
-- **One pack installed:** "This is the default look. Want it in the <Brand> style?"
-- **Several installed:** "This is the default look. Want it in one of your brands: <names>?"
-- **None installed:** "This is the default look. Want this in your brand? Send a brand pack, or your colours and logo."
+Never hold up the first page with a question about style. If 1, 2 or 3 above names an installed brand, use it. Otherwise use the default look, and ask in the message that shows the page. Make it a clickable choice, on the same card as the question about the split:
 
-It is an offer, not a step: go on with the question about the split in the same message. If they say yes, render the same split again with the brand. If they say no, keep the default look and don't ask again. If they don't answer, ask as below at Finish.
+"This is the default look. Want this in your brand?"
+- **One pack installed:** Yes, in the <Brand> style · Keep the default look
+- **Several installed:** one option per brand, up to three · Keep the default look
+- **None installed:** Yes, I'll send a brand pack, or colours and a logo · Keep the default look
+
+`render.py` prints a `brand question` line with the packs it found for as long as nobody has chosen. Yes: render the same split again with `--brand`. No: render with `--default-look` from then on and don't ask again. No answer: go on with the split, and ask as below at Finish.
 
 ## Ask once
 | Installed | What to do |

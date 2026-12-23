@@ -38,7 +38,14 @@ Make it easy. The user is busy and rarely has clean data.
 - **Three things are enough to start:** the products, roughly how many people (or how much money) each has today, and the total for the next period. Everything else improves the page.
 - **Read before you ask.** Never ask for something their files or tools already say.
 - **One question per turn**, clickable when the app allows it (`references/asking.md`), with your best guess first. "Skip" and "best guess" always work.
-- **Show a page early.** Make a first rough page as soon as the three things are there (`status: "rough"`), then improve it. If it is in the default look, add one line under it: "Want this in your brand?"
+- **Show a page early.** Make a first rough page as soon as the three things are there (`status: "rough"`), then improve it. 
+- **Never stop at the page.** The message that shows the first page is short and has four things, in this order:
+  1. The page and its PDF, with the split in one or two sentences.
+  2. Every number you corrected or found in conflict: "Your list adds up to 15 people, not 14. I used 15."
+  3. One question about the gap that could change the split most, with your best guess first.
+  4. "Want this in your brand?", if the page is in the default look.
+
+  Questions 3 and 4 go on one clickable card. When the user only asked for a quick page, still end with them: the page is where the work starts. `render.py` prints a `reply note` and a `brand question` with what belongs there.
 - Talk about their products, not about this skill's fields or rules.
 
 ### 1. Start (2 minutes)
@@ -66,12 +73,12 @@ Propose a call for each, all in one short table in chat, and let the user correc
 1. Fit the numbers to the total. Compare **at least three options**, always including today's split.
 2. If something with revenue closes, ask what the funded products may bring in (`may_add`). Page 1 puts it next to the revenue given up.
 3. Argue against your own draft (`references/challenge.md`): what is kept only because it was there last year, what is funded on opinion, what breaks when something stops.
-4. Render the page. Show in chat: how much moves, the calls, the weakest call, and the facts that would change the split. Ask: accept, challenge something, or add context? Loop on those points only.
+4. Render the page. Show in chat: how much moves, the calls, the weakest call, and the facts that would change the split. End with a question every time: accept, challenge something, or add context? Loop on those points only.
 
 ### 5. Finish
 1. Set `status` to `draft`: the script then lists what a real decision still lacks. Fill it with the user, or leave it `rough` and say so.
 2. Run the **sharing check** (`references/sharing.md`). These pages touch jobs and customers, so it is stricter than usual. The page says "Leadership team only" unless the user names other readers.
-3. Do the writing check in `references/document.md`, render with `--pdf`, and give the user the page, the PDF and the `.json`.
+3. Do the writing check in `references/document.md`, render, and give the user the page, the PDF and the `.json`.
 4. Offer **one** next step that fits (`references/connections.md`), such as checking a big bet on its own. Set `status` to `final` only when the user says so.
 5. Tell them to bring the `.json` back at the next review: intake reads it and lists what each product promised to show.
 
@@ -85,20 +92,21 @@ python scripts/intake.py headcount.xlsx revenue.csv earlier-decision.json -o por
 - `read this one yourself:` means a document, deck, PDF or email. Read it and add what matters as evidence.
 - **Something they started on their own** (a draft split, a scoring sheet, a strategy page): keep their structure, names and order. Say what is already good, then fill the gaps. If they already gave verdicts, start from those and test them.
 - **Connected tools** (Jira, Confluence, email, chat, drives, analytics, feedback and research tools): read only, and only what this decision needs. How to search each one: `references/context-sources.md`. Ask before you search email or chat.
-- Two sources disagree: show both numbers and ask. If nobody can settle it, save it in `conflicts`, so page 1 shows it. A source older than about six months: put its date in `sources`, and the page points it out.
+- Two sources disagree: show both numbers and ask. If nobody can settle it, save it in `conflicts`, so page 1 shows it. A total you corrected goes there too. A source older than about six months: put its date in `sources`, and the page points it out.
 - No files and no tools: ask for the three things in chat. That is enough.
 
 ## Rendering
 
 ```
-python scripts/render.py portfolio.json --pdf                          # page, PDF and saved state
+python scripts/render.py portfolio.json                                # page, PDF and saved state
 python scripts/render.py portfolio.json --brand <pack folder or .zip>  # in a brand's style
 python scripts/render.py portfolio.json --style style.json             # colours, font or logo given now
+python scripts/render.py portfolio.json --default-look                 # the user was asked and wants no brand
 ```
-- Files are named `<title>-portfolio-v1.html`, `.pdf` and `.json`. The number goes up only when something changed. Give the user the files under these names. Keep working in `portfolio.json`.
-- The script refuses to render while there are problems and lists them. Fix them and run it again; never hand-write the page.
-- **Style:** if the user named a brand, use it. Otherwise look for installed brand packs and offer them once (`references/brands.md`), then colours given now, then the default. With a brand or style, Fund, Hold, Fix, Stop and the evidence labels use its own shades and accent; `--verdict-colours semantic` keeps green, blue, amber and red, if the user prefers those. Make the first rough page without asking, in the default look unless a brand is already settled, and offer the brand in one line when you show it.
-- Pass on `theme note`, `sharing note` and `open question note` lines in plain words. If no browser is found for the PDF, the page has a Save as PDF button.
+- Files are named `<title>-portfolio-v1.html`, `.pdf` and `.json`. The number goes up only when something changed. Give the user the files under these names, **the PDF with every page, the first one included**: an artifact or preview can't print or save a PDF. Keep working in `portfolio.json`.
+- The script refuses to render while there are problems and lists them. Fix them and run it again; never hand-write the page. If you publish it as an artifact, publish the file as it is: the Save as PDF button hides itself where it can't work.
+- **Style:** if the user named a brand, use it. Otherwise look for installed brand packs and offer them once (`references/brands.md`), then colours given now, then the default. With a brand or style, Fund, Hold, Fix, Stop and the evidence labels use its own shades and accent; `--verdict-colours semantic` keeps green, blue, amber and red, if the user prefers those. Make the first rough page without asking, in the default look unless a brand is already settled, and ask about the brand when you show it. As long as nobody has chosen, the script prints a `brand question` line: put that question on the card, don't skip it.
+- Pass on `theme note`, `sharing note` and `open question note` lines in plain words. If no browser is found for the PDF, say so: the user can download the HTML file, open it in a browser and press Save as PDF there.
 
 ## Rules
 - **No made-up numbers.** Use the user's figures. Something unknown goes in `gaps`; a guess goes in `assumptions` with whose guess it is.

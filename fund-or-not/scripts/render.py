@@ -2,10 +2,11 @@
 """Render portfolio.json to a self-contained portfolio page (HTML that prints to PDF). Standard library only.
 
 Usage:
-  python render.py portfolio.json                                 # writes <title>-portfolio-v1.html and .json
-  python render.py portfolio.json --pdf                           # also the PDF
+  python render.py portfolio.json                                 # writes <title>-portfolio-v1.html, .pdf and .json
+  python render.py portfolio.json --no-pdf                        # without the PDF
   python render.py portfolio.json --brand <pack folder or .zip>   # brand-system pack
   python render.py portfolio.json --style style.json              # style given now
+  python render.py portfolio.json --default-look                  # the user was asked and wants no brand
 The version in the file name goes up only when the page or the data changed since the last render.
 It refuses to render while portfolio.json has problems (see portfolio.py), including a split that doesn't balance.
 """
@@ -355,6 +356,8 @@ def appendix(d, for_print):
 
 
 SCRIPT = """<script>
+// Inside another page, such as an artifact in the Claude app, the print dialog is blocked: don't show a button that does nothing.
+if (window.self !== window.top) document.documentElement.classList.add("framed");
 // Links to an evidence item open the folded appendix first.
 document.addEventListener("click", function (ev) {
   var a = ev.target.closest && ev.target.closest('a[href^="#ev-"], a[href="#evidence"]');
@@ -455,16 +458,48 @@ def render(d, theme, for_print=False, version=None, verdict_colours=None):
 """
 
 
+def brand_offer(folder=None):
+    """What to ask about the look when nobody has chosen one yet, with the brand packs installed next to this skill."""
+    packs = []
+    for path in T.find_brand_packs([folder or os.path.dirname(os.path.dirname(ASSETS))]):
+        try:
+            with open(os.path.join(path, "brand.json"), encoding="utf-8") as fh:
+                name = (json.load(fh).get("brand") or {}).get("name")
+        except (OSError, ValueError, AttributeError):
+            continue
+        packs.append(f"{name or os.path.basename(path)} ({path})")
+    found = f"Installed brand packs: {'; '.join(packs)}." if packs else \
+        "No brand pack found next to this skill: check the skills in this session, or let the user upload one."
+    return ("this page is in the default look and nobody has chosen a style. In the message that shows it, ask \"Want this in your brand?\" "
+            f"as a clickable choice (references/brands.md). {found} If the answer is no, render with --default-look from then on")
+
+
+def reply_note(d):
+    """What the message that shows a rough page has to say, so the chat doesn't stop at the page."""
+    parts = ["give the page and its PDF"]
+    odd = [f"{c['what']}: {c['used']}, not {c['other']}" for c in P.dicts(d.get("conflicts"))]
+    if odd:
+        parts.append("say which numbers disagree (" + "; ".join(odd) + ")")
+    gaps = all_gaps(d)
+    if gaps:
+        parts.append("end with one clickable question about the gap that could change the split most. Open now: " + "; ".join(gaps))
+    else:
+        parts.append("end with one clickable question: accept, challenge a call, or add context")
+    return "in the message that shows this page, " + ", ".join(parts)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("portfolio")
     ap.add_argument("-o", "--out", help="a folder for the versioned files, or an exact file name (then without a version)")
     ap.add_argument("--brand", help="a brand-system pack: its folder (brand.json with css/brand.css or tokens.json) or a .zip of it")
     ap.add_argument("--style", help="JSON file with a style given on the spot")
+    ap.add_argument("--default-look", action="store_true", help="the user chose the default look: don't point out the brand question again")
     ap.add_argument("--verdict-colours", choices=["brand", "semantic"],
                     help="labels on a branded page: the brand's own shades (default) or green, blue, amber and red")
     ap.add_argument("--pdf", nargs="?", const="", metavar="FILE",
-                    help="also save an A4 PDF (default: next to the page) using a headless Chrome, Chromium or Edge")
+                    help="where to save the A4 PDF. Versioned pages always get one next to them; with an exact -o file name, only when asked")
+    ap.add_argument("--no-pdf", action="store_true", help="leave the PDF out")
     ap.add_argument("--check", action="store_true", help="only check portfolio.json")
     a = ap.parse_args(argv)
 
@@ -518,7 +553,11 @@ def main(argv=None):
         print("  evidence note:", n)
     for n in P.sharing_flags(d):
         print("  sharing note:", n)
-    if a.pdf is not None:
+    if d.get("status") == "rough":
+        print("  reply note:", reply_note(d))
+    if not (a.brand or a.style or a.default_look):
+        print("  brand question:", brand_offer())
+    if not a.no_pdf and (a.pdf is not None or version):
         pdf = a.pdf or os.path.splitext(out)[0] + ".pdf"
         tmp = os.path.splitext(out)[0] + ".print.html"
         with open(tmp, "w", encoding="utf-8") as fh:
@@ -527,7 +566,7 @@ def main(argv=None):
             err = save_pdf(tmp, pdf)
         finally:
             os.remove(tmp)
-        print(f"Wrote {pdf}" if not err else f"  pdf note: {err}")
+        print(f"Wrote {pdf}" if not err else f"  pdf note: {err}. Use the downloaded file for that: a preview or an artifact can't print")
     return 0
 
 
