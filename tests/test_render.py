@@ -160,6 +160,8 @@ class Page(unittest.TestCase):
             v = T.resolve(style={"primary": primary, "accent": "#FCAB01"})["vars"]
             self.assertGreaterEqual(T.contrast(v["text"], v["tint"]), 7, primary)
             self.assertGreaterEqual(T.contrast(v["muted"], v["tint"]), 4.5, primary)
+            self.assertGreaterEqual(T.contrast(v["muted-on-tint"], v["tint"]), 7, primary)
+            self.assertGreaterEqual(T.contrast(v["line-on-tint"], v["tint"]), 1.5, primary)
 
 
 class Files(unittest.TestCase):

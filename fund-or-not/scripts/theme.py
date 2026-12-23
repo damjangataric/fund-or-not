@@ -323,6 +323,9 @@ def add_balance(theme, colours=(), bright=None):
 
     pale = [c for c in colours if same_family(c, v["primary"])] + [mix(v["primary"], v["bg"], s) for s in (.12, .08)]
     v["tint"] = next((c for c in pale if fits(c)), v["surface"])
+    # Quiet text and lines that sit on the tint: 7:1 for the text, and lines you can see
+    v["muted-on-tint"] = next((c for c in (mix(v["text"], v["muted"], s) for s in (0, .25, .5, .75)) if contrast(c, v["tint"]) >= 7), v["text"])
+    v["line-on-tint"] = next((c for c in (mix(v["primary"], v["tint"], s) for s in (.25, .35, .45, .6)) if contrast(c, v["tint"]) >= 1.6), v["muted"])
     if is_hex(bright or "") and same_family(bright, v["accent"]):
         on = max((v["text"], v["bg"]), key=lambda c: contrast(c, bright))
         if contrast(on, bright) >= 4.5:

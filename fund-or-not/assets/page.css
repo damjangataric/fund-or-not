@@ -10,6 +10,7 @@
   --stop: #A61B1B; --stop-bg: #FBEAEA;
   --s0: #5F6673; --s1: #9A5512; --s2: #7A6510; --s3: #2D7353; --s4: #13633D;
   --on-strong: #FBFBF9;
+  --line: var(--border);
   --track: color-mix(in srgb, var(--text) 12%, transparent);
   --shadow: 0 1px 2px color-mix(in srgb, var(--text) 5%, transparent), 0 8px 24px color-mix(in srgb, var(--text) 6%, transparent);
   --focus: var(--accent-ink);
@@ -115,7 +116,10 @@ section > h2 + :not(.kicker) { margin-top: var(--space-md); }
 body.brand { background: var(--tint); }
 .brand .page { border-top: 12px solid var(--primary); }
 .brand .card.flip, .brand .sc-row, .brand .part-appendix { background: var(--tint); }
-.brand .card.flip li { border-color: color-mix(in srgb, var(--primary) 20%, transparent); }
+/* on a tint the quiet text, lines and empty meter steps need more contrast than on the page background */
+.brand .verdict.in-brand, .brand .card.flip, .brand .sc-row, .brand .part-appendix, .brand .rk[open], .brand .alts .chosen { --muted: var(--muted-on-tint); --border: var(--line-on-tint); --track: color-mix(in srgb, var(--text) 22%, transparent); }
+.brand .part-appendix { border-top-color: var(--tint); }
+.brand .rk[open] { border-color: var(--line); }
 .brand .verdict.in-brand a, .brand .sc-row a, .brand .sc-go, .brand .part-appendix a:not(.chip), .brand .part-appendix .open-word { color: var(--primary); }
 
 /* evidence chips and meters */
@@ -153,7 +157,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .r-medium { color: var(--wait); background: var(--wait-bg); }
 .r-high { color: var(--stop); background: var(--stop-bg); }
 .metrics .num { font-weight: 600; }
-.evidence .eid { font-weight: 600; color: var(--muted); width: 40px; }
+.evidence .eid { font-weight: 600; color: var(--primary); width: 40px; }
 .evidence .src { color: var(--muted); font-size: 14px; width: 28%; }
 .evidence tr:target { background: var(--surface); }
 
@@ -212,7 +216,7 @@ footer p { margin: 0; }
 .part > section:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
 .part section { margin-top: var(--space-2xl); padding-top: var(--space-xl); }
 .part .rk-aud, .part .sc { background: var(--bg); }
-.part-appendix .part-h { font-size: var(--text-h2); color: var(--muted); }
+.part-appendix .part-h { font-size: var(--text-h2); }
 .part-appendix > section > details > summary h2 { display: none; }
 .brand .part-h::before { content: ""; display: block; width: 48px; height: 4px; margin-bottom: var(--space-sm); background: var(--accent); border-radius: 2px; }
 .page > footer { margin-top: var(--space-xl); }
@@ -363,9 +367,9 @@ details[open] .open-word::before { content: "Hide"; }
   html, body, .page { background: #FFFFFF; }
   body.brand { background: #FFFFFF; }
   body { font-size: 10.5pt; }
-  .card, .card.flip, .brand .card.flip { background: #FFFFFF; border: 1px solid var(--border); }
+  .card, .card.flip, .brand .card.flip { background: #FFFFFF; border: 1px solid var(--line); }
   section .card { border: 0; }
-  .sc, .sc-row, .brand .sc-row { background: #FFFFFF; border: 1px solid var(--border); }
+  .sc, .sc-row, .brand .sc-row { background: #FFFFFF; border: 1px solid var(--line); }
   .page, .brand .page { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; border-radius: 0; }
   .pdf-btn, .open-word, .partnav { display: none; }
   details::details-content { content-visibility: visible; display: contents; }
