@@ -93,6 +93,37 @@ class Page(unittest.TestCase):
         self.assertIn("v-move in-brand", out)
         self.assertNotIn("v-move in-brand", page(sample()))
 
+    def _css_pack(self, tmp, dark_accent):
+        os.makedirs(os.path.join(tmp, "css"))
+        with open(os.path.join(tmp, "brand.json"), "w") as fh:
+            json.dump({"brand": {"name": "Peak"}}, fh)
+        with open(os.path.join(tmp, "css", "brand.css"), "w") as fh:
+            fh.write(":root { --color-brand-night: #14213D; --color-brand-snow: #F7FAFC; --color-brand-glacier: #CFE3EF; "
+                     "--color-primary: #14213D; --color-accent: #B84300; --color-surface: #FDFEFF; --color-background: #F7FAFC; "
+                     "--color-text: #14213D; --color-text-muted: #435C7A; }\n"
+                     '[data-theme="dark"] { --color-accent: %s; }' % dark_accent)
+        return T.resolve(brand=tmp)["vars"]
+
+    def test_panels_use_the_brands_own_pale_shade(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self._css_pack(tmp, "#FF6B1A")["tint"], "#CFE3EF")
+
+    def test_bright_accent_fills_and_darker_accent_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            v = self._css_pack(tmp, "#FF6B1A")
+        self.assertEqual((v["accent"], v["accent-ink"]), ("#FF6B1A", "#B84300"))
+        self.assertGreaterEqual(T.contrast(v["on-accent"], v["accent"]), 4.5)
+
+    def test_unrelated_dark_accent_is_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self._css_pack(tmp, "#22CC88")["accent"], "#B84300")
+
+    def test_text_stays_readable_on_the_tint(self):
+        for primary in ("#111111", "#F2C230", "#1B7F79", "#D9D9D9", "#C2185B"):
+            v = T.resolve(style={"primary": primary, "accent": "#FCAB01"})["vars"]
+            self.assertGreaterEqual(T.contrast(v["text"], v["tint"]), 7, primary)
+            self.assertGreaterEqual(T.contrast(v["muted"], v["tint"]), 4.5, primary)
+
 
 class Files(unittest.TestCase):
     def setUp(self):
