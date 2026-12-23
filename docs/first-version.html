@@ -169,7 +169,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .evidence tr:target { background: var(--surface); }
 
 /* options: equal cards. The recommended one differs in four ways that do not need colour: a thick border, a fill, a solid label and a solid letter */
-.alts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-md); }
+.alts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-md); }
 .alts li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-sm); align-items: start; border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-md); scroll-margin-top: var(--space-lg); }
 .alts li.chosen { border: 2px solid var(--primary); padding: calc(var(--space-md) - 1px); background: var(--tint, color-mix(in srgb, var(--primary) 7%, var(--bg))); }
 .alts li:target { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
@@ -208,6 +208,7 @@ footer p { margin: 0; }
   .risks th, .risks td { border: 0; padding: 0; width: auto !important; }
   .risks .rsum, .risks .rev { grid-column: 1 / -1; }
   footer { flex-direction: column; }
+  footer p:not(.made) br { display: none; }
 }
 
 /* parts: named blocks of the page on their own band (today the evidence appendix). Tints never use the red,
@@ -247,6 +248,7 @@ footer p { margin: 0; }
 .rk-chev { width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); align-self: center; justify-self: center; margin-top: -4px; transition: transform .15s; }
 .rk[open] .rk-chev { transform: rotate(-135deg); margin-top: 4px; }
 .rk[open] { --rk-panel: color-mix(in srgb, var(--primary) 5%, var(--bg)); }
+.brand .rk[open] { --rk-panel: color-mix(in srgb, var(--tint) 45%, var(--bg)); }
 .rk[open] > .rk-row { background: var(--rk-panel); border-radius: var(--rk-r) var(--rk-r) 0 0; }
 .rk[open] > .rk-row:hover { background: var(--rk-panel); }
 .rk-panel { padding: var(--space-sm) var(--space-md) var(--space-md) calc(9.75rem + 5rem + 2 * var(--space-md) + var(--space-xs));
@@ -330,6 +332,23 @@ footer p { margin: 0; }
 details[open] .open-word::before { content: "Hide"; }
 .appendix details[open] > summary { margin-bottom: var(--space-xs); }
 
+/* labels in the brand's own colours: pale shade, middle shade and accent say how much attention something needs,
+   and darker evidence tags are stronger. The words always say it too. --verdict-colours semantic keeps green, amber and red. */
+.own-marks .r-low { color: var(--text); background: var(--tint); }
+.own-marks .r-medium, .own-marks .k-holds { color: var(--on-shade); background: var(--shade); }
+.own-marks .r-high, .own-marks .k-triggered { color: var(--on-accent); background: var(--accent); }
+.own-marks .k-open { color: var(--text); background: var(--bg); box-shadow: inset 0 0 0 1px var(--shade); }
+.own-marks .chip.s4 { color: var(--on-primary); background: var(--primary); }
+.own-marks .chip.s3 { color: var(--on-shade); background: var(--shade); }
+.own-marks .chip.s2 { color: var(--text); background: var(--tint); box-shadow: inset 0 0 0 1px var(--shade); }
+.own-marks .chip.s1 { color: var(--text); background: var(--bg); box-shadow: inset 0 0 0 1px var(--shade); }
+.own-marks .chip.s0 { color: var(--muted); background: var(--bg); box-shadow: none; outline: 1px dashed var(--muted); outline-offset: -1px; }
+.own-marks .meter i.on { background: var(--primary); }
+.own-marks .sc-gaps { color: var(--text); }
+.own-marks .sc-gaps::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--accent); }
+.own-marks .warn { color: var(--text); background: var(--bg); border: 2px solid var(--accent); }
+.own-marks .warn b, .own-marks .aibar .tag { color: var(--primary); }
+
 /* phones: tables become labelled cards */
 @media (max-width: 720px) {
   .scorecard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -384,6 +403,11 @@ details[open] .open-word::before { content: "Hide"; }
 .c-hold { color: var(--test); background: var(--test-bg); }
 .c-fix { color: var(--wait); background: var(--wait-bg); }
 .c-stop { color: var(--stop); background: var(--stop-bg); }
+/* on branded pages the calls use the brand's own shades: fund the middle one, hold the pale one, fix the accent, stop the darkest */
+.own-marks .c-fund { color: var(--on-shade); background: var(--shade); }
+.own-marks .c-hold { color: var(--text); background: var(--tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--shade) 35%, transparent); }
+.own-marks .c-fix { color: var(--on-accent); background: var(--accent); }
+.own-marks .c-stop { color: var(--on-primary); background: var(--primary); }
 .sc-list { font-size: var(--text-sm); line-height: 1.4; color: var(--text); }
 .sc-list.none { color: var(--muted); }
 
@@ -510,7 +534,7 @@ details[open] .open-word::before { content: "Hide"; }
   <span class="rk-take">Promised to one large shop, so it continues until June.</span><span class="rk-chev" aria-hidden="true"></span></summary>
   <div class="rk-panel"><dl class="facts"><div><dt>Is it growing, stable or shrinking?</dt><dd class=unknown>Not known yet</dd></div><div><dt>Do customers use it and stay?</dt><dd class=unknown>Not known yet</dd></div><div><dt>Does it fit where we are going?</dt><dd class=unknown>Not known yet</dd></div><div><dt>What else depends on it?</dt><dd class=unknown>Not known yet</dd></div><div><dt>If we didn&#x27;t have it, would we start it today?</dt><dd class=unknown>Not known yet</dd></div><div><dt>Decided beforehand by the Head of Sales</dt><dd>It is part of a signed contract</dd></div><div><dt>Biggest risk of this call</dt><dd class=unknown>Not known yet</dd></div></dl><div class="rk-foot"><span class="meter s1" role="img" aria-label="Evidence: Opinion"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><b>Opinion</b></span><span class="chips"><a class="chip s1" href="#ev-E5" title="Opinion: The Head of Sales expects more shops to ask for it">E5</a></span></div></div>
 </details><div class="pf-total"><span><b>100% assigned</b></span></div></section><section id="commit"><h2>What each product has to show</h2><p class="kicker">Agreed now, so the next review starts from facts.</p><div class="tablewrap"><table class="commit"><thead><tr><th scope="col">Product</th><th scope="col">What it has to show</th><th scope="col">By</th><th scope="col">If it does not</th></tr></thead><tbody><tr><th scope="row">Rerouting, next step</th><td data-label="What it has to show">Failed first tries under 15% in all valleys (today 23% outside the beta)</td><td data-label="By">30 Jun 2027</td><td data-label="If it does not">Go back to 25% and find out why the beta was better</td></tr><tr><th scope="row">Tracking page in shop colours</th><td data-label="What it has to show">5 more shops ask for it</td><td data-label="By">30 Jun 2027</td><td data-label="If it does not">Keep it for the one shop and stop adding to it</td></tr></tbody></table></div><p class="kicker">Tracking and alerts is reviewed at the next portfolio review.</p></section><section id="exit"><h2>What stopping Tip your courier takes</h2><div class="exit"><dl class="facts"><div><dt>Customers</dt><dd>140 people who tipped</dd></div><div><dt>People</dt><dd>The 20% moves to rerouting</dd></div><div><dt>First step</dt><dd>Pay out the last tips</dd></div></dl></div></section><section id="gaps"><h2>What we don&#x27;t know yet</h2><ul class='plain'><li>How rerouting works in valleys with only one road</li><li>Which facts would change the split</li><li>The exit plan for Tip your courier: contracts, revenue given up, closing date</li><li>Other ways to split, including keeping today&#x27;s</li><li>The biggest risk of the call on Rerouting, next step, Tip your courier, Tracking page in shop colours</li><li>Revenue for Tracking and alerts, Tracking page in shop colours</li><li>Whether Courier survey still holds: it is 9 months old</li></ul></section><div class="part part-appendix"><p class="part-h">Appendix</p><section id="evidence" class="appendix"><details><summary><h2>Evidence</h2><span class="sum-note">5 evidence items, 1 source. <span class="open-word"></span></span></summary><p class="kicker">Strength: assumption (no source), opinion, anecdote (a few cases), data (measured at scale), tested (prototype, beta or experiment).</p><div class="tablewrap"><table class="evidence"><thead><tr><th scope="col">#</th><th scope="col">What we know</th><th scope="col">Source</th><th scope="col">Strength</th></tr></thead><tbody><tr id="ev-E1"><td class="eid">E1</td><td>Failed first tries in the beta valleys were 14%, against 23% before</td><td class="src">Route analytics, beta valleys, 3 Mar 2027</td><td class="str"><span class="meter s4" role="img" aria-label="Evidence: Tested"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>Tested</b></span></td></tr><tr id="ev-E2"><td class="eid">E2</td><td>298 of 1,240 people (24%) changed their drop-off in the app</td><td class="src">Beta dashboard, 3 Mar 2027</td><td class="str"><span class="meter s4" role="img" aria-label="Evidence: Tested"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>Tested</b></span></td></tr><tr id="ev-E3"><td class="eid">E3</td><td>88% of recipients open Track at least once per parcel</td><td class="src">Track analytics, Feb 2027</td><td class="str"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span></td></tr><tr id="ev-E4"><td class="eid">E4</td><td>140 of 14,000 people offered it left a tip in two months</td><td class="src">Courier tips test, Jan-Feb 2027</td><td class="str"><span class="meter s4" role="img" aria-label="Evidence: Tested"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>Tested</b></span></td></tr><tr id="ev-E5"><td class="eid">E5</td><td>The Head of Sales expects more shops to ask for it</td><td class="src">Head of Sales</td><td class="str"><span class="meter s1" role="img" aria-label="Evidence: Opinion"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><b>Opinion</b></span></td></tr></tbody></table></div><h3>What this is based on</h3><ul class='plain'><li>Courier survey <span class=who>(what slows couriers down, as of 10 Jun 2026)</span></li></ul></details></section></div>
-<footer><p>Vertigoat is a made-up company.<br>Every name and number is invented.</p><p class="made">Made with fund-or-not<br>by Damjan Gataric</p></footer>
+<footer><p>Vertigoat is a made-up company. <br>Every name and number is invented.</p><p class="made">Made with fund-or-not<br>by Damjan Gataric</p></footer>
 </main>
 <script>
 // Links to an evidence item open the folded appendix first.
