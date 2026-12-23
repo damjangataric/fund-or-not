@@ -219,7 +219,9 @@ footer p { margin: 0; }
 @media (max-width: 720px) { .part { margin-left: calc(-1 * var(--space-md)); margin-right: calc(-1 * var(--space-md)); padding: var(--space-lg) var(--space-md); } }
 
 /* four risks: one compact row each (name, rating, takeaway, evidence); the row opens a contained detail panel */
-.rk { border-top: 1px solid var(--border); scroll-margin-top: var(--space-lg); }
+/* The row sits inside its lines with a gap, so an open (or hovered) block never touches them. Corners stay small whatever the brand radius. */
+.rk { --rk-r: min(var(--radius), 8px); padding-block: var(--space-2xs); border-top: 1px solid var(--border); scroll-margin-top: var(--space-lg); }
+.rk[open] { padding-block: var(--space-xs); }
 .rk:last-of-type { border-bottom: 1px solid var(--border); }
 .rk-row { display: grid; grid-template-columns: 9.75rem 5rem minmax(0, 1fr) 8.5rem 1rem; align-items: baseline; gap: var(--space-md);
   padding: var(--space-sm) var(--space-xs); cursor: pointer; list-style: none; border-radius: var(--radius); }
@@ -235,10 +237,10 @@ footer p { margin: 0; }
 .rk-chev { width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); align-self: center; justify-self: center; margin-top: -4px; transition: transform .15s; }
 .rk[open] .rk-chev { transform: rotate(-135deg); margin-top: 4px; }
 .rk[open] { --rk-panel: color-mix(in srgb, var(--primary) 5%, var(--bg)); }
-.rk[open] > .rk-row { background: var(--rk-panel); border-radius: var(--radius) var(--radius) 0 0; }
+.rk[open] > .rk-row { background: var(--rk-panel); border-radius: var(--rk-r) var(--rk-r) 0 0; }
 .rk[open] > .rk-row:hover { background: var(--rk-panel); }
-.rk-panel { margin: 0 0 var(--space-sm); padding: var(--space-sm) var(--space-md) var(--space-md) calc(9.75rem + 5rem + 2 * var(--space-md) + var(--space-xs));
-  background: var(--rk-panel); border-radius: 0 0 var(--radius) var(--radius); font-size: var(--text-sm); }
+.rk-panel { padding: var(--space-sm) var(--space-md) var(--space-md) calc(9.75rem + 5rem + 2 * var(--space-md) + var(--space-xs));
+  background: var(--rk-panel); border-radius: 0 0 var(--rk-r) var(--rk-r); font-size: var(--text-sm); }
 .rk-q { margin: 0 0 var(--space-sm); color: var(--muted); }
 .rk-auds { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-sm); margin: 0 0 var(--space-sm); }
 .rk-aud { padding: var(--space-xs) var(--space-sm); background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); }
@@ -256,7 +258,7 @@ footer p { margin: 0; }
   .rk-chev { grid-column: 3; grid-row: 1; }
   .rk-panel { padding-left: var(--space-sm); }
 }
-@media print { .rk-chev { display: none; } .rk-num { color: #EDEDED; } .rk-row, .rk[open] > .rk-row, .rk-panel { background: #FFFFFF; } .rk { break-inside: avoid; } }
+@media print { .rk-chev { display: none; } .rk-num { color: #EDEDED; } .rk-row, .rk[open] > .rk-row, .rk-panel { background: #FFFFFF; } .rk, .rk[open] { break-inside: avoid; padding-block: 0; } }
 
 /* summary strip: the four risks and the evidence at a glance, so the call reads without scrolling */
 .scorecard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); margin: 0 0 var(--space-md); }
