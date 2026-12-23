@@ -12,6 +12,7 @@ It refuses to render while portfolio.json has problems (see portfolio.py), inclu
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -251,6 +252,15 @@ def exit_section(d, idx, t_):
     return section(title, "".join(blocks), "exit")
 
 
+def two_rows(note):
+    """The footer note as HTML, split at the sentence end nearest the middle to balance the two-row credit."""
+    ends = [m.start() for m in re.finditer(r"(?<=[.!?])\s+", note)]
+    if not ends:
+        return e(note)
+    i = min(ends, key=lambda x: abs(x - len(note) / 2))
+    return f"{e(note[:i])}<br>{e(note[i:].strip())}"
+
+
 def options_section(d, t_):
     if not d.get("options"):
         return ""
@@ -359,7 +369,7 @@ def render(d, theme, for_print=False, version=None):
              section("What we don't know yet", "<ul class='plain'>" + "".join(f"<li>{e(g)}</li>" for g in gaps) + "</ul>", "gaps") if gaps else "",
              appendix(d, for_print)]
     note = d.get("footnote") or "Every product answers the same five questions. Evidence strength follows Itamar Gilad's confidence meter."
-    footer = f'<footer><p>{e(note)}</p><p class="made">Made with fund-or-not<br>by Damjan Gataric</p></footer>'
+    footer = f'<footer><p>{two_rows(note)}</p><p class="made">Made with fund-or-not<br>by Damjan Gataric</p></footer>'
 
     css = ""
     for name in ("page.css", "portfolio.css"):

@@ -88,6 +88,11 @@ class Page(unittest.TestCase):
         out = page(sample(), for_print=True)
         self.assertEqual(out.count("<details"), len(re.findall(r"<details[^>]* open>", out)))
 
+    def test_footer_note_takes_two_rows(self):
+        self.assertEqual(R.two_rows("One here. Two <b> here."), "One here.<br>Two &lt;b&gt; here.")
+        self.assertEqual(R.two_rows("Only one sentence"), "Only one sentence")
+        self.assertIn("five questions.<br>Evidence strength", page({**sample(), "footnote": ""}))
+
     def test_brand_style(self):
         out = R.render(sample(), T.resolve(style={"primary": "#5B2A86", "accent": "#FCAB01"}))
         self.assertIn("v-move in-brand", out)
