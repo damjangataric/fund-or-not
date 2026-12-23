@@ -215,7 +215,8 @@ class Files(unittest.TestCase):
         self.path = os.path.join(self.tmp, "portfolio.json")
         shutil.copyfile(SAMPLE, self.path)
 
-    def run_render(self, *args):
+    def run_render(self, *args, pdf=False):
+        args = args if pdf else (*args, "--no-pdf")
         out, err = StringIO(), StringIO()
         with redirect_stdout(out), redirect_stderr(err):
             code = R.main([self.path, *args])
@@ -236,6 +237,34 @@ class Files(unittest.TestCase):
         self.assertEqual(sorted(f for f in os.listdir(self.tmp) if f != "portfolio.json"),
                          ["vertigoat-next-year-sample-portfolio-v1.html", "vertigoat-next-year-sample-portfolio-v1.json",
                           "vertigoat-next-year-sample-portfolio-v2.html", "vertigoat-next-year-sample-portfolio-v2.json"])
+
+    def test_every_versioned_page_comes_with_a_pdf(self):
+        made = []
+        real, R.save_pdf = R.save_pdf, lambda page, pdf: made.append(os.path.basename(pdf))
+        self.addCleanup(setattr, R, "save_pdf", real)
+        self.run_render(pdf=True)
+        self.assertEqual(made, ["vertigoat-next-year-sample-portfolio-v1.pdf"])
+        self.run_render()
+        self.run_render("-o", os.path.join(self.tmp, "exact.html"), pdf=True)
+        self.assertEqual(len(made), 1)
+
+    def test_brand_question_until_a_style_is_chosen(self):
+        self.assertIn("brand question", self.run_render()[1])
+        self.assertNotIn("brand question", self.run_render("--default-look")[1])
+        style = os.path.join(self.tmp, "style.json")
+        with open(style, "w", encoding="utf-8") as fh:
+            json.dump({"primary": "#14213D"}, fh)
+        self.assertNotIn("brand question", self.run_render("--style", style)[1])
+
+    def test_brand_question_names_the_installed_packs(self):
+        self.assertIn("No brand pack found", R.brand_offer(self.tmp))
+        pack = os.path.join(self.tmp, "hive-brand")
+        os.makedirs(os.path.join(pack, "css"))
+        with open(os.path.join(pack, "brand.json"), "w", encoding="utf-8") as fh:
+            json.dump({"brand": {"name": "Hive"}}, fh)
+        with open(os.path.join(pack, "css", "brand.css"), "w", encoding="utf-8") as fh:
+            fh.write(":root{}")
+        self.assertIn(f"Installed brand packs: Hive ({pack})", R.brand_offer(self.tmp))
 
     def test_refuses_an_unbalanced_split(self):
         self.edit(total=50)

@@ -30,7 +30,8 @@ Check the tools available in this session. Don't name the tool to the user; just
 | Balance | Spare people or money | Hold back until a date · Give to <the strongest product> |
 | Balance | Too much handed out | Take it from <the two weakest cases> · Fund in steps |
 | Review | After each page | Accept · Challenge a call · Add context |
+| Review | Same card, after a first page in the default look: want this in your brand? | <Brand> · Keep the default look (`brands.md`) |
 | Finish | Who reads it | Leadership team (recommended) · Board · Whole company |
 | Finish | Sharing check, per item | Keep · Use the rewrite · Remove (several items on one card) |
-| Finish | Style | See `brands.md`. Only if it isn't settled yet: a rough page carries a one-line offer instead |
+| Finish | Style | See `brands.md`. Only if it isn't settled yet |
 | Finish | Next step | The one that fits best · Something else · Done |

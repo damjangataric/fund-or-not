@@ -18,5 +18,6 @@ First version.
 - A shareable page and PDF, versioned file names, brand packs, and a stricter sharing check for job and customer information.
 - Samples for Vertigoat, the made-up company the skills share: next year's split, which builds on its earlier build-or-not decisions, and a rough first version for one team's bets.
 - Page 1 puts the revenue the split gives up next to what it may bring in, and shows numbers on which two sources disagree.
-- The first quick page comes without a question about style, with a one-line offer to put it in your brand.
+- The first quick page comes without a question about style, and asks right after it whether you want it in your brand.
+- Every page comes with its PDF, the first one included. The Save as PDF button hides where printing is blocked, such as in an artifact.
 - Pages in a brand's colours keep a 60-30-10 balance: a light page, then the primary colour and a pale shade of it, then the accent. The PDF stays white. Fund, Hold, Fix, Stop and the evidence labels use the brand's own shades and accent; `--verdict-colours semantic` keeps green, blue, amber and red.
