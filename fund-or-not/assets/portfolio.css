@@ -95,8 +95,12 @@
   /* Sections may run over a page, so no page is left half empty; what stays whole is a row, a card, a cell or a chart. */
   #shares, #options, h2, h3, .pf-total, .kicker, .swap, .conflicts, .facts > div, .plain li, .ap-block, .goals { break-inside: avoid; }
   .kicker, .goals, .key, .pf-h, thead { break-after: avoid; }
-  /* the last row never sits alone on the next page */
-  .pf .rk:nth-last-child(2), .commit tbody tr:nth-last-child(2) { break-after: avoid; }
+  /* neither the first nor the last row of this table sits alone on a page. The rows of the split are too tall for that:
+     keeping two together can leave half a page empty, and its titles repeat anyway */
+  .commit tbody tr:first-child, .commit tbody tr:nth-last-child(2) { break-after: avoid; }
+  .commit th, .commit td { padding-block: 6px; font-size: 10pt; line-height: 1.4; }
+  .exit .facts { gap: var(--space-xs) var(--space-md); }
+  .exit .facts dd { font-size: 10pt; line-height: 1.4; }
   /* as a table, the split repeats its column titles on every page */
   .pf-table { display: table; width: 100%; table-layout: fixed; }
   .pf-h { display: table-header-group; break-inside: avoid; }

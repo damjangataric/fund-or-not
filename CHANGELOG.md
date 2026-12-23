@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/): patch releases are fixes only.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-23
 
 First version.
 
@@ -18,6 +18,9 @@ First version.
 - A shareable page and PDF, versioned file names, brand packs, and a stricter sharing check for job and customer information.
 - Samples for Vertigoat, the made-up company the skills share: next year's split, which builds on its earlier build-or-not decisions, and a rough first version for one team's bets.
 - Page 1 puts the revenue the split gives up next to what it may bring in, and shows numbers on which two sources disagree.
+- Only evidence on use, growth or tests supports a call. Solid data about something else, such as a contract's value, no longer hides the warning.
+- Targets that need more people than the page has are pointed out, and a target can say what it needs first.
+- A product that stops but keeps people for a while says until when.
 - What each team asked for shows next to what it gets, with the sum against the total. Reasons that rest on something unconfirmed say so, and a test with made-up numbers says it on page 1.
 - The first quick page comes without a question about style, and comes with the numbers that didn't add up, the next question, and whether you want it in your brand.
 - Every page comes with its PDF, the first one included. The Save as PDF button hides where printing is blocked, such as in an artifact.

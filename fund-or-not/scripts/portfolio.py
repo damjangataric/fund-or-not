@@ -31,6 +31,7 @@ STRENGTHS = {
 }
 OLD_DAYS = 183   # a source older than this is pointed out
 SOURCE_KINDS = ("table", "document", "email", "chat", "issue", "page", "research", "feedback", "analytics", "decision", "conversation", "other")
+ABOUT = ("use", "other")   # what an evidence item shows: that people use, keep, buy or leave it, or anything else
 CALL_BAR = 3   # evidence a Fund, Hold or Stop needs before it is well supported
 EXIT_PARTS = ("customers", "contracts", "revenue_lost", "people", "first_step")
 ROUGH_NOTE = "This page is still rough. Use it to find the gaps, not to decide."
@@ -130,6 +131,13 @@ def strongest(d, ids):
     idx = evidence_index(d)
     levels = [idx[i].get("strength", 0) for i in ids or [] if i in idx]
     return max(levels) if levels else 0
+
+
+def backing(d, ids):
+    """How well the cited evidence supports a call. Strong evidence about something else, such as the value of a contract,
+    doesn't count; an item that doesn't say what it is about does (check() asks for it where it matters)."""
+    idx = evidence_index(d)
+    return strongest(d, [i for i in ids or [] if i in idx and idx[i].get("about") != "other"])
 
 
 def unconfirmed(d, ids):
@@ -297,12 +305,18 @@ def _check_evidence(d, p):
             p.append(f"{where}.id {eid!r} is used twice")
         ids.add(eid)
         claim = _need(ev, "claim", where, p)
+        _enum(ev.get("about"), ABOUT, f"{where}.about", p)
         _need(ev, "source", where, p)
         s = ev.get("strength")
         if not is_num(s) or s not in STRENGTHS:
             p.append(f"{where}.strength should be 0-4 (0 assumption, 1 opinion, 2 anecdote, 3 data, 4 tested)")
         if str(claim or "").strip().lower().startswith(("no ", "none ", "there is no", "we have no", "nobody ")):
             p.append(f"{where} describes something missing ({claim!r}); put it in gaps, not evidence")
+    behind_calls = {ref for q in products(d) if isinstance(q.get("evidence"), list) for ref in q["evidence"] if isinstance(ref, str)}
+    for i, ev in enumerate(d.get("evidence") or []):
+        if ev.get("id") in behind_calls and is_num(ev.get("strength")) and ev["strength"] >= CALL_BAR and ev.get("about") is None:
+            p.append(f"evidence[{i}].about is missing ({ev.get('claim')!r}): use \"use\" when it shows that people use it, stay, buy more or leave, "
+                     "or how well it did in a test; use \"other\" for anything else, such as a contract's value, a cost or a date")
     return ids
 
 
@@ -485,23 +499,23 @@ def auto_warnings(d):
     by_id = {q.get("id"): q for q in products(d)}
     for q in products(d):
         call, name = q.get("call"), q.get("name")
-        s = strongest(d, q.get("evidence"))
-        level = STRENGTHS[s].lower()
+        s = backing(d, q.get("evidence"))
+        level = f"{STRENGTHS[s].lower()}-level evidence only" if s or not q.get("evidence") else "evidence that doesn't show use or growth"
         if call == "fund" and s < CALL_BAR:
-            out.append(f"{name} gets more on {level}-level evidence only. Funding usually needs data on growth or "
+            out.append(f"{name} gets more on {level}. Funding usually needs data on growth or "
                        f"retention, or a tested bet. Test it first, or fund it in steps.")
         elif call == "stop" and s < CALL_BAR:
-            out.append(f"Stopping {name} rests on {level}-level evidence only. Get usage or revenue data before anyone is told"
+            out.append(f"Stopping {name} rests on {level}. Get usage or revenue data before anyone is told"
                        + (", and judge a new bet on its tests, not on revenue it couldn't have yet." if q.get("kind") == "bet" else "."))
         elif call == "hold" and s < CALL_BAR and q.get("kind") != "bet":
-            out.append(f"{name} is held as stable on {level}-level evidence only. Check growth and cancellations before relying on it.")
+            out.append(f"{name} is held as stable on {level}. Check growth and cancellations before relying on it.")
         cut = is_num(q.get("now")) and is_num(q.get("next")) and q["now"] > 0 and q["next"] <= q["now"] / 2
         users = [by_id[n]["name"] for n in q.get("needed_by") or [] if n in by_id and by_id[n].get("call") != "stop"] \
             if isinstance(q.get("needed_by"), list) else []
         if cut and users and call in ("hold", "fix"):
             out.append(f"{name} loses half or more of what it has today, and {' and '.join(users)} depends on it. Check what breaks.")
         if isinstance(q.get("fixed"), dict) and s < CALL_BAR and q["fixed"].get("by"):
-            out.append(f"{name} was decided beforehand by {q['fixed']['by']}, not by this comparison. The evidence behind it is {level} level.")
+            out.append(f"{name} was decided beforehand by {q['fixed']['by']}, not by this comparison. It rests on {level}.")
     s = swap(d)
     if s and s["adds"] is not None and len(s["known"]) == len(s["funds"]) and s["adds"] < s["gives_up"]:
         out.append("This split gives up more revenue than it is expected to bring in. Decide whether the other reasons are worth the difference.")
@@ -534,6 +548,40 @@ def auto_gaps(d):
             age = (today - dt.date.fromisoformat(str(src["as_of"]))).days
             if age > OLD_DAYS:
                 out.append(f"Whether {src['name']} still holds: it is {round(age / 30.4)} months old")
+    return out
+
+
+_COUNTED = re.compile(r"(\d[\d,. ]*)\s+(?:[^\W\d][\w-]*\s+){0,2}?(people|persons|employees|users|learners|testers|participants|customers|clients|"
+                      r"companies|shops|teams|answers|interviews)\b", re.I)
+
+
+def _counts(text):
+    """{what is counted: the largest number of them} in a text: "210 employees" is 210 people."""
+    out = {}
+    for num, noun in _COUNTED.findall(str(text or "")):
+        digits = re.sub(r"[,. ]", "", num)
+        noun = noun.lower()
+        kind = noun if noun in ("customers", "clients", "companies", "shops", "teams", "answers", "interviews") else "people"
+        out[kind] = max(out.get(kind, 0), int(digits))
+    return out
+
+
+def target_notes(d):
+    """Targets that count more people, customers or answers than any fact here has. Only a prompt: must_show.needs answers it."""
+    known = {}
+    texts = [ev.get("claim") for ev in dicts(d.get("evidence"))] + [q.get("customers") for q in products(d)]
+    for text in texts:
+        for kind, n in _counts(text).items():
+            known[kind] = max(known.get(kind, 0), n)
+    out = []
+    for q in products(d):
+        m = q.get("must_show")
+        if not isinstance(m, dict) or m.get("needs"):
+            continue
+        for kind, n in _counts(m.get("measure")).items():
+            if 0 < known.get(kind, 0) < n:
+                out.append(f"{q.get('name')} has to show something with {n:,} {kind}, but the most in the evidence is {known[kind]:,}. "
+                           "Set a target it can reach by then, or say in must_show.needs what is missing for it")
     return out
 
 

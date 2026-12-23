@@ -124,31 +124,36 @@
       "id": "E1",
       "claim": "Failed first tries in the beta valleys were 14%, against 23% before",
       "source": "Route analytics, beta valleys, 3 Mar 2027",
-      "strength": 4
+      "strength": 4,
+      "about": "use"
     },
     {
       "id": "E2",
       "claim": "298 of 1,240 people (24%) changed their drop-off in the app",
       "source": "Beta dashboard, 3 Mar 2027",
-      "strength": 4
+      "strength": 4,
+      "about": "use"
     },
     {
       "id": "E3",
       "claim": "88% of recipients open Track at least once per parcel",
       "source": "Track analytics, Feb 2027",
-      "strength": 3
+      "strength": 3,
+      "about": "use"
     },
     {
       "id": "E4",
       "claim": "140 of 14,000 people offered it left a tip in two months",
       "source": "Courier tips test, Jan-Feb 2027",
-      "strength": 4
+      "strength": 4,
+      "about": "use"
     },
     {
       "id": "E5",
       "claim": "The Head of Sales expects more shops to ask for it",
       "source": "Head of Sales",
-      "strength": 1
+      "strength": 1,
+      "about": "other"
     }
   ],
   "sources": [

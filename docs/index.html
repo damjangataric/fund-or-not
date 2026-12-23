@@ -502,8 +502,12 @@ details[open] .open-word::before { content: "Hide"; }
   /* Sections may run over a page, so no page is left half empty; what stays whole is a row, a card, a cell or a chart. */
   #shares, #options, h2, h3, .pf-total, .kicker, .swap, .conflicts, .facts > div, .plain li, .ap-block, .goals { break-inside: avoid; }
   .kicker, .goals, .key, .pf-h, thead { break-after: avoid; }
-  /* the last row never sits alone on the next page */
-  .pf .rk:nth-last-child(2), .commit tbody tr:nth-last-child(2) { break-after: avoid; }
+  /* neither the first nor the last row of this table sits alone on a page. The rows of the split are too tall for that:
+     keeping two together can leave half a page empty, and its titles repeat anyway */
+  .commit tbody tr:first-child, .commit tbody tr:nth-last-child(2) { break-after: avoid; }
+  .commit th, .commit td { padding-block: 6px; font-size: 10pt; line-height: 1.4; }
+  .exit .facts { gap: var(--space-xs) var(--space-md); }
+  .exit .facts dd { font-size: 10pt; line-height: 1.4; }
   /* as a table, the split repeats its column titles on every page */
   .pf-table { display: table; width: 100%; table-layout: fixed; }
   .pf-h { display: table-header-group; break-inside: avoid; }
@@ -587,7 +591,7 @@ details[open] .open-word::before { content: "Hide"; }
 </details><details class="rk" id="p-summit-live">
   <summary class="rk-row"><span class="rk-name"><span>Summit Live</span></span>
   <span class="rk-rating"><span class="pill c-stop">Stop</span></span>
-  <span class="ppl">11 → <b>2</b> people<span class="bar now" style="width:50.0%"></span><span class="bar next" style="width:9.1%"></span></span>
+  <span class="ppl">11 → <b>2</b> people<span class="bar now" style="width:50.0%"></span><span class="bar next" style="width:9.1%"></span><small class="asked">2 stay until 31 Dec 2027</small></span>
   <span class="rev2">€1M<small>−6% in a year</small></span>
   <span class="rk-take">A beautiful map that few people open twice, and it costs more than it earns.</span><span class="rk-chev" aria-hidden="true"></span></summary>
   <div class="rk-panel"><dl class="facts"><div><dt>Is it growing, stable or shrinking?</dt><dd>Shrinking: −6% in a year</dd></div><div><dt>Do customers use it and stay?</dt><dd>They look once. 3% opened the 3D map more than once last month.</dd></div><div><dt>Does it fit where we are going?</dt><dd>Weak. A nicer map does not deliver a parcel.</dd></div><div><dt>What else depends on it?</dt><dd>Track</dd></div><div><dt>If we didn&#x27;t have it, would we start it today?</dt><dd>No.</dd></div><div><dt>What is left after costs</dt><dd>Loses about €0.6M a year</dd></div><div><dt>Biggest risk of this call</dt><dd>It opens many sales demos, so sales needs a new first five minutes.</dd></div></dl><div class="rk-foot"><span class="meter s3" role="img" aria-label="Evidence: Data"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><b>Data</b></span><span class="chips"><a class="chip s3" href="#ev-E4" title="Data: Summit Live brings in €1M, 6% less than a year ago, and loses about €0.6M a year after team and map costs">E4</a><a class="chip s3" href="#ev-E5" title="Data: 3% of people who track a parcel opened the 3D map more than once last month">E5</a><a class="chip s1" href="#ev-E6" title="Opinion: The CEO believes Summit Live wins deals for the rest of the company">E6</a><a class="chip s3" href="#ev-E7" title="Data: Summit Live was named as a reason to buy in 2 of 41 deals won last year">E7</a><a class="chip s3" href="#ev-E8" title="Data: 14 of 63 resorts that pay for Summit Live have contracts past December 2027">E8</a></span><span class="unsure">Not confirmed: E6</span></div></div>

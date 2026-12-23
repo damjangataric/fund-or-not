@@ -14,7 +14,7 @@ The reader wasn't in the conversation. They should get the split in 30 seconds a
 - `products[].may_add` (Fund only): the revenue the extra people may bring in, as `value` in the revenue unit and `basis` in a few words ("85 waiting companies at today's €4,800 each"). When something with revenue is closed, page 1 shows both sums side by side, and warns when the split gives up more than it may bring. Nobody has an estimate: leave it out, and the page says so.
 - `conflicts`: numbers on which two sources disagree and nobody could settle it: `what`, `used` (this page's number and its source), `other` (the same for the other), `effect` (what changes if the other is right). They show on page 1 and count as open questions, so don't repeat them in `gaps`.
 - `must_show` on a Stop is optional: without it the page asks for a finished exit. Give one when something else has to be proven first, such as a client confirming in writing that it can wait.
-- `must_show.measure`: today's value and the target ("Shops leaving in a year fall from 17% to 10%").
+- `must_show.measure`: today's value and the target ("Shops leaving in a year fall from 17% to 10%"). It has to be **reachable by that date** with the people, customers and answers the page already counts: with 150 users, a test with 500 people isn't. Choose a smaller target, or say in `must_show.needs` what is missing ("350 testers from outside, whom we don't have yet"). A test too small to show a difference proves nothing either: then measure something else, such as whether people come back.
 - `held_back`: `amount`, `until`, `why` as a full sentence.
 - `decider`, `prepared_by`, `checked_by`: roles, not names, unless the user wants names. Skipped: leave out and add to `skipped`.
 - `sources`: `name`, `kind`, `as_of`, `used_for`. Describe the file ("Finance: revenue by product"), don't paste a path.
@@ -27,7 +27,7 @@ The reader wasn't in the conversation. They should get the split in 30 seconds a
 ## Writing
 - Plain words and full sentences. "Close it" beats "sunset"; "fewer people" beats "optimise capacity".
 - Numbers as digits with unit and date. Check every ratio you write against the numbers in the split.
-- Something nobody has confirmed reads as unconfirmed everywhere, also in `summary`, `reasons` and `why`: "Sales expects Client A can wait", not "Client A can wait". The user's own answer about someone else is an opinion (1) until that person confirms it. The page marks reasons that cite such evidence.
+- Something nobody has confirmed reads as unconfirmed everywhere, also in `summary`, `reasons` and `why`: "Sales expects the customer can wait", not "the customer can wait". The user's own answer about someone else is an opinion (1) until that person confirms it. The page marks reasons that cite such evidence.
 - Facts, not praise: "8% cancel a year, the lowest we have", not "a robust core product".
 - No em dashes, no "not X but Y", no groups of three adjectives, one hedge per claim at most.
 - Write about products, never about the people in them. "Connect loses shops", not "the Connect team underperforms".

@@ -268,7 +268,7 @@ def from_decision(d, kind, path, notes):
     rel = {"skill": kind, "title": str(d.get("title") or os.path.basename(path)), "call": f"{call}{conf}", "file": os.path.basename(path)}
     if d.get("date"):
         rel["date"] = d["date"]
-    ev = [{k: x[k] for k in ("claim", "source", "strength", "url") if k in x} for x in P.dicts(d.get("evidence"))
+    ev = [{k: x[k] for k in ("claim", "source", "strength", "about", "url") if k in x} for x in P.dicts(d.get("evidence"))
           if x.get("claim") and x.get("source") and x.get("strength") in P.STRENGTHS]
     notes.append(f"{os.path.basename(path)}: a {kind} decision ({rel['call']}) with {len(ev)} evidence items. Say which product it belongs to")
     return rel, ev, [str(g) for g in d.get("gaps") or []]

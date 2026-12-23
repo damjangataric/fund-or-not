@@ -43,7 +43,11 @@ Every fact goes in `evidence[]` with `id`, `claim`, `source`, optional `url`, an
 | Fix | One cause, ideally from customers who left | Fields are required |
 | Stop | 3 on use or revenue, plus the exit | The page warns, fields are required |
 
-- Cite what the call really rests on. The page shows the strongest item, so check that it is **about the call**: solid revenue data doesn't prove customers will stay.
+- Cite what the call really rests on, and say what each item shows in `about`:
+  - `use`: people use it, stay, buy more or leave, or how well it did in a test.
+  - `other`: anything else, such as the value of one contract, a cost, a date, or how many people ask for something.
+
+  Only `use` counts as support for a call. "The contract is worth €20,000" is solid data, but it says nothing about use, so a Fund resting on it still gets the warning.
 - A number that a document states has a source, so it is never an Assumption. Rate it by where it comes from: Data when it is measured, Anecdote when a deck or email doesn't say. Another source disagreeing doesn't lower it; that goes in `conflicts`.
 - Missing information isn't evidence. Put it in `gaps`.
 - A big pile of feedback counts once per customer, not once per message.
