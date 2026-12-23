@@ -64,8 +64,9 @@ Propose a call for each, all in one short table in chat, and let the user correc
 
 ### 4. Balance and challenge
 1. Fit the numbers to the total. Compare **at least three options**, always including today's split.
-2. Argue against your own draft (`references/challenge.md`): what is kept only because it was there last year, what is funded on opinion, what breaks when something stops.
-3. Render the page. Show in chat: how much moves, the calls, the weakest call, and the facts that would change the split. Ask: accept, challenge something, or add context? Loop on those points only.
+2. If something with revenue closes, ask what the funded products may bring in (`may_add`). Page 1 puts it next to the revenue given up.
+3. Argue against your own draft (`references/challenge.md`): what is kept only because it was there last year, what is funded on opinion, what breaks when something stops.
+4. Render the page. Show in chat: how much moves, the calls, the weakest call, and the facts that would change the split. Ask: accept, challenge something, or add context? Loop on those points only.
 
 ### 5. Finish
 1. Set `status` to `draft`: the script then lists what a real decision still lacks. Fill it with the user, or leave it `rough` and say so.
@@ -84,7 +85,7 @@ python scripts/intake.py headcount.xlsx revenue.csv earlier-decision.json -o por
 - `read this one yourself:` means a document, deck, PDF or email. Read it and add what matters as evidence.
 - **Something they started on their own** (a draft split, a scoring sheet, a strategy page): keep their structure, names and order. Say what is already good, then fill the gaps. If they already gave verdicts, start from those and test them.
 - **Connected tools** (Jira, Confluence, email, chat, drives, analytics, feedback and research tools): read only, and only what this decision needs. How to search each one: `references/context-sources.md`. Ask before you search email or chat.
-- Two sources disagree: show both numbers and ask. A source older than about six months: put its date in `sources`, and the page points it out.
+- Two sources disagree: show both numbers and ask. If nobody can settle it, save it in `conflicts`, so page 1 shows it. A source older than about six months: put its date in `sources`, and the page points it out.
 - No files and no tools: ask for the three things in chat. That is enough.
 
 ## Rendering
