@@ -59,11 +59,11 @@ You get `<title>-portfolio-v1.html`, a PDF, and a `.json` with the saved state. 
 | Skill | Together |
 |---|---|
 | [build-or-not](https://github.com/damjangataric/build-or-not) | Its decisions come in as evidence. A big bet can go out for its own decision |
-| [ship-ai-or-not](https://github.com/damjangataric/ship-ai-or-not) | Whether an AI bet is good enough to launch |
+| ship-ai-or-not (not released yet) | Whether an AI bet is good enough to launch |
 | [brand-system](https://github.com/damjangataric/brand-system) | Your colours, fonts and logo on the page |
 
 ## Honest limits
-- **Not compared yet.** The [test cases](fund-or-not/evals) are written but haven't been run with and without the skill. See [RESULTS.md](fund-or-not/evals/RESULTS.md).
+- **Not compared yet.** So far it was tried by hand in real chats with made-up data. The [test cases](fund-or-not/evals) are written but haven't been run with and without the skill. See [RESULTS.md](fund-or-not/evals/RESULTS.md).
 - **People aren't interchangeable.** The page can move eight people on paper. Whether their skills fit is your call.
 - **It reads, it doesn't write.** Nothing is changed in Jira, Confluence, email or anywhere else.
 - **It isn't a finance model** and doesn't plan layoffs.

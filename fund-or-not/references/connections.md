@@ -22,7 +22,7 @@ Offer one, the most useful, after the page is done:
 | A board or all-hands meeting | Slides from the page, with whichever slide skill is there. Run the sharing check again: the readers changed |
 | Dates to follow up | The list from "What each product has to show", ready to paste into a calendar or Jira. Don't create anything there yourself |
 
-If the skill isn't installed, offer to do a short version here, or name it with its link once: https://github.com/damjangataric/build-or-not and https://github.com/damjangataric/ship-ai-or-not.
+If the skill isn't installed, offer to do a short version here, or name it once. build-or-not is at https://github.com/damjangataric/build-or-not; ship-ai-or-not isn't released yet, so don't link to it.
 
 ## Which skill is it?
 - One feature or product, build it or not: build-or-not.
