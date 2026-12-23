@@ -16,9 +16,9 @@ cd tests && python -m unittest
 ```
 If you change the Vertigoat example, copy it to `fund-or-not/assets/example-portfolio.json` too (a test checks they match). If you change the page, render the samples again:
 ```bash
-python fund-or-not/scripts/render.py examples/vertigoat-next-year/portfolio.json -o docs/index.html
-python fund-or-not/scripts/render.py examples/vertigoat-next-year/portfolio.json --brand path/to/vertigoat-brand -o docs/brand-pack.html
-python fund-or-not/scripts/render.py examples/track-team-bets/portfolio.json -o docs/first-version.html
+python fund-or-not/scripts/render.py examples/vertigoat-next-year/portfolio.json -o docs/default-look.html
+python fund-or-not/scripts/render.py examples/vertigoat-next-year/portfolio.json --brand path/to/vertigoat-brand -o docs/index.html
+python fund-or-not/scripts/render.py examples/track-team-bets/portfolio.json --brand path/to/vertigoat-brand -o docs/first-version.html
 ```
 
 ## Test cases

@@ -4,9 +4,9 @@
 
 **A Claude skill that helps product leaders decide where people or money should go across their products, and what to stop.**
 
-[![The top of a sample page: "Move 11 people", four calls, the reasons and what would change our mind](docs/images/portfolio-sample.png)](https://damjangataric.github.io/fund-or-not/)
+[![The top of a sample page in Vertigoat's night blue and orange: "Move 11 people", four calls, the reasons and what would change our mind](docs/images/portfolio-sample.png)](https://damjangataric.github.io/fund-or-not/)
 
-*A sample for Vertigoat, a made-up company that gets parcels to places vans give up on. [Open the full sample page](https://damjangataric.github.io/fund-or-not/), [the same page in Vertigoat's own brand](https://damjangataric.github.io/fund-or-not/brand-pack.html), or [a rough first version](https://damjangataric.github.io/fund-or-not/first-version.html).*
+*A sample for Vertigoat, a made-up company that gets parcels to places vans give up on, in Vertigoat's own brand. [Open the full sample page](https://damjangataric.github.io/fund-or-not/), [a rough first version](https://damjangataric.github.io/fund-or-not/first-version.html), or [the same page in the default look](https://damjangataric.github.io/fund-or-not/default-look.html), which is what you get without a brand pack.*
 
 Created by [Damjan Gataric](https://github.com/damjangataric). For CPOs, heads of product, and CEOs who do that job.
 
