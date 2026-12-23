@@ -56,6 +56,7 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-r
 .top { margin-bottom: var(--space-lg); }
 .brandline { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-lg); }
 .pdf-btn { margin-left: auto; font: 600 var(--text-sm)/1 var(--font-body); color: var(--primary); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: var(--space-xs) var(--space-md); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.framed .pdf-btn, .framed .brandline:not(:has(.logo)) { display: none; }
 .pdf-btn:hover { background: var(--surface); border-color: var(--primary); }
 .pdf-btn:active { opacity: .8; }
 .pdf-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
@@ -573,6 +574,8 @@ details[open] .open-word::before { content: "Hide"; }
 <footer><p>Vertigoat is a made-up company. <br>Every name and number is invented.</p><p class="made">Made with fund-or-not<br>by Damjan Gataric</p></footer>
 </main>
 <script>
+// Inside another page, such as an artifact in the Claude app, the print dialog is blocked: don't show a button that does nothing.
+if (window.self !== window.top) document.documentElement.classList.add("framed");
 // Links to an evidence item open the folded appendix first.
 document.addEventListener("click", function (ev) {
   var a = ev.target.closest && ev.target.closest('a[href^="#ev-"], a[href="#evidence"]');
