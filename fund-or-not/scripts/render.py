@@ -115,6 +115,37 @@ def summary_strip(d):
     return f'<nav class="scorecard" aria-label="The four calls">{"".join(tiles)}{row}</nav>'
 
 
+def swap_strip(d):
+    """Page 1: the revenue the split gives up next to the revenue it may bring in. The sums come from the products."""
+    s = P.swap(d)
+    if not s:
+        return ""
+    ru = d.get("revenue_unit") or {}
+    period = ru.get("period") or "a year"
+    per = "a year" if re.match(r"in \d{4}$", period) else period
+    names = lambda qs: " and ".join([", ".join(q["name"] for q in qs[:-1])] * (len(qs) > 1) + [qs[-1]["name"]])   # noqa: E731
+    lost = f"All of today's revenue from {names(s['stops'])}"
+    if s["adds"] is None:
+        big, basis = UNKNOWN, f"Nobody has estimated it for {names(s['funds'])}" if s["funds"] else "Nothing gets more in this split"
+    else:
+        big = f"About {fmt_num(s['adds'], ru)} {per}"
+        basis = "; ".join(f"{q['name']}: {q['may_add']['basis']}" for q in s["known"])
+        left = [q for q in s["funds"] if q not in s["known"]]
+        if left:
+            basis += f". Not known yet for {names(left)}"
+    return (f'<dl class="swap"><div><dt>Revenue we give up</dt><dd>Up to {e(fmt_num(s["gives_up"], ru))} {e(per)}<small>{e(lost)}</small></dd></div>'
+            f'<div><dt>Revenue it may bring in</dt><dd{"" if s["adds"] is not None else " class=unknown"}>{e(big)}<small>{e(basis)}</small></dd></div></dl>')
+
+
+def conflicts_box(d):
+    """Page 1: numbers on which two sources disagree, and which one this page uses."""
+    items = ""
+    for c in P.dicts(d.get("conflicts")):
+        items += (f'<li><strong>{e(c["what"])}</strong> This page uses {e(c["used"])}. Another source says {e(c["other"])}.'
+                  f'{" " + e(c["effect"]) if c.get("effect") else ""}</li>')
+    return f'<div class="conflicts" role="note"><b>Numbers that disagree</b><ul>{items}</ul></div>' if items else ""
+
+
 def all_gaps(d):
     return [str(g) for g in d.get("gaps") or []] + P.auto_gaps(d)
 
@@ -181,7 +212,10 @@ def split_section(d, u, idx, t_, for_print):
     body = f'{key}{cols}{"".join(rows)}<div class="pf-total"><span>{line}</span>{rev_line}</div>'
     if d.get("goals"):
         body = '<div class="goals"><span>What this split is for</span><ol>' + "".join(f"<li>{t_(g)}</li>" for g in d["goals"]) + "</ol></div>" + body
-    return section("The proposed split", body, "split", kicker + " Open a row for the reasoning and sources.").replace(
+    # on paper every row is already open
+    hint = ('<span class="on-screen">Open a row for the reasoning and sources.</span>'
+            '<span class="on-paper">The reasoning and sources are under each row.</span>')
+    return section("The proposed split", f'<p class="kicker">{e(kicker)} {hint}</p>{body}', "split").replace(
         "<section ", '<section class="pf" ', 1)
 
 
@@ -268,6 +302,11 @@ def short(key):
     return ' class="short"' if key in ("Status", "Date", "Version") else ""
 
 
+def says_today(title):
+    """The option's own title already says it is today's split, so the label would repeat it."""
+    return bool(re.search(r"\b(today|this year|current)('s)? (split|plan)\b", title.lower().replace("’", "'")))
+
+
 def options_section(d, t_):
     if not d.get("options"):
         return ""
@@ -275,7 +314,7 @@ def options_section(d, t_):
     for i, o in enumerate(d["options"]):
         k = opt_key(i)
         tags = ('<span class="tag">Recommended</span>' if o.get("chosen") else "") + \
-               ('<span class="tag">Today\'s split</span>' if o.get("last_year") else "")
+               ('<span class="tag">Today\'s split</span>' if o.get("last_year") and not says_today(o["option"]) else "")
         items.append(f'<li id="opt-{k.lower()}" class="{"chosen" if o.get("chosen") else ""}"><span class="opt-key" aria-label="Option {k}">{k}</span>'
                      f'<div class="opt-body"><div class="alt-h"><strong>{e(o["option"])}</strong>{tags}</div><p>{t_(o["why"])}</p></div></li>')
     return section("Options considered", f'<ol class="alts">{"".join(items)}</ol>', "options")
@@ -298,15 +337,15 @@ def appendix(d, for_print):
         body += ('<div class="tablewrap"><table class="evidence"><thead><tr><th scope="col">#</th><th scope="col">What we know</th>'
                  f'<th scope="col">Source</th><th scope="col">Strength</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
     if asm:
-        body += "<h3>Assumptions</h3><ul class='plain'>" + "".join(
+        body += "<div class='ap-block'><h3>Assumptions</h3><ul class='plain'>" + "".join(
             f"<li>{e(text_or_item(a)[0])}{' <span class=who>(' + e(a['by']) + ')</span>' if isinstance(a, dict) and a.get('by') else ''}</li>"
-            for a in asm) + "</ul>"
+            for a in asm) + "</ul></div>"
     if srcs:
         items = []
         for x in srcs:
             bits = [str(b) for b in (x.get("used_for"), f"as of {fmt_date(x['as_of'])}" if x.get("as_of") else "") if b]
             items.append(f"<li>{e(x['name'])}{' <span class=who>(' + e(', '.join(bits)) + ')</span>' if bits else ''}</li>")
-        body += "<h3>What this is based on</h3><ul class='plain'>" + "".join(items) + "</ul>"
+        body += "<div class='ap-block'><h3>What this is based on</h3><ul class='plain'>" + "".join(items) + "</ul></div>"
     what = f"{len(rows)} evidence item{'s' if len(rows) != 1 else ''}" + (f", {len(asm)} assumption{'s' if len(asm) != 1 else ''}" if asm else "") + (
         f", {len(srcs)} source{'s' if len(srcs) != 1 else ''}" if srcs else "")
     return (f'<div class="part part-appendix"><p class="part-h">Appendix</p><section id="evidence" class="appendix"><details{" open" if for_print else ""}>'
@@ -370,6 +409,8 @@ def render(d, theme, for_print=False, version=None, verdict_colours=None):
     <div class="v-foot">{confidence(d["confidence"])}<dl class="people">{people}</dl></div></div>
 </div>
 {summary_strip(d)}
+{swap_strip(d)}
+{conflicts_box(d)}
 {warns}
 {'<div class="grid2">' + "".join(cards) + "</div>" if cards else ""}"""
     gaps = all_gaps(d)
@@ -473,6 +514,8 @@ def main(argv=None):
         missing = P.unanswered(q)
         if missing:
             print(f"  open question note: {q['name']} has no answer yet for: {', '.join(QUESTION[m] for m in missing)}")
+    for n in P.evidence_notes(d):
+        print("  evidence note:", n)
     for n in P.sharing_flags(d):
         print("  sharing note:", n)
     if a.pdf is not None:

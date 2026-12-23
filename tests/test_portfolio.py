@@ -23,6 +23,22 @@ class Base(unittest.TestCase):
 
 
 class Balance(Base):
+    def test_may_add_and_conflicts_are_checked(self):
+        d = sample()
+        get(d, "track")["may_add"] = {"value": "2M"}
+        get(d, "route")["may_add"] = {"value": 1, "basis": "guess"}
+        d["conflicts"] = [{"what": "Track revenue", "used": "€5M"}]
+        text = "\n".join(P.check(d))
+        self.assertIn("may_add needs a number", text)
+        self.assertIn("only Fund has it", text)
+        self.assertIn("conflicts[0].other is missing", text)
+
+    def test_evidence_without_a_source_rating_is_pointed_out(self):
+        d = sample()
+        self.assertEqual(P.evidence_notes(d), [])
+        d["evidence"][0]["strength"] = 0
+        self.assertIn(d["evidence"][0]["source"], P.evidence_notes(d)[0])
+
     def test_samples_are_valid(self):
         self.assertEqual(P.check(sample()), [])
         self.assertEqual(P.check(sample("track-team-bets")), [])

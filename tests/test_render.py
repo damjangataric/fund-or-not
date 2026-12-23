@@ -22,6 +22,43 @@ def page(d, **kw):
 
 
 class Page(unittest.TestCase):
+    def test_page_one_weighs_revenue_given_up_against_revenue_added(self):
+        d = sample()
+        html = page(d)
+        self.assertIn("Up to €1M a year", html)
+        self.assertIn("About €2M a year", html)
+        self.assertNotIn("gives up more revenue", html)
+        track = next(q for q in d["products"] if q["id"] == "track")
+        track["may_add"]["value"] = 0.4
+        self.assertIn("gives up more revenue", page(d))
+        del track["may_add"]
+        html = page(d)
+        self.assertIn("Nobody has estimated it for Track", html)
+        self.assertIn("How much revenue the extra people on Track would bring in", html)
+        self.assertNotIn("gives up more revenue", html)
+
+    def test_numbers_that_disagree_show_on_page_one(self):
+        d = sample()
+        self.assertNotIn("Numbers that disagree", page(d))
+        before = len(R.all_gaps(d))
+        d["conflicts"] = [{"what": "Track revenue", "used": "€5M (finance)", "other": "€5.6M (board deck)", "effect": "Track is Fund with either."}]
+        html = page(d)
+        self.assertLess(html.index("Numbers that disagree"), html.index('id="split"'))
+        self.assertIn("This page uses €5M (finance). Another source says €5.6M (board deck). Track is Fund with either.", html)
+        self.assertEqual(len(R.all_gaps(d)), before + 1)
+
+    def test_paper_does_not_ask_to_open_a_row(self):
+        html = page(sample())
+        self.assertIn('<span class="on-screen">Open a row', html)
+        self.assertIn('<span class="on-paper">The reasoning and sources are under each row.', html)
+
+    def test_todays_split_is_not_said_twice(self):
+        d = sample()
+        last = next(o for o in d["options"] if o.get("last_year"))
+        for title, tags in (("Keep today’s split", 0), ("Keep this year's split", 0), ("Change nothing", 1)):
+            last["option"] = title
+            self.assertEqual(page(d).count('<span class="tag">Today\'s split</span>'), tags, title)
+
     def test_headline_comes_from_the_numbers(self):
         u = R.unit_of(sample())
         self.assertEqual(R.headline(sample(), u), ("Move 11 people", "out of 60, by 1 May 2027"))
