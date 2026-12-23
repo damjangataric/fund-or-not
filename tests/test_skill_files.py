@@ -31,7 +31,7 @@ class SkillFileTests(unittest.TestCase):
 
     def test_bundled_example_matches_repo_example(self):
         a = load(os.path.join(SKILL, "assets", "example-portfolio.json"))
-        b = load(os.path.join(REPO, "examples", "larkfield-2027", "portfolio.json"))
+        b = load(os.path.join(REPO, "examples", "vertigoat-next-year", "portfolio.json"))
         self.assertEqual(a, b)
 
     def test_example_matches_schema(self):
@@ -40,7 +40,7 @@ class SkillFileTests(unittest.TestCase):
         except ImportError:
             self.skipTest("jsonschema not installed")
         schema = load(os.path.join(SKILL, "schemas", "portfolio.schema.json"))
-        for name in ("larkfield-2027", "tideway-bets"):
+        for name in ("vertigoat-next-year", "track-team-bets"):
             jsonschema.validate(load(os.path.join(REPO, "examples", name, "portfolio.json")), schema)
 
 

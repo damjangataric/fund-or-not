@@ -2,11 +2,15 @@
    The four calls reuse the fixed meanings: fund = go, hold = test (steady), fix = wait, stop = stop. */
 .v-move { --vc: var(--primary); --vbg: color-mix(in srgb, var(--primary) 6%, var(--bg)); }
 .v-move .v-badge { color: var(--bg); }
-.verdict.v-move.in-brand .v-badge { color: var(--on-accent); }
 .c-fund { color: var(--go); background: var(--go-bg); }
 .c-hold { color: var(--test); background: var(--test-bg); }
 .c-fix { color: var(--wait); background: var(--wait-bg); }
 .c-stop { color: var(--stop); background: var(--stop-bg); }
+/* on branded pages the calls use the brand's own shades: fund the middle one, hold the pale one, fix the accent, stop the darkest */
+.own-marks .c-fund { color: var(--on-shade); background: var(--shade); }
+.own-marks .c-hold { color: var(--text); background: var(--tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--shade) 35%, transparent); }
+.own-marks .c-fix { color: var(--on-accent); background: var(--accent); }
+.own-marks .c-stop { color: var(--on-primary); background: var(--primary); }
 .sc-list { font-size: var(--text-sm); line-height: 1.4; color: var(--text); }
 .sc-list.none { color: var(--muted); }
 

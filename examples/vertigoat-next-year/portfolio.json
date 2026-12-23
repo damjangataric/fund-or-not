@@ -1,0 +1,414 @@
+{
+  "schema_version": "0.1",
+  "title": "Vertigoat next year (sample)",
+  "question": "Where should our 60 product people work next year?",
+  "company": "Vertigoat (made up)",
+  "period": "Apr 2027 to Mar 2028",
+  "date": "2027-03-15",
+  "status": "draft",
+  "readers": "leadership",
+  "decider": "Greta Steinbock, CPO",
+  "prepared_by": "Product operations",
+  "checked_by": "Finance",
+  "decide_by": "2027-03-29",
+  "effective_by": "2027-05-01",
+  "next_review": "October 2027",
+  "unit": {
+    "kind": "people"
+  },
+  "revenue_unit": {
+    "prefix": "€",
+    "suffix": "M",
+    "period": "a year"
+  },
+  "total": 60,
+  "held_back": {
+    "amount": 5,
+    "until": "2027-09-30",
+    "why": "They go where the Connect and Ask Billy results point"
+  },
+  "goals": [
+    "Get more parcels delivered on the first try",
+    "Keep Route safe: everything else runs on it",
+    "Launch AI only when its promises hold"
+  ],
+  "summary": "Give Track six more people, fix the Connect plugin, and close Summit Live by December. Keep 5 people unassigned until the Connect and Ask Billy results are in.",
+  "confidence": "medium",
+  "reasons": [
+    {
+      "text": "The Track beta cut failed first tries from 23% to 14%. Track also grew 38% with 12 people.",
+      "evidence": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "text": "Summit Live has 18% of our people and 4% of our revenue, and it loses money.",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "text": "Only 3% of people who track a parcel open the 3D map more than once a month, and it helped win 2 of 41 deals.",
+      "evidence": [
+        "E5",
+        "E7"
+      ]
+    },
+    {
+      "text": "Connect has good customers but loses 17% of its shops a year, mostly for one reason we can fix.",
+      "evidence": [
+        "E10",
+        "E11"
+      ]
+    }
+  ],
+  "flip_facts": [
+    {
+      "fact": "Resorts would pay twice as much for Summit Live",
+      "would_change": "Summit Live from Stop to Fix",
+      "how_to_find": "Price talks with 10 of the 63 resorts by 26 March"
+    },
+    {
+      "fact": "Shops leave Connect for price, not broken updates",
+      "would_change": "Connect from Fix to Hold, with fewer people",
+      "how_to_find": "15 calls with shops that left"
+    },
+    {
+      "fact": "Ask Billy passes its quality bar early",
+      "would_change": "Ask Billy from Hold to Fund",
+      "how_to_find": "Test on 300 deliveries in June"
+    }
+  ],
+  "products": [
+    {
+      "id": "track",
+      "name": "Track",
+      "kind": "product",
+      "call": "fund",
+      "now": 12,
+      "next": 18,
+      "revenue": {
+        "value": 5,
+        "growth": "+38% in a year"
+      },
+      "trend": "growing",
+      "customers": "Yes. In the beta, 24% of people changed their own drop-off.",
+      "fit": "Yes. It gets more parcels delivered on the first try.",
+      "needed_by": [
+        "ask-billy"
+      ],
+      "start_today": "Yes, with more people than today.",
+      "why": "Growing fastest, and the beta cut failed deliveries by more than a third.",
+      "risk": "New people need Route to change too, and Route gets two people fewer.",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "must_show": {
+        "measure": "Revenue reaches €7M (today €5M)",
+        "by": "2028-03-31",
+        "if_not": "Go back to 12 people"
+      },
+      "related": [
+        {
+          "skill": "build-or-not",
+          "title": "Reroute your own parcel in Track",
+          "call": "Build (medium confidence)",
+          "date": "2027-03-04",
+          "file": "reroute-your-own-parcel-in-track-sample-decision-v2.json"
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "name": "Connect",
+      "kind": "product",
+      "call": "fix",
+      "now": 10,
+      "next": 10,
+      "revenue": {
+        "value": 4,
+        "growth": "+11% in a year"
+      },
+      "trend": "growing",
+      "customers": "Good customers use it daily, but 17% of shops leave each year.",
+      "fit": "Yes. Shops send us the parcels.",
+      "needed_by": [],
+      "start_today": "Yes, but built to survive shop updates.",
+      "why": "Shops leave when an update breaks the checkout plugin. Fix that by 30 September.",
+      "risk": "The plugin may be hard to fix without a rewrite, which takes longer than six months.",
+      "evidence": [
+        "E10",
+        "E11"
+      ],
+      "cause": "Shop updates break the checkout plugin",
+      "must_show": {
+        "measure": "Shops leaving in a year fall from 17% to 10%",
+        "by": "2027-09-30",
+        "if_not": "Stop the plugin and keep only the API"
+      },
+      "related": [
+        {
+          "skill": "build-or-not",
+          "title": "Delivery API for resorts and our support team",
+          "call": "Build smaller, or test first (low confidence)",
+          "date": "2027-01-20",
+          "file": "delivery-api-for-resorts-and-our-support-team-sample-decision-v1.json"
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "name": "Route",
+      "kind": "product",
+      "call": "hold",
+      "now": 22,
+      "next": 20,
+      "revenue": {
+        "value": 14,
+        "growth": "+4% in a year"
+      },
+      "trend": "stable",
+      "customers": "Yes. 97% of courier companies renewed.",
+      "fit": "Core. Everything else runs on its routes.",
+      "needed_by": [
+        "track",
+        "connect",
+        "ask-billy",
+        "summit-live"
+      ],
+      "start_today": "Yes, at about this size.",
+      "why": "Healthy and steady. It can run well with two people fewer.",
+      "risk": "Cutting deeper would slow every other product.",
+      "evidence": [
+        "E9"
+      ]
+    },
+    {
+      "id": "ask-billy",
+      "name": "Ask Billy",
+      "kind": "bet",
+      "call": "hold",
+      "now": 5,
+      "next": 5,
+      "revenue": {
+        "value": 0,
+        "growth": "Prototype"
+      },
+      "trend": "new",
+      "customers": "Too early to say. 44% of support questions ask what Billy should answer.",
+      "fit": "Yes, once its promises hold.",
+      "needed_by": [],
+      "start_today": "Yes, at this size.",
+      "why": "A real need, but Billy still promises parcels too early. Decide when it passes the bar.",
+      "risk": "People stop trusting Track if Billy launches too soon.",
+      "evidence": [
+        "E12",
+        "E13"
+      ],
+      "must_show": {
+        "measure": "Passes all three parts of the quality bar set in January",
+        "by": "2027-09-30",
+        "if_not": "Close it and move the 5 people"
+      },
+      "related": [
+        {
+          "skill": "build-or-not",
+          "title": "Arrival times from Ask Billy",
+          "call": "Build smaller, or test first (medium confidence)",
+          "date": "2027-01-12",
+          "file": "arrival-times-from-ask-billy-sample-decision-v1.json"
+        }
+      ]
+    },
+    {
+      "id": "summit-live",
+      "name": "Summit Live",
+      "kind": "product",
+      "call": "stop",
+      "now": 11,
+      "next": 2,
+      "revenue": {
+        "value": 1,
+        "growth": "−6% in a year",
+        "after_costs": "Loses about €0.6M a year"
+      },
+      "trend": "shrinking",
+      "customers": "They look once. 3% opened the 3D map more than once last month.",
+      "fit": "Weak. A nicer map does not deliver a parcel.",
+      "needed_by": [
+        "track"
+      ],
+      "start_today": "No.",
+      "why": "A beautiful map that few people open twice, and it costs more than it earns.",
+      "risk": "It opens many sales demos, so sales needs a new first five minutes.",
+      "evidence": [
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "exit": {
+        "customers": "63 resorts pay for it; people who track parcels keep the simple map",
+        "contracts": "14 run past December",
+        "alternative": "The simple map in Track, at no extra cost",
+        "dependents": "Track borrows its map data. The two people who stay move it over by June",
+        "revenue_lost": "€1M a year, and about €0.6M a year in losses",
+        "people": "9 move by 1 May; 2 stay until it closes",
+        "first_step": "Agree the resort offer with Legal and Sales before anyone is told",
+        "by": "2027-12-31",
+        "evidence": [
+          "E4",
+          "E8"
+        ]
+      }
+    }
+  ],
+  "options": [
+    {
+      "option": "Fund Track, close Summit Live, keep 5 back",
+      "why": "Puts people behind a tested result and keeps room for what we learn by September.",
+      "chosen": true
+    },
+    {
+      "option": "Give Track all the freed people now",
+      "why": "Faster if Route can keep up, but nothing is left for Connect or Ask Billy."
+    },
+    {
+      "option": "Shrink Summit Live to 5 people",
+      "why": "Keeps the sales demo, but still loses money and frees only 6 people."
+    },
+    {
+      "option": "Keep this year's split",
+      "why": "No disruption, and Track was planned with 12 people. The beta result came after that plan.",
+      "last_year": true
+    }
+  ],
+  "gaps": [
+    "How many Summit Live engineers have the skills Track needs",
+    "Whether resorts that lose Summit Live also leave Route",
+    "Whether Route can support a bigger Track with 20 people"
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "Track revenue grew 38% in 12 months to €5M",
+      "source": "Finance, revenue by product, Feb 2027",
+      "strength": 3
+    },
+    {
+      "id": "E2",
+      "claim": "In a four-week beta, 24% of people changed their own drop-off and failed first tries fell from 23% to 14%",
+      "source": "Route analytics and beta dashboard, 3 Mar 2027",
+      "strength": 4
+    },
+    {
+      "id": "E3",
+      "claim": "A new address in the same valley takes ~5 weeks and time slots ~3 weeks; with 12 people the rest of the 2027 list waits",
+      "source": "Engineering estimate, TRK-455",
+      "strength": 2
+    },
+    {
+      "id": "E4",
+      "claim": "Summit Live brings in €1M, 6% less than a year ago, and loses about €0.6M a year after team and map costs",
+      "source": "Finance, revenue by product, Feb 2027",
+      "strength": 3
+    },
+    {
+      "id": "E5",
+      "claim": "3% of people who track a parcel opened the 3D map more than once last month",
+      "source": "Track analytics, Feb 2027",
+      "strength": 3
+    },
+    {
+      "id": "E6",
+      "claim": "The CEO believes Summit Live wins deals for the rest of the company",
+      "source": "CEO, planning session",
+      "strength": 1
+    },
+    {
+      "id": "E7",
+      "claim": "Summit Live was named as a reason to buy in 2 of 41 deals won last year",
+      "source": "Deal notes, 2026",
+      "strength": 3
+    },
+    {
+      "id": "E8",
+      "claim": "14 of 63 resorts that pay for Summit Live have contracts past December 2027",
+      "source": "Legal, contract list",
+      "strength": 3
+    },
+    {
+      "id": "E9",
+      "claim": "Route grew 4%, and 97% of courier companies renewed",
+      "source": "Finance and renewals, Feb 2027",
+      "strength": 3
+    },
+    {
+      "id": "E10",
+      "claim": "17% of online shops leave Connect each year, against 3% of courier companies on Route",
+      "source": "Finance, cancellations by product",
+      "strength": 3
+    },
+    {
+      "id": "E11",
+      "claim": "11 of 16 shops that left Connect said a shop update broke the checkout plugin",
+      "source": "Exit calls, Dec 2026 to Feb 2027",
+      "strength": 2
+    },
+    {
+      "id": "E12",
+      "claim": "Ask Billy was too early for 38 of 60 replayed deliveries",
+      "source": "Prototype replay, Dec 2026",
+      "strength": 3
+    },
+    {
+      "id": "E13",
+      "claim": "44% of about 18,000 monthly support questions ask when a parcel will arrive",
+      "source": "Support tags, Q4 2026",
+      "strength": 3
+    }
+  ],
+  "sources": [
+    {
+      "name": "Finance: revenue by product",
+      "kind": "table",
+      "as_of": "2027-02-28",
+      "used_for": "revenue, growth and cancellations"
+    },
+    {
+      "name": "Headcount sheet",
+      "kind": "table",
+      "as_of": "2027-03-01",
+      "used_for": "people per product"
+    },
+    {
+      "name": "Three earlier decisions from build-or-not",
+      "kind": "decision",
+      "as_of": "2027-03-04",
+      "used_for": "Track, Connect and Ask Billy"
+    },
+    {
+      "name": "Track analytics",
+      "kind": "analytics",
+      "as_of": "2027-02-28",
+      "used_for": "use of the 3D map"
+    },
+    {
+      "name": "Exit calls with shops",
+      "kind": "research",
+      "as_of": "2027-02-26",
+      "used_for": "why shops leave Connect"
+    },
+    {
+      "name": "Contract list from Legal",
+      "kind": "document",
+      "as_of": "2027-03-08",
+      "used_for": "Summit Live end dates"
+    }
+  ],
+  "footnote": "Vertigoat is a made-up company. Every name and number is invented."
+}

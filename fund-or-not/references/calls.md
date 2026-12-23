@@ -20,8 +20,8 @@
 | Growing, stable or shrinking? | `trend`, `revenue.growth` or `trend_note` | "+48% in a year" | "Doing well" |
 | Do customers use it and stay? | `customers` | "22% opened it in the last 30 days" | "Customers like it" |
 | Does it fit where we are going? | `fit` | Names one of the `goals` | "Strategic" |
-| What else depends on it? | `needed_by` (ids; `[]` means nothing), `needed_by_note` | "Payroll imports its hours from here" | Left out because nobody asked |
-| Would we start it today, with this many people? | `start_today` | "Not at 14 people" | "Yes" for every product |
+| What else depends on it? | `needed_by` (ids; `[]` means nothing), `needed_by_note` | "Track borrows its map data" | Left out because nobody asked |
+| Would we start it today, with this many people? | `start_today` | "Not at 11 people" | "Yes" for every product |
 
 `start_today` is a judgement. Propose it from the evidence and let the user correct it. When every product gets a "yes", ask it again as: "You have these 60 people and no products yet. Where do they go?"
 

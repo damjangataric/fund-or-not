@@ -34,6 +34,6 @@ jobs:
         run: python -m unittest -v
       - name: Read the sample files and render the sample pages
         run: |
-          python fund-or-not/scripts/intake.py examples/larkfield-2027/headcount.csv examples/larkfield-2027/revenue.csv -o "$RUNNER_TEMP/intake.json"
-          python fund-or-not/scripts/render.py examples/larkfield-2027/portfolio.json -o "$RUNNER_TEMP/larkfield.html"
-          python fund-or-not/scripts/render.py examples/tideway-bets/portfolio.json -o "$RUNNER_TEMP/tideway.html"
+          python fund-or-not/scripts/intake.py examples/vertigoat-next-year/headcount.csv examples/vertigoat-next-year/revenue.csv -o "$RUNNER_TEMP/intake.json"
+          python fund-or-not/scripts/render.py examples/vertigoat-next-year/portfolio.json -o "$RUNNER_TEMP/vertigoat.html"
+          python fund-or-not/scripts/render.py examples/track-team-bets/portfolio.json -o "$RUNNER_TEMP/track-team.html"

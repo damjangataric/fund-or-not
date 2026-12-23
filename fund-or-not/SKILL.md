@@ -96,7 +96,7 @@ python scripts/render.py portfolio.json --style style.json             # colours
 ```
 - Files are named `<title>-portfolio-v1.html`, `.pdf` and `.json`. The number goes up only when something changed. Give the user the files under these names. Keep working in `portfolio.json`.
 - The script refuses to render while there are problems and lists them. Fix them and run it again; never hand-write the page.
-- **Style:** if the user named a brand, use it. Otherwise look for installed brand packs and offer them once (`references/brands.md`), then colours given now, then the default. For a first rough page, use the default and don't ask.
+- **Style:** if the user named a brand, use it. Otherwise look for installed brand packs and offer them once (`references/brands.md`), then colours given now, then the default. With a brand or style, Fund, Hold, Fix, Stop and the evidence labels use its own shades and accent; `--verdict-colours semantic` keeps green, blue, amber and red, if the user prefers those. For a first rough page, use the default and don't ask.
 - Pass on `theme note`, `sharing note` and `open question note` lines in plain words. If no browser is found for the PDF, the page has a Save as PDF button.
 
 ## Rules

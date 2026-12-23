@@ -14,7 +14,7 @@ Check the tools available in this session. Don't name the tool to the user; just
 - **Best guess as an option.** When you can guess the answer (the period, the total, the decider), offer the guess as the first option and "Someone else" or "Skip" as others.
 - **Leave room to type.** Every card lets the user answer in their own words; never force a choice that doesn't fit.
 - **Batch small questions.** Up to three related questions on one card (period, total and decider), not one card per turn.
-- **Open questions stay open.** "Why do customers leave Payroll?", "What did the pilot show?" and other facts are asked as plain questions, not squeezed into options.
+- **Open questions stay open.** "Why do shops leave Connect?", "What did the pilot show?" and other facts are asked as plain questions, not squeezed into options.
 - **Never make the choice for the user** by preselecting it in text after the card. Wait for the answer.
 
 ## Where the skill offers choices

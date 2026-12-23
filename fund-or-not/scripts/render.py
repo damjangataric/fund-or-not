@@ -12,6 +12,7 @@ It refuses to render while portfolio.json has problems (see portfolio.py), inclu
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -251,6 +252,17 @@ def exit_section(d, idx, t_):
     return section(title, "".join(blocks), "exit")
 
 
+def two_rows(note):
+    """The footer note as HTML, split near the middle to balance the two-row credit: at a sentence end, else at a comma."""
+    ends = [m.start() for m in re.finditer(r"(?<=[.!?])\s+", note)]
+    if not ends and len(note) > 60:
+        ends = [m.start() for m in re.finditer(r"(?<=,)\s+", note)]
+    if not ends:
+        return e(note)
+    i = min(ends, key=lambda x: abs(x - len(note) / 2))
+    return f"{e(note[:i])} <br>{e(note[i:].strip())}"
+
+
 def options_section(d, t_):
     if not d.get("options"):
         return ""
@@ -311,7 +323,9 @@ window.addEventListener("beforeprint", function () {
 </script>"""
 
 
-def render(d, theme, for_print=False, version=None):
+def render(d, theme, for_print=False, version=None, verdict_colours=None):
+    """verdict_colours: "semantic" keeps the fixed colours of calls and evidence (green, blue, amber, red) on a branded page.
+    Otherwise a branded page uses only the brand's own shades and accent."""
     idx, u = P.evidence_index(d), unit_of(d)
     keys = {opt_key(i) for i in range(len(d.get("options") or []))}
 
@@ -358,8 +372,9 @@ def render(d, theme, for_print=False, version=None):
              options_section(d, t_),
              section("What we don't know yet", "<ul class='plain'>" + "".join(f"<li>{e(g)}</li>" for g in gaps) + "</ul>", "gaps") if gaps else "",
              appendix(d, for_print)]
+    body_class = f' class="brand{"" if verdict_colours == "semantic" else " own-marks"}"' if theme.get("brand") else ""
     note = d.get("footnote") or "Every product answers the same five questions. Evidence strength follows Itamar Gilad's confidence meter."
-    footer = f'<footer><p>{e(note)}</p><p class="made">Made with fund-or-not<br>by Damjan Gataric</p></footer>'
+    footer = f'<footer><p>{two_rows(note)}</p><p class="made">Made with fund-or-not<br>by Damjan Gataric</p></footer>'
 
     css = ""
     for name in ("page.css", "portfolio.css"):
@@ -383,7 +398,7 @@ def render(d, theme, for_print=False, version=None):
 {vars_css}
 {css}</style>
 </head>
-<body{' class="brand"' if theme.get('brand') else ''}>
+<body{body_class}>
 <main class="page">
 {"".join(parts)}
 {footer}
@@ -400,6 +415,8 @@ def main(argv=None):
     ap.add_argument("-o", "--out", help="a folder for the versioned files, or an exact file name (then without a version)")
     ap.add_argument("--brand", help="a brand-system pack: its folder (brand.json with css/brand.css or tokens.json) or a .zip of it")
     ap.add_argument("--style", help="JSON file with a style given on the spot")
+    ap.add_argument("--verdict-colours", choices=["brand", "semantic"],
+                    help="labels on a branded page: the brand's own shades (default) or green, blue, amber and red")
     ap.add_argument("--pdf", nargs="?", const="", metavar="FILE",
                     help="also save an A4 PDF (default: next to the page) using a headless Chrome, Chromium or Edge")
     ap.add_argument("--check", action="store_true", help="only check portfolio.json")
@@ -429,11 +446,11 @@ def main(argv=None):
         folder = a.out or os.path.dirname(os.path.abspath(a.portfolio))
         stem = f"{V.slug(d['title'])}-portfolio"
         before = V.number(d)
-        d[V.KEY] = V.next_version(d, render(d, th), folder, stem)
+        d[V.KEY] = V.next_version(d, render(d, th, verdict_colours=a.verdict_colours), folder, stem)
         version = V.number(d)
         out = os.path.join(folder, f"{stem}-v{version}.html")
     with open(out, "w", encoding="utf-8") as fh:
-        fh.write(render(d, th, version=version))
+        fh.write(render(d, th, version=version, verdict_colours=a.verdict_colours))
     print(f"Wrote {out} (theme: {th['name']})")
     if version:
         saved = os.path.splitext(out)[0] + ".json"
@@ -457,7 +474,7 @@ def main(argv=None):
         pdf = a.pdf or os.path.splitext(out)[0] + ".pdf"
         tmp = os.path.splitext(out)[0] + ".print.html"
         with open(tmp, "w", encoding="utf-8") as fh:
-            fh.write(render(d, th, for_print=True, version=version))
+            fh.write(render(d, th, for_print=True, version=version, verdict_colours=a.verdict_colours))
         try:
             err = save_pdf(tmp, pdf)
         finally:

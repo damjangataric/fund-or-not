@@ -14,7 +14,7 @@ import render as R  # noqa: E402
 import theme as T  # noqa: E402
 from test_portfolio import get, sample  # noqa: E402
 
-SAMPLE = os.path.join(REPO, "examples", "larkfield-2027", "portfolio.json")
+SAMPLE = os.path.join(REPO, "examples", "vertigoat-next-year", "portfolio.json")
 
 
 def page(d, **kw):
@@ -24,23 +24,23 @@ def page(d, **kw):
 class Page(unittest.TestCase):
     def test_headline_comes_from_the_numbers(self):
         u = R.unit_of(sample())
-        self.assertEqual(R.headline(sample(), u), ("Move 14 people", "out of 60, by 1 Apr 2027"))
+        self.assertEqual(R.headline(sample(), u), ("Move 11 people", "out of 60, by 1 May 2027"))
         d = sample()
         for q in d["products"]:
             q["next"] = q["now"]
         d["held_back"] = None
         self.assertEqual(R.headline(d, u)[0], "Keep today's split")
         d["total"], d["total_now"] = 64, 60
-        get(d, "payments")["next"] = 12
+        get(d, "track")["next"] = 16
         self.assertEqual(R.headline(d, u)[0], "Add 4 people")
 
     def test_every_product_shows_the_five_questions(self):
         out = page(sample())
         for q in R.QUESTION.values():
-            self.assertEqual(out.count(R.e(q)), 6, q)
+            self.assertEqual(out.count(R.e(q)), 5, q)
 
     def test_unknown_answers_and_revenue_are_shown_as_unknown(self):
-        out = page(sample("tideway-bets"))
+        out = page(sample("track-team-bets"))
         self.assertIn("Not known yet", out)
         self.assertNotIn('id="shares"', out)   # a share of a partial total would mislead
         self.assertIn('id="shares"', page(sample()))
@@ -49,7 +49,7 @@ class Page(unittest.TestCase):
         d = sample()
         d["unit"] = {"kind": "money", "prefix": "€", "suffix": "M"}
         out = page(d)
-        self.assertIn("Move €14M", out)
+        self.assertIn("Move €11M", out)
         self.assertIn("Budget today", out)
 
     def test_numbers(self):
@@ -77,7 +77,7 @@ class Page(unittest.TestCase):
 
     def test_earlier_decision_and_beforehand_are_visible(self):
         d = sample()
-        q = get(d, "ai-assistant")
+        q = get(d, "ask-billy")
         q["related"] = [{"title": "AI assistant pilot", "call": "Build smaller, or test first", "date": "2026-09-01"}]
         q["fixed"] = {"by": "CEO", "why": "Promised to the board"}
         out = page(d)
@@ -88,10 +88,80 @@ class Page(unittest.TestCase):
         out = page(sample(), for_print=True)
         self.assertEqual(out.count("<details"), len(re.findall(r"<details[^>]* open>", out)))
 
+    def test_footer_note_takes_two_rows(self):
+        self.assertEqual(R.two_rows("One here. Two <b> here."), "One here. <br>Two &lt;b&gt; here.")
+        self.assertEqual(R.two_rows("Only one sentence"), "Only one sentence")
+        self.assertIn("five questions. <br>Evidence strength", page({**sample(), "footnote": ""}))
+
     def test_brand_style(self):
         out = R.render(sample(), T.resolve(style={"primary": "#5B2A86", "accent": "#FCAB01"}))
         self.assertIn("v-move in-brand", out)
+        self.assertIn('<body class="brand own-marks">', out)
+        self.assertIn('<body class="brand">', R.render(sample(), T.resolve(style={"primary": "#5B2A86"}), verdict_colours="semantic"))
+        self.assertIn("<body>", page(sample()))
         self.assertNotIn("v-move in-brand", page(sample()))
+
+    def _css_pack(self, tmp, dark_accent, extra=""):
+        os.makedirs(os.path.join(tmp, "css"))
+        with open(os.path.join(tmp, "brand.json"), "w") as fh:
+            json.dump({"brand": {"name": "Peak"}}, fh)
+        with open(os.path.join(tmp, "css", "brand.css"), "w") as fh:
+            fh.write(":root { " + extra + "--color-brand-night: #14213D; --color-brand-snow: #F7FAFC; --color-brand-glacier: #CFE3EF; "
+                     "--color-primary: #14213D; --color-accent: #B84300; --color-surface: #FDFEFF; --color-background: #F7FAFC; "
+                     "--color-text: #14213D; --color-text-muted: #435C7A; }\n"
+                     '[data-theme="dark"] { --color-accent: %s; }' % dark_accent)
+        return T.resolve(brand=tmp)["vars"]
+
+    def test_panels_use_the_brands_own_pale_shade(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self._css_pack(tmp, "#FF6B1A")["tint"], "#CFE3EF")
+
+    def test_bright_accent_fills_and_darker_accent_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            v = self._css_pack(tmp, "#FF6B1A")
+        self.assertEqual((v["accent"], v["accent-ink"]), ("#FF6B1A", "#B84300"))
+        self.assertGreaterEqual(T.contrast(v["on-accent"], v["accent"]), 4.5)
+
+    def test_unrelated_dark_accent_is_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self._css_pack(tmp, "#22CC88")["accent"], "#B84300")
+
+    def test_call_is_in_the_accent_on_the_primary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            v = self._css_pack(tmp, "#FF6B1A")
+        self.assertEqual((v["badge-ink"], v["on-primary"]), ("#FF6B1A", "#FDFEFF"))
+
+    def test_call_stays_readable_for_any_brand(self):
+        for primary, accent in (("#5B2A86", "#C2185B"), ("#1B7F79", "#FCAB01"), ("#111111", "#2563EB"), ("#C2185B", "#C2185B")):
+            v = T.resolve(style={"primary": primary, "accent": accent})["vars"]
+            for ink in ("badge-ink", "on-primary"):
+                self.assertGreaterEqual(T.contrast(v[ink], v["primary"]), 4.5, (primary, accent, ink))
+
+    def test_labels_use_the_brands_own_middle_shade(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            v = self._css_pack(tmp, "#FF6B1A")
+            self.assertTrue(T.contrast(v["tint"], v["bg"]) < T.contrast(v["shade"], v["bg"]) < T.contrast(v["primary"], v["bg"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self._css_pack(tmp, "#FF6B1A", "--color-brand-ridge: #2F6096;")["shade"], "#2F6096")
+
+    def test_middle_shade_is_never_a_shade_of_the_accent(self):
+        v = T.resolve(brand=os.path.join(REPO, "fund-or-not", "evals", "_shared", "acme-brand"))["vars"]
+        self.assertNotIn(v["shade"], (v["accent"], v["accent-ink"]))
+        self.assertGreater(T.contrast(v["primary"], v["shade"]), 1.5)
+
+    def test_labels_stay_readable_for_any_brand(self):
+        for primary, accent in (("#111111", "#FCAB01"), ("#1B7F79", "#E4572E"), ("#F2C230", "#1D3D8F"), ("#C2185B", "#C2185B"), ("#666666", "#666666")):
+            v = T.resolve(style={"primary": primary, "accent": accent})["vars"]
+            for ink, fill in (("on-shade", "shade"), ("on-accent", "accent"), ("text", "tint")):
+                self.assertGreaterEqual(T.contrast(v[ink], v[fill]), 4.5, (primary, ink))
+
+    def test_text_stays_readable_on_the_tint(self):
+        for primary in ("#111111", "#F2C230", "#1B7F79", "#D9D9D9", "#C2185B"):
+            v = T.resolve(style={"primary": primary, "accent": "#FCAB01"})["vars"]
+            self.assertGreaterEqual(T.contrast(v["text"], v["tint"]), 7, primary)
+            self.assertGreaterEqual(T.contrast(v["muted"], v["tint"]), 4.5, primary)
+            self.assertGreaterEqual(T.contrast(v["muted-on-tint"], v["tint"]), 7, primary)
+            self.assertGreaterEqual(T.contrast(v["line-on-tint"], v["tint"]), 1.5, primary)
 
 
 class Files(unittest.TestCase):
@@ -120,8 +190,8 @@ class Files(unittest.TestCase):
         self.edit(decider="Board")
         self.run_render()
         self.assertEqual(sorted(f for f in os.listdir(self.tmp) if f != "portfolio.json"),
-                         ["larkfield-2027-portfolio-v1.html", "larkfield-2027-portfolio-v1.json",
-                          "larkfield-2027-portfolio-v2.html", "larkfield-2027-portfolio-v2.json"])
+                         ["vertigoat-next-year-sample-portfolio-v1.html", "vertigoat-next-year-sample-portfolio-v1.json",
+                          "vertigoat-next-year-sample-portfolio-v2.html", "vertigoat-next-year-sample-portfolio-v2.json"])
 
     def test_refuses_an_unbalanced_split(self):
         self.edit(total=50)

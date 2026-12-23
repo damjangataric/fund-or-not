@@ -345,7 +345,7 @@ def build(paths, sheet=None, forced=None):
                 notes.append(f"{old['name']}: {f} is {old[f]:g} in {old['file']} and {v:g} in {q['file']}. Ask which is right; {old[f]:g} is used for now")
     for q in by_name.values():
         p = {"id": product_id(q["name"], {x["id"] for x in d["products"]}), "name": q["name"],
-             "kind": q.get("kind") or ("bet" if re.search(r"pilot|beta|idea|bet|discovery|explor", str(q.get("stage", "")), re.I) else "product"),
+             "kind": q.get("kind") or ("bet" if re.search(r"pilot|beta|prototype|idea|bet|discovery|explor", str(q.get("stage", "")), re.I) else "product"),
              "call": None, "now": None if q["now"] is None else P.amount(q["now"]), "next": None if q["next"] is None else P.amount(q["next"])}
         if q["revenue"] is not None:
             p["revenue"] = {"value": P.amount(q["revenue"])}
