@@ -2,7 +2,6 @@
    The four calls reuse the fixed meanings: fund = go, hold = test (steady), fix = wait, stop = stop. */
 .v-move { --vc: var(--primary); --vbg: color-mix(in srgb, var(--primary) 6%, var(--bg)); }
 .v-move .v-badge { color: var(--bg); }
-.verdict.v-move.in-brand .v-badge { color: var(--on-accent); }
 .c-fund { color: var(--go); background: var(--go-bg); }
 .c-hold { color: var(--test); background: var(--test-bg); }
 .c-fix { color: var(--wait); background: var(--wait-bg); }

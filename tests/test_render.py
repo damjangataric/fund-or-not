@@ -118,6 +118,17 @@ class Page(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(self._css_pack(tmp, "#22CC88")["accent"], "#B84300")
 
+    def test_call_is_in_the_accent_on_the_primary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            v = self._css_pack(tmp, "#FF6B1A")
+        self.assertEqual((v["badge-ink"], v["on-primary"]), ("#FF6B1A", "#FDFEFF"))
+
+    def test_call_stays_readable_for_any_brand(self):
+        for primary, accent in (("#5B2A86", "#C2185B"), ("#1B7F79", "#FCAB01"), ("#111111", "#2563EB"), ("#C2185B", "#C2185B")):
+            v = T.resolve(style={"primary": primary, "accent": accent})["vars"]
+            for ink in ("badge-ink", "on-primary"):
+                self.assertGreaterEqual(T.contrast(v[ink], v["primary"]), 4.5, (primary, accent, ink))
+
     def test_text_stays_readable_on_the_tint(self):
         for primary in ("#111111", "#F2C230", "#1B7F79", "#D9D9D9", "#C2185B"):
             v = T.resolve(style={"primary": primary, "accent": "#FCAB01"})["vars"]

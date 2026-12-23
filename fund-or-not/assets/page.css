@@ -1,7 +1,7 @@
 /* page look shared with build-or-not (portfolio parts are in portfolio.css). Polished with the Hallmark floor rules (genre editorial, posture restrained).
    It is a document, not a landing page: the verdict leads, evidence is one click away, one boxed level, colour only where it means something.
    Theme variables (--bg, --surface, --border, --text, --muted, --primary, --accent, --accent-ink, --on-accent, --font-body, --font-heading, --radius) come from theme.py.
-   --accent is the brand colour as a fill (badges, rules, marks); --accent-ink is the version that is safe as text; --on-accent is text on an accent fill.
+   --accent is the brand colour as a fill (badges, rules, marks); --accent-ink is the version that is safe as text; --on-accent is text on an accent fill. Brand themes add --tint, --on-primary and --badge-ink (the call on the primary-coloured badge).
    The tokens below are fixed meanings and are not themed: green go, blue test, amber wait, red stop, and the evidence scale. */
 :root {
   --go: #146C43; --go-bg: #E8F4EE;
@@ -110,7 +110,8 @@ section > h2 + :not(.kicker) { margin-top: var(--space-md); }
 .brand .chosen .opt-key { color: var(--primary); }
 /* verdict in brand colours instead of the green/blue/amber/red call colours */
 .verdict.in-brand { --vc: var(--accent); --vbg: var(--tint); border-color: transparent; }
-.verdict.in-brand .v-badge { color: var(--on-accent); }
+.verdict.in-brand .v-badge { background: var(--primary); color: var(--on-primary); }
+.verdict.in-brand .v-label { color: var(--badge-ink); }
 .verdict.in-brand .conf i.on { background: var(--primary); }
 /* balance: about 60% light background, 30% the primary and its tint, 10% accent */
 body.brand { background: var(--tint); }

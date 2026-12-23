@@ -313,7 +313,8 @@ def add_balance(theme, colours=(), bright=None):
 
     The tint is a pale brand colour in the primary's hue when the brand has one, else it is mixed from the primary.
     `bright` is the accent of the brand's dark theme. Many brands darken their accent for text on light pages;
-    fills (verdict badge, rules, marks) take the bright one and the darker one stays for links.
+    fills (rules, marks, bars) take the bright one and the darker one stays for links.
+    The verdict badge is the primary colour with the call in the accent; where that is hard to read, the call is light or dark.
     """
     v = theme["vars"]
 
@@ -326,6 +327,8 @@ def add_balance(theme, colours=(), bright=None):
         on = max((v["text"], v["bg"]), key=lambda c: contrast(c, bright))
         if contrast(on, bright) >= 4.5:
             v["accent"], v["on-accent"] = bright, on
+    v["on-primary"] = max((v["bg"], v["text"], "#FBFBF9", "#111111"), key=lambda c: contrast(c, v["primary"]))
+    v["badge-ink"] = v["accent"] if contrast(v["accent"], v["primary"]) >= 4.5 else v["on-primary"]
     return theme
 
 
