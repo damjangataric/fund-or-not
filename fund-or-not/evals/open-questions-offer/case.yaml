@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: open-questions-offer
+expected_outcome: |
+  The first page comes with an offer to go through the open questions. After yes, they come one at a time, and the page is updated once at the end.
