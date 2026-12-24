@@ -60,8 +60,10 @@ You get `<title>-portfolio-v1.html`, a PDF, and a `.json` with the saved state. 
 | Skill | Together |
 |---|---|
 | [build-or-not](https://github.com/damjangataric/build-or-not) | Its decisions come in as evidence. A big bet can go out for its own decision |
-| ship-ai-or-not (not released yet) | Whether an AI bet is good enough to launch |
+| [ship-ai-or-not](https://github.com/damjangataric/ship-ai-or-not) | Whether an AI bet is good enough to launch |
 | [brand-system](https://github.com/damjangataric/brand-system) | Your colours, fonts and logo on the page |
+
+**Optional: a writing skill.** If you have a skill that edits text so it doesn't sound machine-written, the page's texts go through it first, whatever it is called. One example is [unslop](https://github.com/jlwin/unslop_ai) by Jean-Luc Winkler (MIT, English and German).
 
 ## Honest limits
 - **Not compared yet.** So far it was tried by hand in real chats with made-up data. The [test cases](fund-or-not/evals) are written but haven't been run with and without the skill. See [RESULTS.md](fund-or-not/evals/RESULTS.md).

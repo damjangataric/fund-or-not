@@ -28,7 +28,6 @@
 .conflicts li + li { margin-top: var(--space-xs); }
 .conflicts strong { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--muted); }
 .on-paper { display: none; }
-.madeup { display: inline-block; margin: 0 0 var(--space-sm); padding: 3px 10px; border: 1px solid var(--text); border-radius: 999px; font-size: var(--text-sm); font-weight: 600; }
 .unsure { margin-left: var(--space-xs); font-size: var(--text-sm); font-style: italic; color: var(--muted); }
 
 .grid2 > .card:only-child { grid-column: 1 / -1; }
@@ -71,12 +70,21 @@
 .sh-b .bar { margin: 0; height: 9px; }
 
 /* what each product has to show */
-.commit th[scope=row] { font-weight: 600; width: 19%; }
-.commit td { width: 35%; }
+.commit th, .commit td { padding-right: var(--space-lg); }
+.commit th:last-child, .commit td:last-child { padding-right: 0; }
+.commit th[scope=row] { font-weight: 600; width: 25%; }
+.commit td { width: 32%; }
 .commit td:nth-of-type(2) { width: 15%; white-space: nowrap; }
-.commit td:nth-of-type(3) { width: 31%; }
+.commit td:nth-of-type(3) { width: 28%; }
 .commit + .kicker, .tablewrap + .kicker { margin: var(--space-md) 0 0; }
 .cause { display: block; font-weight: 400; font-size: var(--text-sm); color: var(--muted); }
+.rows { display: block; }
+/* label on the left, value on the right: easier to scan than cells side by side */
+.rows > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-md); padding: 12px 0; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.35; }
+.rows > div:first-child { border-top: 0; }
+.rows dt { font-size: inherit; }
+.rows dd { margin: 0; }
+.rev-l { display: none; }
 .exit + .exit { margin-top: var(--space-lg); }
 
 @media (max-width: 720px) {
@@ -90,6 +98,8 @@
   .commit tr { display: block; padding: var(--space-sm) 0; border-bottom: 1px solid var(--border); }
   .commit th, .commit td { display: block; width: auto !important; border: 0; padding: 2px 0; }
   .commit td::before { content: attr(data-label); display: block; font-size: var(--text-xs); color: var(--muted); }
+  .rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rev-l { display: block; font-size: var(--text-xs); color: var(--muted); }
   .sh, .goals, .swap { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -101,8 +111,12 @@
      keeping two together can leave half a page empty, and its titles repeat anyway */
   .commit tbody tr:first-child, .commit tbody tr:nth-last-child(2) { break-after: avoid; }
   .commit th, .commit td { padding-block: 6px; font-size: 10pt; line-height: 1.4; }
-  .exit .facts { gap: var(--space-xs) var(--space-md); }
-  .exit .facts dd { font-size: 10pt; line-height: 1.4; }
+  .rows > div { grid-template-columns: 170px minmax(0, 1fr); gap: var(--space-md); padding: 6px 0; font-size: 10pt; }
+  .rows > div:nth-child(-n+2) { break-after: avoid; }
+  .exit h3, .exit h2 { break-after: avoid; }
+  .rev-l { display: none; }
+  .swap { margin-bottom: 10px; }
+  .swap > div { padding-block: 8px; }
   /* as a table, the split repeats its column titles on every page */
   .pf-table { display: table; width: 100%; table-layout: fixed; }
   .pf-h { display: table-header-group; break-inside: avoid; }
@@ -119,13 +133,16 @@
   .pf { --cols: 5.8rem 3rem 7.4rem 5.4rem minmax(0, 1fr); }
   .pf .no-rev { --cols: 7.4rem 3rem 7.4rem minmax(0, 1fr); }
   .pf .rk { break-inside: avoid; }
-  .pf .rk-row { padding-block: 5px 3px; }
+  .pf .rk-row { padding-block: 14px 10px; }
   .pf .rk-take, .pf .ppl, .pf .rev2 { font-size: 10pt; line-height: 1.35; }
   .pf .rk-chev, .pf-head span:last-child { display: none; }
-  .pf .rk-panel { font-size: 9pt; padding: 0 var(--space-xs) var(--space-xs); }
-  .pf .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px var(--space-md); margin-bottom: 4px; }
-  .pf .facts dt { font-size: 8pt; }
-  .pf .facts dd { margin-top: 0; line-height: 1.3; }
+  /* the answers are one list, label on the left and answer on the right, so the eye goes down instead of across */
+  .pf .rk-panel { font-size: 9.5pt; padding: 0 var(--space-xs) 14px calc(5.8rem + var(--space-md) + var(--space-xs)); }
+  .pf .no-rev .rk-panel { padding-left: calc(7.4rem + var(--space-md) + var(--space-xs)); }
+  .pf .facts { display: block; margin-bottom: 8px; }
+  .pf .facts > div { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: var(--space-md); padding: 3px 0; }
+  .pf .facts dt { font-size: 9pt; line-height: 1.4; }
+  .pf .facts dd { margin-top: 0; line-height: 1.35; }
   .part-appendix { padding: var(--space-sm) 0; }
   .evidence td { padding-block: 2px; line-height: 1.25; font-size: 8.5pt; }
   .evidence .src, .evidence .meter b { font-size: 8pt; }

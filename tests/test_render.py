@@ -123,10 +123,11 @@ class Page(unittest.TestCase):
 
     def test_made_up_numbers_are_said_on_page_one(self):
         d = sample()
-        self.assertNotIn("Test page", page(d))
+        d.pop("made_up", None)
+        self.assertNotIn("Example page", page(d))
         d["made_up"] = True
         html = page(d)
-        self.assertLess(html.index("Test page: all numbers are made up"), html.index("<h1>"))
+        self.assertLess(html.index("Example page: all numbers are made up"), html.index("<h1>"))
 
     def test_closing_something_without_revenue_moves_no_customers(self):
         d = sample()
@@ -434,6 +435,33 @@ class AlpineLook(unittest.TestCase):
     def test_one_look_at_a_time(self):
         with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
             R.main(["x.json", "--look", "alpine", "--style", "s.json"])
+
+
+class PdfLayout(unittest.TestCase):
+    """Page 1 carries the whole summary, and no box is cut across two pages."""
+
+    def setUp(self):
+        with open(os.path.join(REPO, "fund-or-not", "assets", "page.css"), encoding="utf-8") as fh:
+            self.css = fh.read().split("@media print {\n  @page")[1]
+
+    def test_summary_cards_print_side_by_side_and_whole(self):
+        self.assertRegex(self.css, r"\.page > \.grid2 { display: grid; [^}]*break-inside: avoid; }")
+
+    def test_very_long_cards_print_one_under_the_other(self):
+        self.assertEqual(R.grid_class("<li>short</li>", "<li>short</li>"), "grid2")
+        self.assertEqual(R.grid_class("<li>short</li>", "<li>" + "long text " * 200 + "</li>"), "grid2 stack")
+        self.assertEqual(R.grid_class('<li title="' + "x" * 2000 + '">short</li>'), "grid2")
+        self.assertRegex(self.css, r"\.grid2\.stack > \.card { break-inside: avoid;")
+
+    def test_tables_can_break_and_titles_stay_with_what_follows(self):
+        self.assertIn(".tablewrap { overflow: visible; }", self.css)
+        self.assertRegex(self.css, r"\.part-h, summary, h2, h3[^{]*{ break-after: avoid; }")
+        self.assertIn("#gaps { break-before: avoid; break-inside: avoid; }", self.css)
+
+    def test_facts_are_rows_and_revenue_has_a_label_on_phones(self):
+        html = page(sample())
+        self.assertIn('class="facts rows"', html)
+        self.assertEqual(html.count('<span class="rev-l">Yearly revenue</span>'), len(sample()["products"]))
 
 
 if __name__ == "__main__":

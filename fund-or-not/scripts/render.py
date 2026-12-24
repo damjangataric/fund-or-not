@@ -223,7 +223,7 @@ def split_section(d, u, idx, t_, for_print):
   <summary class="rk-row"><span class="rk-name"><span>{e(q['name'])}{'<span class="kind">Bet</span>' if q.get("kind") == "bet" else ""}{'<span class="kind">Decided beforehand</span>' if q.get("fixed") else ""}</span></span>
   <span class="rk-rating"><span class="pill c-{q['call']}">{CALL[q['call']]}</span></span>
   <span class="ppl">{e(u['fmt'](q['now']))} → <b>{e(u['fmt'](q['next']))}</b>{noun}{bar("now", q["now"], top)}{bar("next", q["next"], top)}{f'<small class="asked">Asked for {e(u["fmt"](q["asked"]))}</small>' if P.is_num(q.get("asked")) else ""}{stays_note(q, u)}</span>
-  {f'<span class="rev2">{e(rev)}<small>{e(sub)}</small></span>' if with_rev else ""}
+  {f'<span class="rev2"><span class="rev-l">Yearly revenue</span>{e(rev)}<small>{e(sub)}</small></span>' if with_rev else ""}
   <span class="rk-take">{t_(q['why'])}</span><span class="rk-chev" aria-hidden="true"></span></summary>
   <div class="rk-panel"><dl class="facts">{answers(q, names)}</dl><div class="rk-foot">{backing_label(s, q)}{chips(q.get("evidence"), idx)}{opinion_note(d, q.get("evidence")) if s != 1 else ""}</div></div>
 </details>""")
@@ -320,7 +320,7 @@ def exit_section(d, idx, t_):
             cells += f'<div><dt>Closed by</dt><dd>{e(fmt_date(x["by"]))}</dd></div>'
         name = f"<h3>{e(q['name'])}</h3>" if len(stops) > 1 else ""
         src = f'<p class="cite">Evidence {chips(x["evidence"], idx)}</p>' if x.get("evidence") else ""
-        blocks.append(f'<div class="exit">{name}<dl class="facts">{cells}</dl>{src}</div>')
+        blocks.append(f'<div class="exit">{name}<dl class="facts rows">{cells}</dl>{src}</div>')
     title = f"What stopping {stops[0]['name']} takes" if len(stops) == 1 else "What stopping takes"
     return section(title, "".join(blocks), "exit")
 
@@ -408,6 +408,12 @@ window.addEventListener("beforeprint", function () {
 </script>"""
 
 
+def grid_class(*cards):
+    """Side by side in the PDF, unless a card is so long that it would not fit on one page."""
+    longest = max((len(re.sub(r"<[^>]+>", "", c)) for c in cards), default=0)
+    return "grid2 stack" if longest > 1500 else "grid2"
+
+
 def render(d, theme, for_print=False, version=None, verdict_colours=None):
     """verdict_colours: "semantic" keeps the fixed colours of calls and evidence (green, blue, amber, red) on a branded page.
     Otherwise a branded page uses only the brand's own shades and accent."""
@@ -440,9 +446,8 @@ def render(d, theme, for_print=False, version=None, verdict_colours=None):
     warns = "".join(f'<div class="warn" role="note"><b>{"First version" if w == P.ROUGH_NOTE else "Warning"}</b><p>{e(w)}</p></div>' for w in list(d.get("warnings") or []) + P.auto_warnings(d))
     top = f"""
 <header class="top">
-  <div class="brandline">{logo}<button type="button" class="pdf-btn" onclick="window.print()" title="Opens the print dialog: choose Save as PDF">Save as PDF</button></div>
+  <div class="brandline">{logo}{'<p class="madeup">Example page: all numbers are made up</p>' if d.get("made_up") else ""}<button type="button" class="pdf-btn" onclick="window.print()" title="Opens the print dialog: choose Save as PDF">Save as PDF</button></div>
   <dl class="docline">{docline}</dl>
-  {'<p class="madeup">Test page: all numbers are made up</p>' if d.get("made_up") else ""}
   <h1>{e(d["question"])}</h1>
 </header>
 <div class="verdict v-move{' in-brand' if theme.get('brand') else ''}">
@@ -454,7 +459,7 @@ def render(d, theme, for_print=False, version=None, verdict_colours=None):
 {swap_strip(d)}
 {conflicts_box(d)}
 {warns}
-{'<div class="grid2">' + "".join(cards) + "</div>" if cards else ""}"""
+{f'<div class="{grid_class(*cards)}">' + "".join(cards) + "</div>" if cards else ""}"""
     gaps = all_gaps(d)
     parts = [top, split_section(d, u, idx, t_, for_print), share_section(d, u), commit_section(d), exit_section(d, idx, t_),
              options_section(d, t_),

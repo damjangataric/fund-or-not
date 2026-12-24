@@ -4,7 +4,7 @@ description: Helps a CPO, CEO or head of product decide where people or money sh
 license: MIT
 metadata:
   author: Damjan Gataric
-  version: "0.4.0"
+  version: "0.5.0"
   repository: https://github.com/damjangataric/fund-or-not
 ---
 
@@ -79,7 +79,7 @@ Propose a call for each, all in one short table in chat, and let the user correc
 If the user said "Ask me later" to the open questions, offer them once more now.
 1. Set `status` to `draft`: the script then lists what a real decision still lacks. Fill it with the user, or leave it `rough` and say so.
 2. Run the **sharing check** (`references/sharing.md`). These pages touch jobs and customers, so it is stricter than usual. The page says "Leadership team only" unless the user names other readers.
-3. Do the writing check in `references/document.md` (the unslop skill first, if it is installed, then `python scripts/wording.py portfolio.json`, always), render, and give the user the page, the PDF and the `.json`.
+3. Do the writing check in `references/document.md`: the user's own writing skill first, if they have one (found by what it does, not by its name), then `python scripts/wording.py portfolio.json`, always. Then render, and give the user the page, the PDF and the `.json`.
 4. Offer **one** next step that fits (`references/connections.md`), such as checking a big bet on its own. Set `status` to `final` only when the user says so.
 5. Tell them to bring the `.json` back at the next review: intake reads it and lists what each product promised to show.
 
@@ -114,7 +114,7 @@ python scripts/render.py portfolio.json --default-look                 # the use
 - Pass on `theme note`, `sharing note` and `open question note` lines in plain words. If no browser is found for the PDF, say so: the user can download the HTML file, open it in a browser and press Save as PDF there.
 
 ## Rules
-- **No made-up numbers.** Use the user's figures. If they say the figures are a test, set `made_up` to true, so page 1 says so. Something unknown goes in `gaps`; a guess goes in `assumptions` with whose guess it is.
+- **No made-up numbers.** Use the user's figures. If they say the figures are a test, set `made_up` to true, so page 1 says so. Leave it out for a real one: the bundled example has it. Something unknown goes in `gaps`; a guess goes in `assumptions` with whose guess it is.
 - **Evidence on every call.** A belief is opinion, whoever holds it, and the user's answer about what a client wants stays unconfirmed until the client says so. Word it that way everywhere on the page. Data about something else, such as a contract's value, doesn't support a call: mark it `about: "other"`. The page warns when a call rests on weak evidence; don't remove the warning, and say it in chat too.
 - **A new bet is judged on its tests, not on its revenue.** Little revenue is no reason to stop something that started last quarter.
 - **Revenue isn't profit.** A small, old product can cost almost nothing to keep. Ask what it costs to run before proposing Stop.
