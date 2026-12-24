@@ -31,6 +31,7 @@ fund-or-not gives every product the same five questions and one of four calls:
 - **Rates the evidence.** The page warns when a product is funded on an opinion, whoever holds it.
 - **Argues with the draft.** What is kept out of habit? Which small product does a big one depend on?
 - **Shows a page early.** Three facts are enough for a rough version: your products, the people on each, and the total.
+- **Goes through the open questions with you.** It offers after the first page: yes, ask me later, or no. Yes means one question at a time, with likely answers to tap, and then an updated page.
 - **Ends in a page you can share**, with the split, the reasons, the options, what each product has to show and what is still unknown. It prints to PDF and can use your brand, or the [Alpine look](https://damjangataric.github.io/fund-or-not/alpine-look.html) from the demos with your company's initials on top.
 
 ## Install
