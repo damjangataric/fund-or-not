@@ -21,4 +21,4 @@ A headcount or budget sheet and a rough idea are enough. It gets better with rev
 - The page can say that a product closes. It is marked "Leadership team only" by default. Tell the teams and customers concerned before you share it wider.
 - It counts people per product. It never names anyone and isn't a tool for layoffs.
 - If your numbers are confidential, use shares instead of real figures.
-- To use your company's look, install a brand pack made with [brand-system](https://github.com/damjangataric/brand-system).
+- To use your company's look, install a brand pack made with [brand-system](https://github.com/damjangataric/brand-system). Without one, pick the Alpine look, the one in the demos, with your company's initials.
