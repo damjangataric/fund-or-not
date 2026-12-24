@@ -33,3 +33,7 @@ The reader wasn't in the conversation. They should get the split in 30 seconds a
 - Write about products, never about the people in them. "Connect loses shops", not "the Connect team underperforms".
 - The user's language and product names. Set `lang` if it isn't English.
 - If the unslop skill is installed, run it over the text fields before the final page. Keep every number, name and source.
+- **Then run the check, always:** `python scripts/wording.py portfolio.json`, before the final render and after unslop. It lists stock phrases, em dashes, leftovers of the chat and unfilled placeholders, with the field and what to do instead. It changes nothing and doesn't judge the rest of the writing.
+  - Rewrite each place yourself, then run it again. Keep every number, name, source and quote, and the strength of the claim: "could" stays "could".
+  - The user's own words or the right term for the subject ("robust" in statistics): leave it. Don't twist a good sentence to silence the check.
+  - The phrase lists are English. In another language, follow the rules above by hand.

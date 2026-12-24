@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import portfolio as P  # noqa: E402
 import theme as T  # noqa: E402
 import versioning as V  # noqa: E402
+import wording as W  # noqa: E402
 from pagekit import (chips, confidence, e, fmt_date, link_opts, meter, opt_key, save_pdf, section,  # noqa: E402
                      text_or_item)
 
@@ -621,6 +622,8 @@ def main(argv=None):
         print("  evidence note:", n)
     for n in P.sharing_flags(d):
         print("  sharing note:", n)
+    for n in W.report(d):
+        print("  writing note:", n)
     if d.get("status") == "rough":
         print("  reply note:", reply_note(d))
     if open_note(d):

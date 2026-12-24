@@ -4,7 +4,7 @@ description: Helps a CPO, CEO or head of product decide where people or money sh
 license: MIT
 metadata:
   author: Damjan Gataric
-  version: "0.3.0"
+  version: "0.4.0"
   repository: https://github.com/damjangataric/fund-or-not
 ---
 
@@ -79,7 +79,7 @@ Propose a call for each, all in one short table in chat, and let the user correc
 If the user said "Ask me later" to the open questions, offer them once more now.
 1. Set `status` to `draft`: the script then lists what a real decision still lacks. Fill it with the user, or leave it `rough` and say so.
 2. Run the **sharing check** (`references/sharing.md`). These pages touch jobs and customers, so it is stricter than usual. The page says "Leadership team only" unless the user names other readers.
-3. Do the writing check in `references/document.md`, render, and give the user the page, the PDF and the `.json`.
+3. Do the writing check in `references/document.md` (the unslop skill first, if it is installed, then `python scripts/wording.py portfolio.json`, always), render, and give the user the page, the PDF and the `.json`.
 4. Offer **one** next step that fits (`references/connections.md`), such as checking a big bet on its own. Set `status` to `final` only when the user says so.
 5. Tell them to bring the `.json` back at the next review: intake reads it and lists what each product promised to show.
 
@@ -110,6 +110,7 @@ python scripts/render.py portfolio.json --default-look                 # the use
 - **Style:** if the user named a brand, use it. Otherwise look for installed brand packs and offer them once (`references/brands.md`), then colours given now or the Alpine look (the demo pages' look, with the user's company name and initials, never Vertigoat's), then the default. With a brand, style or Alpine, Fund, Hold, Fix, Stop and the evidence labels use its own shades and accent; `--verdict-colours semantic` keeps green, blue, amber and red, if the user prefers those. Make the first rough page without asking, in the default look unless a brand is already settled, and ask about the look when you show it. As long as nobody has chosen, the script prints a `brand question` line: put that question on the card, don't skip it.
 - A `target note` means a target counts more people than any fact on the page. Correct it before you show the page, or fill `must_show.needs`.
 - An `open questions note` means the offer to go through them is due: put it in the message that shows the page.
+- **Writing check.** Every render ends with `writing note` lines: either the texts are clean, or a list of places. For each place, rewrite the text and render again before you give the user a final page (`references/document.md`). Leave the user's own words and the right terms.
 - Pass on `theme note`, `sharing note` and `open question note` lines in plain words. If no browser is found for the PDF, say so: the user can download the HTML file, open it in a browser and press Save as PDF there.
 
 ## Rules
@@ -131,4 +132,4 @@ python scripts/render.py portfolio.json --default-look                 # the use
 - `references/challenge.md`: how to argue against the draft
 - `references/connections.md`: working with other skills, none of them required
 - `references/asking.md`, `references/brands.md`, `references/sharing.md`, `references/document.md`
-- `scripts/`: `intake.py` (files in), `portfolio.py` (check), `render.py` (page), `pagekit.py`, `theme.py`, `versioning.py`. Standard library only, Python 3.8+.
+- `scripts/`: `intake.py` (files in), `portfolio.py` (check), `render.py` (page), `pagekit.py`, `theme.py`, `versioning.py`, `wording.py` (writing check). Standard library only, Python 3.8+.
