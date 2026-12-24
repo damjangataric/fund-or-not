@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/): patch releases are fixes only.
 
+## [0.2.0] - 2026-12-24
+
+### Added
+- **The Alpine look.** Like the demo pages? Your own page can have the same colours, font and layout, with your company's name and its initials in a square where a logo would be. Blue Lantern becomes BL, Paperkite becomes P, ECS stays ECS, and you can choose other letters. Without a company name the page has no initials. Say "Use the Alpine look" in your Claude instructions to make it your default.
+
+### Changed
+- The two revenue numbers on page 1, what the split gives up and what it may bring in, are much larger.
+
 ## [0.1.0] - 2026-12-23
 
 First version.

@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/damjangataric/fund-or-not"
 url: "https://damjangataric.github.io/fund-or-not/"
 license: MIT
-version: 0.1.0
+version: 0.2.0
 abstract: "A Claude skill that helps product leaders decide where people or money should go across several products or big bets: it starts from the files they have, gives each product one of four calls (fund, hold, fix, stop) with rated evidence, makes the total balance, and presents the split on a shareable page."
 keywords:
   - claude
