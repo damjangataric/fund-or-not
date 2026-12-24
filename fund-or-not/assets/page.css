@@ -45,11 +45,17 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-r
 .top { margin-bottom: var(--space-lg); }
 .brandline { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-lg); }
 .pdf-btn { margin-left: auto; font: 600 var(--text-sm)/1 var(--font-body); color: var(--primary); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: var(--space-xs) var(--space-md); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
-.framed .pdf-btn, .framed .brandline:not(:has(.logo)) { display: none; }
+.framed .pdf-btn, .framed .brandline:not(:has(.logo, .co)) { display: none; }
 .pdf-btn:hover { background: var(--surface); border-color: var(--primary); }
 .pdf-btn:active { opacity: .8; }
 .pdf-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; transition: none; }
 .logo { display: block; height: 28px; width: auto; max-width: 180px; }
+/* no logo: the company's initials in a rounded square (a circle would mean a person), next to its name */
+.co { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
+.co-mark { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; background: var(--primary); color: var(--badge-ink); font: 800 17px/1 var(--font-heading); font-stretch: 110%; letter-spacing: .01em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.co-mark.n1 { font-size: 22px; }
+.co-mark.n3 { font-size: 13.5px; }
+.co-name { font: 700 var(--text-base)/1.25 var(--font-heading); color: var(--primary); max-width: 26ch; text-wrap: balance; overflow-wrap: anywhere; }
 /* always one row: when a wide font or long values do not fit, the long values take a second line inside their own column */
 .docline { display: flex; margin: 0 0 var(--space-lg); padding: var(--space-sm) 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: var(--text-sm); }
 .docline > div { max-width: 40%; padding: 0 var(--space-md); border-left: 1px solid var(--border); overflow-wrap: break-word; }

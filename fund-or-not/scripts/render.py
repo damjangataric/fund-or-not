@@ -6,6 +6,7 @@ Usage:
   python render.py portfolio.json --no-pdf                        # without the PDF
   python render.py portfolio.json --brand <pack folder or .zip>   # brand-system pack
   python render.py portfolio.json --style style.json              # style given now
+  python render.py portfolio.json --look alpine                   # the look of the demo pages, with the company's initials
   python render.py portfolio.json --default-look                  # the user was asked and wants no brand
 The version in the file name goes up only when the page or the data changed since the last render.
 It refuses to render while portfolio.json has problems (see portfolio.py), including a split that doesn't balance.
@@ -139,6 +140,11 @@ def summary_strip(d):
     return f'<nav class="scorecard" aria-label="The four calls">{"".join(tiles)}{row}</nav>'
 
 
+def big_num(before, number, after):
+    """A number set large, with its small words on either side."""
+    return f'<span class="swap-w">{e(before)}</span> <b>{e(number)}</b> <span class="swap-w">{e(after)}</span>'
+
+
 def swap_strip(d):
     """Page 1: the revenue the split gives up next to the revenue it may bring in. The sums come from the products."""
     s = P.swap(d)
@@ -150,15 +156,15 @@ def swap_strip(d):
     names = lambda qs: " and ".join([", ".join(q["name"] for q in qs[:-1])] * (len(qs) > 1) + [qs[-1]["name"]])   # noqa: E731
     lost = f"All of today's revenue from {names(s['stops'])}"
     if s["adds"] is None:
-        big, basis = UNKNOWN, f"Nobody has estimated it for {names(s['funds'])}" if s["funds"] else "Nothing gets more in this split"
+        big, basis = e(UNKNOWN), f"Nobody has estimated it for {names(s['funds'])}" if s["funds"] else "Nothing gets more in this split"
     else:
-        big = f"About {fmt_num(s['adds'], ru)} {per}"
+        big = big_num("About", fmt_num(s['adds'], ru), per)
         basis = "; ".join(f"{q['name']}: {q['may_add']['basis']}" for q in s["known"])
         left = [q for q in s["funds"] if q not in s["known"]]
         if left:
             basis += f". Not known yet for {names(left)}"
-    return (f'<dl class="swap"><div><dt>Revenue we give up</dt><dd>Up to {e(fmt_num(s["gives_up"], ru))} {e(per)}<small>{e(lost)}</small></dd></div>'
-            f'<div><dt>Revenue it may bring in</dt><dd{"" if s["adds"] is not None else " class=unknown"}>{e(big)}<small>{e(basis)}</small></dd></div></dl>')
+    return (f'<dl class="swap"><div><dt>Revenue we give up</dt><dd>{big_num("Up to", fmt_num(s["gives_up"], ru), per)}<small>{e(lost)}</small></dd></div>'
+            f'<div><dt>Revenue it may bring in</dt><dd{"" if s["adds"] is not None else " class=unknown"}>{big}<small>{e(basis)}</small></dd></div></dl>')
 
 
 def conflicts_box(d):
@@ -410,9 +416,9 @@ def render(d, theme, for_print=False, version=None, verdict_colours=None):
     def t_(x):
         return link_opts(e(x), keys)
 
-    logo = f'<img class="logo" src="{theme["logo"]}" alt="">' if theme.get("logo") else ""
+    logo = T.brand_mark(theme)
     label, sub = headline(d, u)
-    doc = [("Company", d.get("company")), ("Period", d["period"]), ("Status", d.get("status", "draft").capitalize()),
+    doc = [("Company", None if theme.get("company") else d.get("company")), ("Period", d["period"]), ("Status", d.get("status", "draft").capitalize()),
            ("Date", fmt_date(d["date"])), ("Version", version), ("For", READERS[d.get("readers", "leadership")])]
     docline = "".join(f"<div{short(k)}><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in doc if v)
     chosen = next((opt_key(i) for i, o in enumerate(d.get("options") or []) if o.get("chosen")), None)
@@ -502,8 +508,9 @@ def brand_offer(folder=None):
         packs.append(f"{name or os.path.basename(path)} ({path})")
     found = f"Installed brand packs: {'; '.join(packs)}." if packs else \
         "No brand pack found next to this skill: check the skills in this session, or let the user upload one."
-    return ("this page is in the default look and nobody has chosen a style. In the message that shows it, ask \"Want this in your brand?\" "
-            f"as a clickable choice (references/brands.md). {found} If the answer is no, render with --default-look from then on")
+    return ("this page is in the default look and nobody has chosen a style. In the message that shows it, ask \"Want another look?\" "
+            f"as a clickable choice (references/brands.md). {found} "
+            "Offer the Alpine look with their initials too (--look alpine). If they keep the default look, render with --default-look from then on")
 
 
 def reply_note(d):
@@ -526,6 +533,9 @@ def main(argv=None):
     ap.add_argument("-o", "--out", help="a folder for the versioned files, or an exact file name (then without a version)")
     ap.add_argument("--brand", help="a brand-system pack: its folder (brand.json with css/brand.css or tokens.json) or a .zip of it")
     ap.add_argument("--style", help="JSON file with a style given on the spot")
+    ap.add_argument("--look", choices=["alpine"], help="alpine: the look of the demo pages, with the company's initials in place of a logo. "
+                                                       "The name comes from `company` in the JSON file")
+    ap.add_argument("--initials", metavar="XY", help="with --look alpine: other letters than the ones the script picks (up to 3; \"\" for none)")
     ap.add_argument("--default-look", action="store_true", help="the user chose the default look: don't point out the brand question again")
     ap.add_argument("--verdict-colours", choices=["brand", "semantic"],
                     help="labels on a branded page: the brand's own shades (default) or green, blue, amber and red")
@@ -534,6 +544,8 @@ def main(argv=None):
     ap.add_argument("--no-pdf", action="store_true", help="leave the PDF out")
     ap.add_argument("--check", action="store_true", help="only check portfolio.json")
     a = ap.parse_args(argv)
+    if sum(map(bool, (a.brand, a.style, a.look, a.default_look))) > 1:
+        ap.error("choose one look: --brand, --style, --default-look or --look")
 
     d = P.load(a.portfolio)
     problems = P.check(d)
@@ -549,7 +561,8 @@ def main(argv=None):
     if a.style:
         with open(a.style, encoding="utf-8") as fh:
             style = json.load(fh)
-    th = T.resolve(brand=a.brand, style=style, base_dir=os.path.dirname(os.path.abspath(a.style)) if a.style else ".")
+    th = T.resolve(brand=a.brand, style=style, base_dir=os.path.dirname(os.path.abspath(a.style)) if a.style else ".",
+                   look=a.look, company=d.get("company"), letters=a.initials)
     version = None
     if a.out and a.out.endswith(("/", os.sep)):
         os.makedirs(a.out, exist_ok=True)
@@ -577,6 +590,8 @@ def main(argv=None):
             print(f"  version note: {os.path.basename(a.portfolio)} is left as it was; continue in {os.path.basename(saved)}")
     for n in th["notes"]:
         print("  theme note:", n)
+    if a.look and not d.get("company"):
+        print("  theme note: no company name, so the page has no initials. Ask for the name and save it as `company`")
     for q in P.products(d):
         missing = P.unanswered(q)
         if missing:
@@ -589,7 +604,7 @@ def main(argv=None):
         print("  sharing note:", n)
     if d.get("status") == "rough":
         print("  reply note:", reply_note(d))
-    if not (a.brand or a.style or a.default_look):
+    if not (a.brand or a.style or a.look or a.default_look):
         print("  brand question:", brand_offer())
     if not a.no_pdf and (a.pdf is not None or version):
         pdf = a.pdf or os.path.splitext(out)[0] + ".pdf"
