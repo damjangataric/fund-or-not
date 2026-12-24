@@ -31,7 +31,7 @@ Check the tools available in this session. Don't name the tool to the user; just
 | Balance | Too much handed out | Take it from <the two weakest cases> · Fund in steps |
 | Review | After each page | Accept · Challenge a call · Add context |
 | Review | After the first page: the gap that could change the split most | Your best guess · The other answer · Don't know yet |
-| Review | Same card, after a first page in the default look: want this in your brand? | <Brand> · Keep the default look (`brands.md`) |
+| Review | Same card, after a first page in the default look: want another one? | <Brand> · The Alpine look, with your initials · Keep the default look (`brands.md`) |
 | Finish | Who reads it | Leadership team (recommended) · Board · Whole company |
 | Finish | Sharing check, per item | Keep · Use the rewrite · Remove (several items on one card) |
 | Finish | Style | See `brands.md`. Only if it isn't settled yet |

@@ -31,7 +31,7 @@ fund-or-not gives every product the same five questions and one of four calls:
 - **Rates the evidence.** The page warns when a product is funded on an opinion, whoever holds it.
 - **Argues with the draft.** What is kept out of habit? Which small product does a big one depend on?
 - **Shows a page early.** Three facts are enough for a rough version: your products, the people on each, and the total.
-- **Ends in a page you can share**, with the split, the reasons, the options, what each product has to show and what is still unknown. It prints to PDF and can use your brand.
+- **Ends in a page you can share**, with the split, the reasons, the options, what each product has to show and what is still unknown. It prints to PDF and can use your brand, or the [Alpine look](https://damjangataric.github.io/fund-or-not/alpine-look.html) from the demos with your company's initials on top.
 
 ## Install
 
@@ -72,7 +72,7 @@ You get `<title>-portfolio-v1.html`, a PDF, and a `.json` with the saved state. 
 ## Credits
 Evidence strength after Itamar Gilad's confidence meter. The habit of making last year's split defend itself draws on McKinsey's work on moving resources between businesses, and the exit rules on its articles about stopping projects. None of their text is reproduced.
 
-Page design shared with build-or-not and polished with the floor rules of [Hallmark](https://github.com/Nutlope/hallmark) (MIT). Default fonts: [Piazzolla](https://github.com/huertatipografica/piazzolla) and [IBM Plex Sans](https://github.com/IBM/plex), both under the SIL Open Font License 1.1.
+Page design shared with build-or-not and polished with the floor rules of [Hallmark](https://github.com/Nutlope/hallmark) (MIT). Default fonts: [Piazzolla](https://github.com/huertatipografica/piazzolla) and [IBM Plex Sans](https://github.com/IBM/plex), plus [Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type in the Alpine look, all under the SIL Open Font License 1.1.
 
 ## Licence
 MIT. See [LICENSE](LICENSE). If you build on it, a credit is appreciated: see [CITATION.cff](CITATION.cff).

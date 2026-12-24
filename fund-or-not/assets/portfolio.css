@@ -19,6 +19,8 @@
 .swap > div { padding: var(--space-sm) var(--space-md); border: 1px solid var(--border); border-radius: var(--radius); }
 .swap dt { font-size: var(--text-sm); color: var(--muted); }
 .swap dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.swap dd b { font-family: var(--font-heading); font-size: var(--text-verdict); font-weight: 600; line-height: 1.2; color: var(--primary); font-variant-numeric: lining-nums tabular-nums; }
+.swap-w { font-size: var(--text-sm); font-weight: 400; color: var(--muted); }
 .swap dd.unknown { font-style: italic; }
 .swap small { display: block; font-size: var(--text-sm); font-weight: 400; font-style: normal; color: var(--muted); }
 .conflicts { padding: var(--space-sm) var(--space-md); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: var(--space-md); }

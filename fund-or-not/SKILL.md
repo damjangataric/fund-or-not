@@ -4,7 +4,7 @@ description: Helps a CPO, CEO or head of product decide where people or money sh
 license: MIT
 metadata:
   author: Damjan Gataric
-  version: "0.1.0"
+  version: "0.2.0"
   repository: https://github.com/damjangataric/fund-or-not
 ---
 
@@ -43,7 +43,7 @@ Make it easy. The user is busy and rarely has clean data.
   1. The page and its PDF, with the split in one or two sentences.
   2. Every number you corrected or found in conflict: "Your list adds up to 15 people, not 14. I used 15."
   3. One question about the gap that could change the split most, with your best guess first.
-  4. "Want this in your brand?", if the page is in the default look.
+  4. "Want another look?" (their brand, or Alpine with their initials), if the page is in the default look.
 
   Questions 3 and 4 go on one clickable card. When the user only asked for a quick page, still end with them: the page is where the work starts. `render.py` prints a `reply note` and a `brand question` with what belongs there.
 - Talk about their products, not about this skill's fields or rules.
@@ -101,11 +101,12 @@ python scripts/intake.py headcount.xlsx revenue.csv earlier-decision.json -o por
 python scripts/render.py portfolio.json                                # page, PDF and saved state
 python scripts/render.py portfolio.json --brand <pack folder or .zip>  # in a brand's style
 python scripts/render.py portfolio.json --style style.json             # colours, font or logo given now
+python scripts/render.py portfolio.json --look alpine                   # the look of the demo pages, with the company's initials
 python scripts/render.py portfolio.json --default-look                 # the user was asked and wants no brand
 ```
 - Files are named `<title>-portfolio-v1.html`, `.pdf` and `.json`. The number goes up only when something changed. Give the user the files under these names, **the PDF with every page, the first one included**: an artifact or preview can't print or save a PDF. Keep working in `portfolio.json`.
 - The script refuses to render while there are problems and lists them. Fix them and run it again; never hand-write the page. If you publish it as an artifact, publish the file as it is: the Save as PDF button hides itself where it can't work.
-- **Style:** if the user named a brand, use it. Otherwise look for installed brand packs and offer them once (`references/brands.md`), then colours given now, then the default. With a brand or style, Fund, Hold, Fix, Stop and the evidence labels use its own shades and accent; `--verdict-colours semantic` keeps green, blue, amber and red, if the user prefers those. Make the first rough page without asking, in the default look unless a brand is already settled, and ask about the brand when you show it. As long as nobody has chosen, the script prints a `brand question` line: put that question on the card, don't skip it.
+- **Style:** if the user named a brand, use it. Otherwise look for installed brand packs and offer them once (`references/brands.md`), then colours given now or the Alpine look (the demo pages' look, with the user's company name and initials, never Vertigoat's), then the default. With a brand, style or Alpine, Fund, Hold, Fix, Stop and the evidence labels use its own shades and accent; `--verdict-colours semantic` keeps green, blue, amber and red, if the user prefers those. Make the first rough page without asking, in the default look unless a brand is already settled, and ask about the look when you show it. As long as nobody has chosen, the script prints a `brand question` line: put that question on the card, don't skip it.
 - A `target note` means a target counts more people than any fact on the page. Correct it before you show the page, or fill `must_show.needs`.
 - Pass on `theme note`, `sharing note` and `open question note` lines in plain words. If no browser is found for the PDF, say so: the user can download the HTML file, open it in a browser and press Save as PDF there.
 

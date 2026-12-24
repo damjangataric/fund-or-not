@@ -26,8 +26,8 @@ class Page(unittest.TestCase):
     def test_page_one_weighs_revenue_given_up_against_revenue_added(self):
         d = sample()
         html = page(d)
-        self.assertIn("Up to €1M a year", html)
-        self.assertIn("About €2M a year", html)
+        self.assertIn("Up to</span> <b>€1M</b>", html)
+        self.assertIn("About</span> <b>€2M</b>", html)
         self.assertNotIn("gives up more revenue", html)
         track = next(q for q in d["products"] if q["id"] == "track")
         track["may_add"]["value"] = 0.4
@@ -339,6 +339,7 @@ class Files(unittest.TestCase):
         with open(style, "w", encoding="utf-8") as fh:
             json.dump({"primary": "#14213D"}, fh)
         self.assertNotIn("brand question", self.run_render("--style", style)[1])
+        self.assertNotIn("brand question", self.run_render("--look", "alpine")[1])
 
     def test_a_rough_page_says_what_the_reply_needs(self):
         self.assertNotIn("reply note", self.run_render()[1])
@@ -364,6 +365,46 @@ class Files(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("take 10 away", text)
         self.assertEqual(os.listdir(self.tmp), ["portfolio.json"])
+
+
+class AlpineLook(unittest.TestCase):
+    def test_initials(self):
+        for name, letters in (("Blue Lantern", "BL"), ("The Blue Lantern Ltd.", "BL"), ("Paperkite", "P"), ("ECS", "ECS"), ("3M", "3M"),
+                              ("Fern & Copper GmbH", "FC"), ("\u017duta Dunja d.o.o.", "\u017dD"), ("Bank of Nowhere", "BN"),
+                              ("Northern Lakes Cooperative Housing Association", "NL"), ("7-Eleven", "7E"), ("Company", "C"), ("Blue Lantern (UK)", "BL"),
+                              ("\u041c\u043b\u0435\u043a\u0430\u0440\u0430 \u0428\u0430\u0431\u0430\u0446", "\u041c\u0428"), ("\u5c71\u7530\u5546\u5e97", "\u5c71"),
+                              ("Super Sonic", "S"), ("\U0001F680", ""), ("", ""), (None, "")):
+            self.assertEqual(T.initials(name), letters, name)
+
+    def page(self, **kw):
+        return R.render(sample(), T.resolve(look="alpine", **kw))
+
+    def test_initials_and_name_stand_in_for_the_logo(self):
+        page = self.page(company="Fern & Copper")
+        self.assertIn('<span class="co-mark n2" aria-hidden="true">FC</span><span class="co-name">Fern &amp; Copper</span>', page)
+        self.assertNotIn('class="logo"', page)
+        self.assertIn('font-family:"Archivo"', page)
+        self.assertNotIn("fonts.googleapis.com", page)
+
+    def test_no_company_name_means_no_mark(self):
+        self.assertNotIn('class="co"', self.page())
+
+    def test_the_user_can_choose_the_letters(self):
+        self.assertIn(">XY</span>", self.page(company="Blue Lantern", letters="XY"))
+        page = self.page(company="Blue Lantern", letters="")
+        self.assertNotIn('class="co-mark', page)
+        self.assertIn("Blue Lantern", page)
+
+    def test_the_example_company_stays_out_of_the_look(self):
+        self.assertNotIn("vertigoat", json.dumps(T.alpine("Blue Lantern")).lower())
+
+    def test_the_company_shows_once(self):
+        self.assertNotIn("<dt>Company</dt>", self.page(company="Blue Lantern"))
+        self.assertIn("<dt>Company</dt>", self.page())
+
+    def test_one_look_at_a_time(self):
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            R.main(["x.json", "--look", "alpine", "--style", "s.json"])
 
 
 if __name__ == "__main__":
