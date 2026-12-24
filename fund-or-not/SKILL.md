@@ -4,7 +4,7 @@ description: Helps a CPO, CEO or head of product decide where people or money sh
 license: MIT
 metadata:
   author: Damjan Gataric
-  version: "0.2.0"
+  version: "0.3.0"
   repository: https://github.com/damjangataric/fund-or-not
 ---
 
@@ -42,10 +42,10 @@ Make it easy. The user is busy and rarely has clean data.
 - **Never stop at the page.** The message that shows the first page is short and has four things, in this order:
   1. The page and its PDF, with the split in one or two sentences.
   2. Every number you corrected or found in conflict: "Your list adds up to 15 people, not 14. I used 15."
-  3. One question about the gap that could change the split most, with your best guess first.
+  3. "Go through what's still open?" with how many questions there are: **Yes, one at a time**, **Ask me later** or **No**. Do this by yourself, every time; never leave the user to find the open questions on the page. How to ask, and what each answer means: "Going through the open questions" in `references/asking.md`.
   4. "Want another look?" (their brand, or Alpine with their initials), if the page is in the default look.
 
-  Questions 3 and 4 go on one clickable card. When the user only asked for a quick page, still end with them: the page is where the work starts. `render.py` prints a `reply note` and a `brand question` with what belongs there.
+  Questions 3 and 4 go on one clickable card. When the user only asked for a quick page, still end with them: the page is where the work starts. `render.py` prints a `reply note`, an `open questions note` and a `brand question` with what belongs there.
 - Talk about their products, not about this skill's fields or rules.
 
 ### 1. Start (2 minutes)
@@ -73,9 +73,10 @@ Propose a call for each, all in one short table in chat, and let the user correc
 1. Fit the numbers to the total. Compare **at least three options**, always including today's split.
 2. If something with revenue closes, ask what the funded products may bring in (`may_add`). Page 1 puts it next to the revenue given up.
 3. Argue against your own draft (`references/challenge.md`): what is kept only because it was there last year, what is funded on opinion, what breaks when something stops.
-4. Render the page. Show in chat: how much moves, the calls, the weakest call, and the facts that would change the split. End with a question every time: accept, challenge something, or add context? Loop on those points only.
+4. Render the page. Show in chat: how much moves, the calls, the weakest call, and the facts that would change the split. End with a question every time: the offer to go through the open questions if it is still due, otherwise accept, challenge something, or add context? Loop on those points only.
 
 ### 5. Finish
+If the user said "Ask me later" to the open questions, offer them once more now.
 1. Set `status` to `draft`: the script then lists what a real decision still lacks. Fill it with the user, or leave it `rough` and say so.
 2. Run the **sharing check** (`references/sharing.md`). These pages touch jobs and customers, so it is stricter than usual. The page says "Leadership team only" unless the user names other readers.
 3. Do the writing check in `references/document.md`, render, and give the user the page, the PDF and the `.json`.
@@ -108,6 +109,7 @@ python scripts/render.py portfolio.json --default-look                 # the use
 - The script refuses to render while there are problems and lists them. Fix them and run it again; never hand-write the page. If you publish it as an artifact, publish the file as it is: the Save as PDF button hides itself where it can't work.
 - **Style:** if the user named a brand, use it. Otherwise look for installed brand packs and offer them once (`references/brands.md`), then colours given now or the Alpine look (the demo pages' look, with the user's company name and initials, never Vertigoat's), then the default. With a brand, style or Alpine, Fund, Hold, Fix, Stop and the evidence labels use its own shades and accent; `--verdict-colours semantic` keeps green, blue, amber and red, if the user prefers those. Make the first rough page without asking, in the default look unless a brand is already settled, and ask about the look when you show it. As long as nobody has chosen, the script prints a `brand question` line: put that question on the card, don't skip it.
 - A `target note` means a target counts more people than any fact on the page. Correct it before you show the page, or fill `must_show.needs`.
+- An `open questions note` means the offer to go through them is due: put it in the message that shows the page.
 - Pass on `theme note`, `sharing note` and `open question note` lines in plain words. If no browser is found for the PDF, say so: the user can download the HTML file, open it in a browser and press Save as PDF there.
 
 ## Rules

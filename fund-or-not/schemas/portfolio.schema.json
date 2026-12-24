@@ -624,6 +624,14 @@
     "made_up": {
       "type": "boolean",
       "description": "The user says the numbers are a test: page 1 says so"
+    },
+    "open_questions": {
+      "enum": [
+        "later",
+        "no",
+        "done"
+      ],
+      "description": "What the user said to \"Go through what's still open?\": ask later, no, or done (gone through). Not shown on the page."
     }
   }
 }

@@ -20,6 +20,7 @@ KINDS = ("product", "bet")
 TRENDS = ("growing", "stable", "shrinking", "new", "unknown")
 CONFIDENCE = ("low", "medium", "high")
 STATUSES = ("rough", "draft", "final")
+OPEN_ANSWERS = ("later", "no", "done")   # what the user said to "Go through what's still open?"
 READERS = ("leadership", "board", "company")
 UNITS = ("people", "money", "share")
 STRENGTHS = {
@@ -214,6 +215,7 @@ def _review(d):
         if d.get(key):
             _date(d[key], f"portfolio.{key}", p)
     _enum(d.get("status", "draft"), STATUSES, "portfolio.status", p)
+    _enum(d.get("open_questions"), OPEN_ANSWERS, "portfolio.open_questions", p)
     _enum(d.get("readers", "leadership"), READERS, "portfolio.readers", p)
     if d.get("confidence") is None:
         p.append("portfolio.confidence is missing")
@@ -600,7 +602,7 @@ SENSITIVE = [
      r"made redundant|let go|job cuts?|cut jobs|severance|headcount reduction)\b", "people data or job cuts"),
     (r"\b(acqui(re|red|sition)|merger|takeover|due diligence|sell the (company|business))\b", "a possible deal"),
 ]
-_SKIP = ("skipped", "date", "decide_by", "effective_by", "until", "by", "as_of", "id", "status", "lang", "schema_version", "file_version", "readers")
+_SKIP = ("skipped", "date", "decide_by", "effective_by", "until", "by", "as_of", "id", "status", "lang", "schema_version", "file_version", "readers", "open_questions")
 
 
 def sharing_flags(d):

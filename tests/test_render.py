@@ -346,8 +346,37 @@ class Files(unittest.TestCase):
         self.edit(status="rough", conflicts=[{"what": "People today", "used": "15, the sum of the list", "other": "14, the total given"}])
         text = self.run_render()[1]
         self.assertIn("People today: 15, the sum of the list, not 14, the total given", text)
-        self.assertIn("one clickable question about the gap", text)
+        self.assertIn("end with what the open questions note says", text)
         self.assertIn("Whether resorts that lose Summit Live also leave Route", text)
+
+    def test_offers_the_open_questions_until_answered(self):
+        d = P.load(self.path)
+        gaps, facts = len(R.all_gaps(d)), len(d["flip_facts"])
+        text = self.run_render()[1]
+        self.assertIn(f"{gaps} open questions, and {facts} facts that could change the split", text)
+        self.assertIn("Yes, one at a time / Ask me later / No", text)
+        for answer in ("no", "done"):
+            self.edit(open_questions=answer)
+            self.assertNotIn("open questions note", self.run_render()[1])
+        self.edit(open_questions="later")
+        self.assertIn("Offer once more before the page is final", self.run_render()[1])
+        self.edit(status="rough")
+        self.assertIn("accept, challenge a call, or add context", self.run_render()[1])
+        self.edit(status="final")
+        self.assertNotIn("open questions note", self.run_render()[1])
+
+    def test_a_single_open_question_is_asked_straight_away(self):
+        self.assertIn("Ask it straight away", R.open_note({"flip_facts": [{"fact": "Price holds"}]}))
+        self.assertIsNone(R.open_note({}))
+
+    def test_the_answer_is_not_a_new_version_and_not_on_the_page(self):
+        self.run_render()
+        before = P.load(self.path)["file_version"]
+        self.edit(open_questions="no")
+        self.run_render()
+        self.assertEqual(P.load(self.path)["file_version"], before)
+        self.edit(open_questions="maybe")
+        self.assertTrue(any("open_questions" in x for x in P.check(P.load(self.path))))
 
     def test_brand_question_names_the_installed_packs(self):
         self.assertIn("No brand pack found", R.brand_offer(self.tmp))

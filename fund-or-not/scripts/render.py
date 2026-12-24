@@ -519,12 +519,31 @@ def reply_note(d):
     odd = [f"{c['what']}: {c['used']}, not {c['other']}" for c in P.dicts(d.get("conflicts"))]
     if odd:
         parts.append("say which numbers disagree (" + "; ".join(odd) + ")")
-    gaps = all_gaps(d)
-    if gaps:
-        parts.append("end with one clickable question about the gap that could change the split most. Open now: " + "; ".join(gaps))
+    if open_note(d) and d.get("open_questions") != "later":
+        parts.append("end with what the open questions note says")
     else:
         parts.append("end with one clickable question: accept, challenge a call, or add context")
     return "in the message that shows this page, " + ", ".join(parts)
+
+
+def open_note(d):
+    """What to offer about the open questions in the message that shows the page, or None when there is nothing to offer."""
+    answer = d.get("open_questions")
+    if d.get("status") == "final" or answer in ("no", "done"):
+        return None
+    gaps, facts = all_gaps(d), [f["fact"] for f in P.dicts(d.get("flip_facts")) if f.get("fact")]
+    if not gaps and not facts:
+        return None
+    listed = "Could change the split: " + ("; ".join(facts) or "none listed") + ". Open questions on the page: " + ("; ".join(gaps) or "none")
+    if len(gaps) + len(facts) == 1:
+        return f"one thing is still open. Ask it straight away, unless only a test can answer it. {listed}"
+    counts = [f"{len(gaps)} open question{'s' if len(gaps) != 1 else ''}"] if gaps else []
+    if facts:
+        counts.append(f"{len(facts)} fact{'s' if len(facts) != 1 else ''} that could change the split")
+    when = ("the user said \"Ask me later\". Offer once more before the page is final, or now if they just came back to it"
+            if answer == "later" else "offer this in the message that shows the page")
+    return (f"{when}, as a clickable choice: \"Go through what's still open? {', and '.join(counts)}.\" "
+            f"Yes, one at a time / Ask me later / No (references/asking.md). {listed}")
 
 
 def main(argv=None):
@@ -604,6 +623,8 @@ def main(argv=None):
         print("  sharing note:", n)
     if d.get("status") == "rough":
         print("  reply note:", reply_note(d))
+    if open_note(d):
+        print("  open questions note:", open_note(d))
     if not (a.brand or a.style or a.look or a.default_look):
         print("  brand question:", brand_offer())
     if not a.no_pdf and (a.pdf is not None or version):
